@@ -38,8 +38,8 @@ namespace MoonpetalValley.Chapter2
         [SerializeField] private List<BridgeLanternPost> lanterns = new List<BridgeLanternPost>();
 
         [Header("NPC & Bridge Positions")]
-        [SerializeField] private Vector3 kaelRelayPos = new Vector3(9.4f, 2.55f, 0f);
-        [SerializeField] private Vector3 maraRelayPos = new Vector3(-9.8f, 2.55f, 0f);
+        [SerializeField] private Vector3 kaelRelayPos = new Vector3(10.8f, 2.55f, 0f);
+        [SerializeField] private Vector3 maraRelayPos = new Vector3(-10.8f, 2.55f, 0f);
         [SerializeField] private Vector3 kaelCenterPos = new Vector3(1.1f, 0.35f, 0f);
         [SerializeField] private Vector3 maraCenterPos = new Vector3(-1.1f, 0.35f, 0f);
 
@@ -56,6 +56,7 @@ namespace MoonpetalValley.Chapter2
         private bool _alphaDefeated;
         private Transform _kaelTr, _maraTr;
         private Vector3 _kaelOrigPos, _maraOrigPos;
+        private readonly List<Collider2D> _relayPassthroughCols = new List<Collider2D>();
 
         // Step Ch2-X5: Relay Chain Combo, Overcharge Pulse & Wind Guard
         private int _relayChainCount;
@@ -74,7 +75,7 @@ namespace MoonpetalValley.Chapter2
 
         private void Awake() { if (Instance != null && Instance != this) { Destroy(this); return; } Instance = this; }
         private void OnEnable() { PlayerStatsController.OnPlayerKnockedOut += HandlePlayerKnockedOut; GameEventBus.OnSaveLoaded += RefreshBridgeLanternsFromState; }
-        private void OnDisable() { PlayerStatsController.OnPlayerKnockedOut -= HandlePlayerKnockedOut; GameEventBus.OnSaveLoaded -= RefreshBridgeLanternsFromState; }
+        private void OnDisable() { PlayerStatsController.OnPlayerKnockedOut -= HandlePlayerKnockedOut; GameEventBus.OnSaveLoaded -= RefreshBridgeLanternsFromState; RestoreRelayNpcColliders(); }
         private void OnDestroy() { if (Instance == this) Instance = null; }
         private void Start() { RefreshBridgeLanternsFromState(); }
 
@@ -624,6 +625,7 @@ namespace MoonpetalValley.Chapter2
                 GameRoot.Instance.Flags.SetFlag(FlagRelayDone, true);
                 GameRoot.Instance.Flags.SetFlag(FlagCh2Completed, true);
             }
+            RestoreRelayNpcColliders();
             if (GameRoot.Instance != null && GameRoot.Instance.State != null)
                 GameRoot.Instance.State.SetState(GameState.Gameplay);
         }
@@ -658,14 +660,64 @@ namespace MoonpetalValley.Chapter2
 
         private void PositionNPCsForRelay()
         {
+            RestoreRelayNpcColliders();
             GameObject k = GameObject.Find("NPC_Kael");
             GameObject m = GameObject.Find("NPC_Mara");
-            if (k != null) { _kaelTr = k.transform; _kaelOrigPos = k.transform.position; k.transform.position = kaelRelayPos; }
-            if (m != null) { _maraTr = m.transform; _maraOrigPos = m.transform.position; m.transform.position = maraRelayPos; }
+            if (k != null)
+            {
+                _kaelTr = k.transform;
+                _kaelOrigPos = k.transform.position;
+                k.transform.position = kaelRelayPos;
+                SetNpcPassthroughForRelay(k);
+            }
+            if (m != null)
+            {
+                _maraTr = m.transform;
+                _maraOrigPos = m.transform.position;
+                m.transform.position = maraRelayPos;
+                SetNpcPassthroughForRelay(m);
+            }
+
+            // Ensure Wen is never pinched between BridgeRail_North, RelayStation_East, and Kael when relay begins
+            PlayerController2D pc = Object.FindAnyObjectByType<PlayerController2D>();
+            if (pc != null)
+            {
+                Vector3 pp = pc.transform.position;
+                if (pp.x >= 7.2f && pp.x <= 12.0f && pp.y >= 0.95f)
+                {
+                    pc.TeleportTo(new Vector2(9.3f, 0.50f));
+                    pc.SetFacingDirection(Vector2.left);
+                }
+            }
+        }
+
+        private void SetNpcPassthroughForRelay(GameObject npcGo)
+        {
+            if (npcGo == null) return;
+            Collider2D[] cols = npcGo.GetComponents<Collider2D>();
+            for (int i = 0; i < cols.Length; i++)
+            {
+                if (cols[i] != null && !cols[i].isTrigger)
+                {
+                    cols[i].isTrigger = true;
+                    _relayPassthroughCols.Add(cols[i]);
+                }
+            }
+        }
+
+        private void RestoreRelayNpcColliders()
+        {
+            for (int i = 0; i < _relayPassthroughCols.Count; i++)
+            {
+                if (_relayPassthroughCols[i] != null)
+                    _relayPassthroughCols[i].isTrigger = false;
+            }
+            _relayPassthroughCols.Clear();
         }
 
         private void RestoreNPCPositions()
         {
+            RestoreRelayNpcColliders();
             if (_kaelTr != null) _kaelTr.position = _kaelOrigPos;
             if (_maraTr != null) _maraTr.position = _maraOrigPos;
         }

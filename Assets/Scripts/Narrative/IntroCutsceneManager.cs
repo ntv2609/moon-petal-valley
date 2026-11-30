@@ -40,6 +40,7 @@ namespace MoonpetalValley.Narrative
         private float _stepLockTimer;
         private Coroutine _playRoutine;
         private Coroutine _subtitleFadeRoutine;
+        private Coroutine _openingMonologueRoutine;
         private CameraFollow2D _camFollow;
         private readonly List<CanvasGroup> _hiddenHudGroups = new List<CanvasGroup>();
         private Vector3 _seedBoxOriginalPos;
@@ -48,6 +49,7 @@ namespace MoonpetalValley.Narrative
 
         private const float TAP_THRESHOLD = 0.28f;
         private const float HOLD_VISUAL_DELAY = 0.22f;
+        private const string FLAG_CH1_OPENING_MONOLOGUE_DONE = "flag_ch1_opening_monologue_done";
 
         public bool IsPlaying => _isPlaying;
 
@@ -102,6 +104,20 @@ namespace MoonpetalValley.Narrative
             if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return false;
             var flags = GameRoot.Instance.Flags;
             if (flags.HasFlag("flag_intro_cutscene_done")) return false;
+            if (flags.HasFlag("flag_intro_letter_read")) return false;
+            if (flags.HasFlag("flag_greenhouse_cleared")) return false;
+            if (flags.HasFlag("flag_lumi_awakened")) return false;
+            if (flags.HasFlag("flag_tutorial_done")) return false;
+            if (flags.HasFlag("flag_nv1_completed")) return false;
+            return true;
+        }
+
+        private bool ShouldPlayOpeningMonologue()
+        {
+            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null || GameRoot.Instance.Dialogue == null)
+                return false;
+            var flags = GameRoot.Instance.Flags;
+            if (flags.HasFlag(FLAG_CH1_OPENING_MONOLOGUE_DONE)) return false;
             if (flags.HasFlag("flag_intro_letter_read")) return false;
             if (flags.HasFlag("flag_greenhouse_cleared")) return false;
             if (flags.HasFlag("flag_lumi_awakened")) return false;
@@ -213,7 +229,10 @@ namespace MoonpetalValley.Narrative
 
         private IEnumerator PlayCutsceneRoutine()
         {
-            GameRoot.Instance?.State?.SetState(GameState.Cutscene);
+            if (GameRoot.Instance != null && GameRoot.Instance.State != null)
+            {
+                GameRoot.Instance.State.SetState(GameState.Cutscene);
+            }
             SetGameplayHudVisible(false);
 
             if (cutsceneRootGroup != null)
@@ -285,7 +304,10 @@ namespace MoonpetalValley.Narrative
             SetSubtitle("", "<i>Tiếng sột soạt khe khẽ vang lên từ chiếc hộp gỗ cũ trên kệ...</i>");
             yield return ShakeAndGlowSeedBoxOrAdvance(3.6f);
 
-            GameRoot.Instance?.Audio?.PlayUIClick();
+            if (GameRoot.Instance != null && GameRoot.Instance.Audio != null)
+            {
+                GameRoot.Instance.Audio.PlayUIClick();
+            }
             SetSubtitle("???", "Khịt khịt... Mùi nắng mới? Hay là có người mở cửa nhà kính thật rồi?");
             yield return ShakeAndGlowSeedBoxOrAdvance(5.8f);
 
@@ -348,14 +370,71 @@ namespace MoonpetalValley.Narrative
 
             SetGameplayHudVisible(true);
 
-            GameRoot.Instance?.Flags?.SetFlag("flag_intro_cutscene_done", true);
-            GameRoot.Instance?.State?.ReturnToGameplay();
+            if (GameRoot.Instance != null && GameRoot.Instance.Flags != null)
+            {
+                GameRoot.Instance.Flags.SetFlag("flag_intro_cutscene_done", true);
+            }
+
+            if (ShouldPlayOpeningMonologue())
+            {
+                if (_openingMonologueRoutine != null) StopCoroutine(_openingMonologueRoutine);
+                _openingMonologueRoutine = StartCoroutine(PlayOpeningMonologueRoutine());
+                return;
+            }
+
+            if (GameRoot.Instance != null && GameRoot.Instance.State != null)
+            {
+                GameRoot.Instance.State.ReturnToGameplay();
+            }
 
             if (GameRoot.Instance != null && GameRoot.Instance.Flags != null &&
                 !GameRoot.Instance.Flags.HasFlag("flag_intro_letter_read"))
             {
                 GameEventBus.RaiseToastRequested("Chào mừng về Thung Lũng Moonpetal! Hãy đọc bức thư trên bàn gỗ [E].");
             }
+        }
+
+        private IEnumerator PlayOpeningMonologueRoutine()
+        {
+            // Giu trang thai Cutscene trong 1 nhip ngan de tranh phim Space/E vua bam bo qua cau dau
+            if (GameRoot.Instance != null && GameRoot.Instance.State != null)
+            {
+                GameRoot.Instance.State.SetState(GameState.Cutscene);
+            }
+
+            yield return WaitUnscaled(0.18f);
+
+            if (GameRoot.Instance == null || GameRoot.Instance.Dialogue == null)
+            {
+                if (GameRoot.Instance != null && GameRoot.Instance.State != null)
+                {
+                    GameRoot.Instance.State.ReturnToGameplay();
+                }
+                _openingMonologueRoutine = null;
+                yield break;
+            }
+
+            var lines = new (string speaker, string body)[]
+            {
+                ("Wen", "Hít một hơi thật sâu nào... Mùi đất ẩm, hương gỗ cũ và chút gió núi se lạnh. Cuối cùng mình cũng về tới nhà kính của bà rồi."),
+                ("Wen", "Mọi thứ phủ bụi nhiều hơn mình tưởng, nhưng khung kính vẫn còn vững chãi lắm. Chắc vẫn có thể gầy dựng lại khu vườn nhỏ này."),
+                ("Wen", "À, hồi nãy trong chiếc hộp gỗ trên kệ hình như vừa có tiếng sột soạt... Nhưng trước tiên, mình nên qua bàn gỗ đọc bức thư bà để lại đã."),
+                ("Wen", "Đi từng bước chậm rãi thôi, Wen. Mọi chuyện rồi sẽ ổn cả.")
+            };
+
+            GameRoot.Instance.Dialogue.StartQuickLines(lines, () =>
+            {
+                if (GameRoot.Instance != null && GameRoot.Instance.Flags != null)
+                {
+                    GameRoot.Instance.Flags.SetFlag(FLAG_CH1_OPENING_MONOLOGUE_DONE, true);
+                    if (!GameRoot.Instance.Flags.HasFlag("flag_intro_letter_read"))
+                    {
+                        GameEventBus.RaiseToastRequested("Hãy lại gần bàn gỗ và bấm [E] để đọc bức thư của bà.");
+                    }
+                }
+            });
+
+            _openingMonologueRoutine = null;
         }
 
         private IEnumerator WaitOrAdvance(float seconds)
@@ -368,7 +447,10 @@ namespace MoonpetalValley.Narrative
                 if (_advanceRequested)
                 {
                     _advanceRequested = false;
-                    GameRoot.Instance?.Audio?.PlayUIClick();
+                    if (GameRoot.Instance != null && GameRoot.Instance.Audio != null)
+                    {
+                        GameRoot.Instance.Audio.PlayUIClick();
+                    }
                     yield break;
                 }
                 elapsed += Time.unscaledDeltaTime;
@@ -387,7 +469,10 @@ namespace MoonpetalValley.Narrative
                 if (_advanceRequested)
                 {
                     _advanceRequested = false;
-                    GameRoot.Instance?.Audio?.PlayUIClick();
+                    if (GameRoot.Instance != null && GameRoot.Instance.Audio != null)
+                    {
+                        GameRoot.Instance.Audio.PlayUIClick();
+                    }
                     break;
                 }
                 elapsed += Time.unscaledDeltaTime;

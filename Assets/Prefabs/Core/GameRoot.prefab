@@ -21357,6 +21357,9 @@ GameObject:
   - component: {fileID: 2691766576029105995}
   - component: {fileID: 5702188810985416356}
   - component: {fileID: 7296805945029123100}
+  - component: {fileID: 3734159916468747632}
+  - component: {fileID: 4966844273822704055}
+  - component: {fileID: 1373629287046266423}
   m_Layer: 0
   m_Name: GameRoot
   m_TagString: Untagged
@@ -21899,6 +21902,51 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Chapter2.BountyBoardUIView
   vnFont: {fileID: 11400000, guid: b8d13fc4284cbdc4fb7ead31e9c3982e, type: 2}
+--- !u!114 &3734159916468747632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7077557100079652462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cfc4bd5f316af14ab54bcf54df19494, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Chapter3.KeepsakeBookUIView
+  vnFont: {fileID: 11400000, guid: a09c98e549e36544691f46b8d74e00d7, type: 2}
+  panelWoodSprite: {fileID: 21300000, guid: 3d1a8118c1b5011429fa57fa39f96085, type: 3}
+  buttonWoodSprite: {fileID: 21300000, guid: ec36493ccaaea63488f607c570c17971, type: 3}
+  bookHeaderIcon: {fileID: 21300000, guid: b5408654df605b44b99f443a9bbb9606, type: 3}
+--- !u!114 &4966844273822704055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7077557100079652462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97ac3210cb5b3df499706286cbdcb553, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Chapter3.Chapter3DebugColumn
+  debugPanelRoot: {fileID: 8019668557907806542}
+  vnFont: {fileID: 11400000, guid: a09c98e549e36544691f46b8d74e00d7, type: 2}
+--- !u!114 &1373629287046266423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7077557100079652462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c83e4389914f7ab4fb1cd0c5aac44de9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Chapter3.Chapter3ClimaxController
+  vnFont: {fileID: 11400000, guid: a09c98e549e36544691f46b8d74e00d7, type: 2}
+  panelWoodSprite: {fileID: 21300000, guid: 3d1a8118c1b5011429fa57fa39f96085, type: 3}
+  buttonWoodSprite: {fileID: 21300000, guid: ec36493ccaaea63488f607c570c17971, type: 3}
 --- !u!1 &7138649997319552689
 GameObject:
   m_ObjectHideFlags: 0

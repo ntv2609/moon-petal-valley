@@ -15,12 +15,19 @@ namespace MoonpetalValley.EditorTools
             bool isSlime = p.Contains("/Art/Sprites/Animations/GloomSlime/");
             bool isNpc = p.Contains("/Art/Sprites/Animations/NPCs/");
             bool isEnv = p.Contains("/Art/Sprites/Environment/");
+            bool isSoil32 = p.Contains("/Art/Sprites/Environment/Soil/");
+            bool isCh1Crop16 = p.Contains("/Art/Sprites/Crops/");
             bool isCh2World = p.Contains("/Art/Sprites/Chapter2/");
+            bool isCh2Crop32 = p.Contains("/Art/Sprites/Chapter2/Farming/crop_");
             bool isCh2Mist = p.EndsWith("ch2_river_mist_strip.png");
+            bool isCh3World16 = p.Contains("/Art/Sprites/Chapter3/Stalls/") ||
+                                p.Contains("/Art/Sprites/Chapter3/Props/") ||
+                                p.EndsWith("ui_ch3_warmth_heart.png");
             bool isPortrait = p.Contains("/Art/Sprites/Portraits/");
             bool isCh2Char = p.Contains("/Art/Characters/");
 
-            if (!isWen && !isLumi && !isSlime && !isNpc && !isEnv && !isCh2World && !isPortrait && !isCh2Char)
+            if (!isWen && !isLumi && !isSlime && !isNpc && !isEnv && !isCh1Crop16 &&
+                !isCh2World && !isCh3World16 && !isPortrait && !isCh2Char)
                 return;
 
             var importer = (TextureImporter)assetImporter;
@@ -50,8 +57,8 @@ namespace MoonpetalValley.EditorTools
             else
             {
                 importer.filterMode = FilterMode.Point;
-                if (isSlime) importer.spritePixelsPerUnit = 32f;
-                else if (isEnv || isCh2World) importer.spritePixelsPerUnit = 16f;
+                if (isSlime || isSoil32 || isCh2Crop32) importer.spritePixelsPerUnit = 32f;
+                else if (isEnv || isCh1Crop16 || isCh2World || isCh3World16) importer.spritePixelsPerUnit = 16f;
                 else importer.spritePixelsPerUnit = 20f;
             }
 

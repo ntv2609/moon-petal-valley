@@ -17,6 +17,9 @@ namespace MoonpetalValley.Farming {
         [SerializeField] private Sprite untilledSprite;
         [SerializeField] private Sprite tilledDrySprite;
         [SerializeField] private Sprite tilledWetSprite;
+        [SerializeField] private Sprite[] untilledVariants;
+        [SerializeField] private Sprite[] tilledDryVariants;
+        [SerializeField] private Sprite[] tilledWetVariants;
 
         public string TileId => tileId;
         public FarmTileState State { get; private set; } = FarmTileState.Untilled;
@@ -126,10 +129,39 @@ namespace MoonpetalValley.Farming {
             RefreshVisuals();
         }
 
+        private int GetDeterministicVariantIndex(int count) {
+            if (count <= 1) return 0;
+            int hash = 17;
+            if (!string.IsNullOrEmpty(tileId)) {
+                for (int i = 0; i < tileId.Length; i++) {
+                    hash = hash * 31 + tileId[i];
+                }
+            } else {
+                hash = Mathf.RoundToInt(transform.position.x * 13f) * 31 + Mathf.RoundToInt(transform.position.y * 37f);
+            }
+            return Mathf.Abs(hash) % count;
+        }
+
+        private Sprite PickSoilSprite(Sprite fallback, Sprite[] variants) {
+            if (variants != null && variants.Length > 0) {
+                int idx = GetDeterministicVariantIndex(variants.Length);
+                if (variants[idx] != null) return variants[idx];
+                for (int i = 0; i < variants.Length; i++) {
+                    if (variants[i] != null) return variants[i];
+                }
+            }
+            return fallback;
+        }
+
         public void RefreshVisuals() {
             if (soilRenderer != null) {
-                if (State == FarmTileState.Untilled) soilRenderer.sprite = untilledSprite;
-                else soilRenderer.sprite = IsWatered ? tilledWetSprite : tilledDrySprite;
+                if (State == FarmTileState.Untilled) {
+                    soilRenderer.sprite = PickSoilSprite(untilledSprite, untilledVariants);
+                } else {
+                    soilRenderer.sprite = IsWatered
+                        ? PickSoilSprite(tilledWetSprite, tilledWetVariants)
+                        : PickSoilSprite(tilledDrySprite, tilledDryVariants);
+                }
             }
 
             if (cropRenderer != null) {
