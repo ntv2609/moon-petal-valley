@@ -23,6 +23,8 @@ namespace MoonpetalValley.Chapter2
             get
             {
                 if (_isCrossing || !gameObject.activeInHierarchy) return false;
+                StoryFlagManager sf = GameRoot.Instance != null ? GameRoot.Instance.Flags : null;
+                if (sf != null && sf.HasFlag("flag_ch2_completed")) return false;
                 if (Chapter2StateManager.Instance != null)
                 {
                     if (Chapter2StateManager.Instance.IsRelayEventActive) return false;

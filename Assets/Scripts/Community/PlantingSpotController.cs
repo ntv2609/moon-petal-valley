@@ -16,7 +16,7 @@ namespace MoonpetalValley.Community
 
         private bool _isBloomed;
 
-        public bool CanInteract => gameObject.activeInHierarchy;
+        public bool CanInteract => gameObject.activeInHierarchy && !(GameRoot.Instance != null && GameRoot.Instance.Flags != null && GameRoot.Instance.Flags.HasFlag("flag_ch2_completed"));
         public float InteractRadius => interactRadius;
         public Vector2 InteractionWorldPosition => transform.position;
         public Vector3 PointerAnchorPosition => new Vector3(transform.position.x, transform.position.y + 1.05f, 0f);

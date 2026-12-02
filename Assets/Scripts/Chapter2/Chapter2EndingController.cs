@@ -176,7 +176,7 @@ namespace MoonpetalValley.Chapter2
                     ("Bà Mara", "Nhờ cháu mà hai bờ không còn cách trở nữa. Cánh Hoa Gắn Kết kia xứng đáng thuộc về cháu."),
                     ("Tinh Linh Lumi", "Woa! Nhờ Cánh Hoa Gắn Kết mà Xung Ánh Trăng [Q] của Lumi đã thăng lên Cấp 2 rồi! Tầm tỏa rộng hơn và còn làm CHOÁNG quái tới 2 giây nữa đó!"),
                     ("Tinh Linh Lumi", "...Khoan đã Wen. Khi cánh hoa vừa sáng lên, Lumi cảm nhận một luồng gió lạnh từ phía Bắc... Tiếng khóc trong rừng lớn hơn trước..."),
-                    ("Wen", "Tiếng khóc từ rừng phía Bắc sao? Trước khi đi xa hơn, mình nên về Làng Chính báo tin vui cho mọi người — nghe bác Otis bảo cả làng sắp mở Chợ Đêm Đầu Tiên.")
+                    ("Wen", "Tiếng khóc từ rừng phía Bắc sao? Trước khi đi xa hơn, mình nên về Làng Chính báo tin vui cho mọi người - nghe bác Otis bảo cả làng sắp mở Chợ Đêm Đầu Tiên.")
                 }, () => dialogueDone = true);
 
                 while (!dialogueDone) yield return null;
@@ -257,7 +257,7 @@ namespace MoonpetalValley.Chapter2
                 new Vector2(0f, -26f), new Vector2(760f, 44f), TextAlignmentOptions.Center);
 
             CreateText(card.transform, "Subtitle", font,
-                "Ánh Đèn Bên Dòng Sông — Cây cầu hai bờ đã nối thông vĩnh viễn", 19f,
+                "Ánh Đèn Bên Dòng Sông - Cây cầu hai bờ đã nối thông vĩnh viễn", 19f,
                 new Color(0.72f, 0.94f, 0.98f, 1f),
                 new Vector2(0f, -76f), new Vector2(760f, 30f), TextAlignmentOptions.Center);
 
@@ -265,7 +265,7 @@ namespace MoonpetalValley.Chapter2
                 "- Đã nhận: <b>Cánh Hoa Gắn Kết</b> (Cánh hoa Moonpetal thứ 2)\n" +
                 "- Mở khóa: <b>Xung Ánh Trăng Cấp 2 [Q]</b> (Bán kính 4.5m & làm Choáng quái 2 giây)\n" +
                 "- Ông Kael và Bà Mara đã hóa giải hiểu lầm, cầu bờ sông sáng đèn vĩnh viễn\n" +
-                "- Hé lộ chặng kế tiếp: <i>\"Tiếng khóc trong rừng lớn hơn trước...\"</i> — Sẵn sàng cho Chương 3: Chợ Đêm Đầu Tiên!",
+                "- Hé lộ chặng kế tiếp: <i>\"Tiếng khóc trong rừng lớn hơn trước...\"</i> - Sẵn sàng cho Chương 3: Chợ Đêm Đầu Tiên!",
                 20f, Color.white,
                 new Vector2(0f, -124f), new Vector2(740f, 190f), TextAlignmentOptions.TopLeft);
 

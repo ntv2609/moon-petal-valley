@@ -27,9 +27,11 @@ namespace MoonpetalValley.Audio
         public List<string> titleSceneNames = new List<string> { "MainMenu", "Bootstrap" };
         public List<string> villageSceneNames = new List<string> { "MoonpetalValley_MVP" };
         public List<string> riverSceneNames = new List<string> { "Riverbank_Chapter2", "WestSwamp_Chapter2" };
+        public List<string> northForestSceneNames = new List<string> { "NorthForest_Chapter4" };
+        public List<string> flashbackSceneNames = new List<string> { "Flashback_TenNights" };
 
         [Header("Stinger Signal Rules")]
-        public List<string> petalFlagIds = new List<string> { "flag_nv1_completed", "flag_ch2_completed" };
+        public List<string> petalFlagIds = new List<string> { "flag_nv1_completed", "flag_ch2_completed", "flag_ch3_completed", "flag_ch4_flashback_done", "flag_ch4_completed" };
         public List<string> petalItemKeywords = new List<string> { "petal" };
         public List<string> questCompleteFlagIds = new List<string>
         {
@@ -37,7 +39,8 @@ namespace MoonpetalValley.Audio
             "flag_hana_bread_done", "flag_toby_cat_saved", "flag_otis_mailbox_fixed",
             "flag_bach_letters_read", "flag_ch2_inv_night1_done", "flag_ch2_inv_night2_done",
             "flag_ch2_inv_night3_done", "flag_ch2_swamp_unlocked", "flag_ch2_swamp_cleared",
-            "flag_ch2_echo1_lantern_done", "flag_ch2_echo2_pier_done"
+            "flag_ch2_echo1_lantern_done", "flag_ch2_echo2_pier_done",
+            "flag_ch4_silver_sickle_forged", "flag_ch4_mirror_corridor_solved", "flag_ch4_lumi_awakened"
         };
     }
 }

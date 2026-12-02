@@ -38,7 +38,7 @@ namespace MoonpetalValley.Chapter2 {
             new ForgeRecipe {
                 flagId = FlagWateringLv2, resultItemId = "item_watering_can_lv2",
                 title = "Bình Tưới Trăng 3x3",
-                desc = "Tưới nước diện rộng 3x3 ô đất chỉ trong 1 lần bấm",
+                desc = "Thay thế Bình Tưới cũ: tưới 3x3 ô đất (tối đa 45 nước, tốn 2 nước/lần tưới rộng)",
                 mat1Id = "item_gloom_shard", mat1Name = "Mảnh Sương Đen", mat1Qty = 5,
                 mat2Id = "item_starlight_dust", mat2Name = "Bụi Ánh Sao", mat2Qty = 3
             },
@@ -89,6 +89,20 @@ namespace MoonpetalValley.Chapter2 {
             float dmgBonus = flags.HasFlag(FlagSickleLv2) ? 0.30f : 0f;
             float spdBonus = flags.HasFlag(FlagNightwindBoots) ? 0.20f : 0f;
             PlayerCombatBuffController.Instance.SetForgeModifiers(dmgBonus, spdBonus);
+            var inv = GameRoot.Instance.Inventory;
+            if (inv != null)
+            {
+                if (flags.HasFlag(FlagSickleLv2) && inv.HasItem("item_moon_sickle", 1))
+                {
+                    if (inv.HasItem("item_moon_sickle_lv2", 1)) inv.RemoveItem("item_moon_sickle", inv.GetItemCount("item_moon_sickle"));
+                    else inv.ReplaceItemInPlace("item_moon_sickle", "item_moon_sickle_lv2");
+                }
+                if (flags.HasFlag(FlagWateringLv2) && inv.HasItem("item_watering_can", 1))
+                {
+                    if (inv.HasItem("item_watering_can_lv2", 1)) inv.RemoveItem("item_watering_can", inv.GetItemCount("item_watering_can"));
+                    else inv.ReplaceItemInPlace("item_watering_can", "item_watering_can_lv2");
+                }
+            }
         }
 
         private void Update() {
@@ -138,8 +152,16 @@ namespace MoonpetalValley.Chapter2 {
 
             inv.RemoveItem(r.mat1Id, r.mat1Qty);
             inv.RemoveItem(r.mat2Id, r.mat2Qty);
-            inv.AddItemById(r.resultItemId, 1, true);
             flags.SetFlag(r.flagId, true);
+            if (r.resultItemId == "item_moon_sickle_lv2")
+                inv.ReplaceItemInPlace("item_moon_sickle", "item_moon_sickle_lv2");
+            else if (r.resultItemId == "item_watering_can_lv2")
+            {
+                inv.ReplaceItemInPlace("item_watering_can", "item_watering_can_lv2");
+                inv.RefillWateringCan(false);
+            }
+            else
+                inv.AddItemById(r.resultItemId, 1, true);
             SyncForgePassiveModifiers();
 
             if (GameRoot.Instance.Audio != null) GameRoot.Instance.Audio.PlayUIClick();

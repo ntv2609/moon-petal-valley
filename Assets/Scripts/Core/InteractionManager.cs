@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using MoonpetalValley.Player;
 using MoonpetalValley.UI;
 
@@ -51,12 +52,34 @@ namespace MoonpetalValley.Core
             }
             Instance = this;
             EnsureSelectionRing();
+            SceneManager.sceneLoaded += HandleSceneLoaded;
         }
 
         private void OnDestroy()
         {
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
             if (Instance == this) Instance = null;
             if (_ringObj != null) Destroy(_ringObj);
+        }
+
+        private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            _player = null;
+            _input = null;
+            _focusedTarget = null;
+            ScanAndRegisterAllInteractablesInScene();
+        }
+
+        public static void ScanAndRegisterAllInteractablesInScene()
+        {
+            MonoBehaviour[] all = UnityEngine.Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Exclude);
+            for (int i = 0; i < all.Length; i++)
+            {
+                if (all[i] != null && all[i].enabled && all[i] is IInteractable inter)
+                {
+                    Register(inter);
+                }
+            }
         }
 
         private void Update()
@@ -87,6 +110,7 @@ namespace MoonpetalValley.Core
                 }
             }
 
+            if (_registry.Count == 0) ScanAndRegisterAllInteractablesInScene();
             RefreshCandidates();
             if (_candidates.Count == 0)
             {

@@ -16,6 +16,7 @@ MonoBehaviour:
   echoTitle: "L\xF2 B\xE1nh \u0110\xEAm H\u1ED9i N\u0103m X\u01B0a"
   requiredFlag: flag_ch2_completed
   requiredItemId: 
+  requiredSecondaryItemId: 
   completedFlag: flag_ch3_hana_echo_done
   showKaelGhost: 1
   showMaraGhost: 1
@@ -23,7 +24,7 @@ MonoBehaviour:
   customGhostBPrefab: {fileID: 7786159254899827284, guid: 8d91aa8f1f500f24d855c1e144777949, type: 3}
   beats:
   - speakerName: "B\xE0 N\u1ED9i (Th\u1EDDi Tr\u1EBB)"
-    speakerId: mara
+    speakerId: grandma_young
     bodyText: "Hana \xE0, m\u1EBB b\xE1nh m\u1EADt ong tr\u0103ng non ch\xEDn v\xE0ng r\u1ED3i! K\u1EBBo d\xE2n l\xE0ng \u0111\u1EE3i ngo\xE0i c\u1EA7u \u0111\xF3."
     durationSeconds: 4.2
     kaelPlaysAction: 1
@@ -37,7 +38,7 @@ MonoBehaviour:
     maraPlaysAction: 1
     overlayTint: {r: 0.3, g: 0.22, b: 0.14, a: 0.36}
   - speakerName: "B\xE0 N\u1ED9i (Th\u1EDDi Tr\u1EBB)"
-    speakerId: mara
+    speakerId: grandma_young
     bodyText: "Ch\u1EE3 \u0110\xEAm kh\xF4ng c\u1EA7n gi\xE0u sang, ch\u1EC9 c\u1EA7n l\xF2 c\xF2n \u1EA5m v\xE0 m\u1ECDi ng\u01B0\u1EDDi c\xF2n nh\u1EDB \u0111\u01B0\u1EDDng v\u1EC1 v\u1EDBi nhau."
     durationSeconds: 4.5
     kaelPlaysAction: 1

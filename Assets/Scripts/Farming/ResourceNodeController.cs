@@ -40,12 +40,19 @@ namespace MoonpetalValley.Farming
         {
             GameEventBus.OnDayStarted += HandleDayStarted;
             GameEventBus.OnSaveLoaded += SyncWithStoryFlags;
+            GameEventBus.OnStoryFlagChanged += HandleStoryFlagChanged;
         }
 
         private void OnDisable()
         {
             GameEventBus.OnDayStarted -= HandleDayStarted;
             GameEventBus.OnSaveLoaded -= SyncWithStoryFlags;
+            GameEventBus.OnStoryFlagChanged -= HandleStoryFlagChanged;
+        }
+
+        private void HandleStoryFlagChanged(string flagId, bool _)
+        {
+            if (nodeType == ResourceNodeType.GreenhouseDebris && flagId == "flag_greenhouse_cleared") SyncWithStoryFlags();
         }
 
         private void Start()
@@ -56,13 +63,14 @@ namespace MoonpetalValley.Farming
         public void SyncWithStoryFlags()
         {
             if (nodeType != ResourceNodeType.GreenhouseDebris) return;
-            if (GameRoot.Instance != null && GameRoot.Instance.Flags != null &&
-                GameRoot.Instance.Flags.HasFlag("flag_greenhouse_cleared"))
+            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
+            if (GameRoot.Instance.Flags.HasFlag("flag_greenhouse_cleared"))
             {
                 _isDepleted = true;
                 if (visualRenderer != null) visualRenderer.enabled = false;
                 if (nodeCollider != null) nodeCollider.enabled = false;
             }
+            else if (_isDepleted) RestoreNode();
         }
 
         private void Update()

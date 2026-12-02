@@ -268,7 +268,9 @@ namespace MoonpetalValley.EditorTools
             SpriteRenderer sr = wb.GetComponent<SpriteRenderer>();
             if (sr == null) sr = wb.AddComponent<SpriteRenderer>();
             sr.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Sprites/Chapter3/Props/prop_ch3_workbench.png");
+            sr.sortingLayerName = "WorldObjects";
             sr.sortingOrder = 5;
+            if (wb.GetComponent<YSortRenderer>() == null) wb.AddComponent<YSortRenderer>();
             BoxCollider2D col = wb.GetComponent<BoxCollider2D>();
             if (col == null) col = wb.AddComponent<BoxCollider2D>();
             col.size = new Vector2(1.8f, 1.1f);
@@ -298,7 +300,9 @@ namespace MoonpetalValley.EditorTools
                 SpriteRenderer sr = go.GetComponent<SpriteRenderer>();
                 if (sr == null) sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = daisySp;
+                sr.sortingLayerName = "WorldObjects";
                 sr.sortingOrder = 4;
+                if (go.GetComponent<YSortRenderer>() == null) go.AddComponent<YSortRenderer>();
                 CircleCollider2D col = go.GetComponent<CircleCollider2D>();
                 if (col == null) col = go.AddComponent<CircleCollider2D>();
                 col.radius = 0.6f;

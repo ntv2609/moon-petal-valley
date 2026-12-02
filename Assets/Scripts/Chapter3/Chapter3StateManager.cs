@@ -151,7 +151,7 @@ namespace MoonpetalValley.Chapter3
             if (!string.IsNullOrEmpty(recipeId))
                 _craftedRecipeIds.Add(recipeId);
             OnChapter3DataChanged?.Invoke();
-            GameRoot.Instance?.Quests?.RecomputeObjective();
+            if (GameRoot.Instance != null && GameRoot.Instance.Quests != null) GameRoot.Instance.Quests.RecomputeObjective();
         }
         public bool HasKeepsake(string keepsakeId) {
             return !string.IsNullOrEmpty(keepsakeId) && _collectedKeepsakes.Contains(keepsakeId);
@@ -166,7 +166,7 @@ namespace MoonpetalValley.Chapter3
             }
             OnKeepsakeCollected?.Invoke(keepsakeId);
             OnChapter3DataChanged?.Invoke();
-            GameRoot.Instance?.Quests?.RecomputeObjective();
+            if (GameRoot.Instance != null && GameRoot.Instance.Quests != null) GameRoot.Instance.Quests.RecomputeObjective();
             return true;
         }
         public IReadOnlyCollection<string> GetAllCollectedKeepsakes() => _collectedKeepsakes;
@@ -210,6 +210,16 @@ namespace MoonpetalValley.Chapter3
                             _craftedRecipeIds.Add(data.craftedRecipeIds[i]);
                 }
             }
+            SyncFromFlagsAndDay();
+            OnChapter3DataChanged?.Invoke();
+        }
+        public void DebugResetRuntimeState(int prepStartDay = -1, int craftedCount = 0, float warmth = 0f, bool clearKeepsakes = true) {
+            if (clearKeepsakes) _collectedKeepsakes.Clear();
+            _craftedRecipeIds.Clear();
+            PrepStartDay = prepStartDay;
+            TotalCraftedItems = Mathf.Max(0, craftedCount);
+            WarmthScore = Mathf.Clamp(warmth, 0f, 100f);
+            IsNightMarketMusicActive = false;
             SyncFromFlagsAndDay();
             OnChapter3DataChanged?.Invoke();
         }

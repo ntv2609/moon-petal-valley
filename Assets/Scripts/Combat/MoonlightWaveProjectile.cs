@@ -75,10 +75,7 @@ namespace MoonpetalValley.Combat {
                 _hitTargets.Add(target);
                 target.TakePurifyDamage(_damage, _direction, _knockback);
 
-                GameObject ftGo = new GameObject("MoonWaveDmg");
-                ftGo.transform.position = cols[i].transform.position + new Vector3(0f, 0.55f, 0f);
-                var ft = ftGo.AddComponent<FloatingDamageText>();
-                ft.Initialize("-" + _damage, new Color(0.55f, 0.96f, 1f, 1f), _font);
+                // Hit number & sparks already rendered by IDamageable.TakeDamage
             }
         }
 

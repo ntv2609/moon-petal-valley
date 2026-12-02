@@ -35,9 +35,16 @@ MonoBehaviour:
   riverSceneNames:
   - Riverbank_Chapter2
   - WestSwamp_Chapter2
+  northForestSceneNames:
+  - NorthForest_Chapter4
+  flashbackSceneNames:
+  - Flashback_TenNights
   petalFlagIds:
   - flag_nv1_completed
   - flag_ch2_completed
+  - flag_ch3_completed
+  - flag_ch4_flashback_done
+  - flag_ch4_completed
   petalItemKeywords:
   - petal
   questCompleteFlagIds:
@@ -53,3 +60,6 @@ MonoBehaviour:
   - flag_ch2_inv_night3_done
   - flag_ch2_echo1_lantern_done
   - flag_ch2_echo2_pier_done
+  - flag_ch4_silver_sickle_forged
+  - flag_ch4_mirror_corridor_solved
+  - flag_ch4_lumi_awakened

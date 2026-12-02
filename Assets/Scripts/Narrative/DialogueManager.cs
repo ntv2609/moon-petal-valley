@@ -42,14 +42,94 @@ namespace MoonpetalValley.Narrative
 
         private readonly List<RuntimeLine> _queue = new List<RuntimeLine>();
         private readonly List<string> _recentLog = new List<string>();
-        private const int MaxLogEntries = 10;
+        private const int MaxLogEntries = 40;
 
         private int _currentIndex;
         private DialogueData _activeAsset;
         private Action _onFinishCallback;
         private bool _isPlaying;
         private float _inputLockTimer;
+        private float _skipHoldTimer;
+        private const float SkipHoldDuration = 0.45f;
         private GameInputReader _input;
+
+        private void Start()
+        {
+            if (dialogueUI != null)
+            {
+                dialogueUI.OnSkipRequested += SkipCurrentDialogue;
+                dialogueUI.OnStandaloneLogButtonClicked += ToggleStandaloneLog;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (dialogueUI != null)
+            {
+                dialogueUI.OnSkipRequested -= SkipCurrentDialogue;
+                dialogueUI.OnStandaloneLogButtonClicked -= ToggleStandaloneLog;
+            }
+        }
+
+        public void ToggleStandaloneLog()
+        {
+            if (dialogueUI == null) return;
+            if (_isPlaying)
+            {
+                dialogueUI.ToggleLog(_recentLog);
+                _inputLockTimer = 0.14f;
+                return;
+            }
+            if (dialogueUI.IsLogOpen)
+            {
+                dialogueUI.CloseLog();
+                GameInputReader.SuppressMouseAction(0.22f);
+                if (GameRoot.Instance != null && GameRoot.Instance.State != null &&
+                    GameRoot.Instance.State.CurrentState == GameState.BundleUI)
+                    GameRoot.Instance.State.ReturnToGameplay();
+                return;
+            }
+            if (GameRoot.Instance != null && GameRoot.Instance.State != null && GameRoot.Instance.State.IsGameplayActive)
+            {
+                GameRoot.Instance.State.SetState(GameState.BundleUI);
+                dialogueUI.ToggleLog(_recentLog);
+            }
+        }
+
+        public void SkipCurrentDialogue()
+        {
+            if (!_isPlaying) return;
+            if (dialogueUI != null && dialogueUI.IsShowingChoices) return;
+            _skipHoldTimer = 0f;
+            if (dialogueUI != null) dialogueUI.SetSkipProgress(0f, false);
+            for (int i = _currentIndex + 1; i < _queue.Count; i++)
+            {
+                string entry = _queue[i].speaker + ": " + _queue[i].body;
+                _recentLog.Add(entry);
+                if (_recentLog.Count > MaxLogEntries) _recentLog.RemoveAt(0);
+            }
+            if (GameRoot.Instance != null && GameRoot.Instance.Audio != null) GameRoot.Instance.Audio.PlayUIClick();
+            if (_activeAsset != null && _activeAsset.choices != null && _activeAsset.choices.Count > 0)
+            {
+                _currentIndex = Mathf.Max(0, _queue.Count - 1);
+                ShowCurrentLine(keepOtherSide: true);
+                if (dialogueUI != null) dialogueUI.CompleteTypewriterImmediate();
+                PresentChoices(_activeAsset);
+                return;
+            }
+            FinishDialogue(skipRewards: false);
+        }
+
+        private bool IsSkipKeyHeld()
+        {
+#if ENABLE_INPUT_SYSTEM
+            var kb = UnityEngine.InputSystem.Keyboard.current;
+            if (kb != null && (kb.tabKey.isPressed || kb.leftCtrlKey.isPressed)) return true;
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            if (Input.GetKey(KeyCode.Tab) || Input.GetKey(KeyCode.LeftControl)) return true;
+#endif
+            return false;
+        }
 
         public bool IsDialogueActive => _isPlaying;
         public IReadOnlyList<string> RecentLog => _recentLog;
@@ -154,7 +234,20 @@ namespace MoonpetalValley.Narrative
 
         private void Update()
         {
-            if (!_isPlaying) return;
+            if (!_isPlaying)
+            {
+                if (dialogueUI != null && dialogueUI.IsLogOpen)
+                {
+                    bool closeKey = WasLogKeyPressed();
+                    if (!closeKey && UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame) closeKey = true;
+                    if (closeKey) ToggleStandaloneLog();
+                }
+                else if (WasLogKeyPressed())
+                {
+                    ToggleStandaloneLog();
+                }
+                return;
+            }
             if (_inputLockTimer > 0f)
             {
                 _inputLockTimer -= Time.unscaledDeltaTime;
@@ -189,6 +282,22 @@ namespace MoonpetalValley.Narrative
                 if (_input != null && _input.HotbarSlotPressed == 0) dialogueUI.PickChoice(0);
                 else if (_input != null && _input.HotbarSlotPressed == 1) dialogueUI.PickChoice(1);
                 return;
+            }
+
+            if (IsSkipKeyHeld())
+            {
+                _skipHoldTimer += Time.unscaledDeltaTime;
+                if (dialogueUI != null) dialogueUI.SetSkipProgress(_skipHoldTimer / SkipHoldDuration, true);
+                if (_skipHoldTimer >= SkipHoldDuration)
+                {
+                    SkipCurrentDialogue();
+                    return;
+                }
+            }
+            else if (_skipHoldTimer > 0f)
+            {
+                _skipHoldTimer = 0f;
+                if (dialogueUI != null) dialogueUI.SetSkipProgress(0f, true);
             }
 
             bool advance = _input != null && (_input.InteractPressed || _input.DashPressed || _input.ActionPressed);
@@ -394,6 +503,8 @@ namespace MoonpetalValley.Narrative
 
         private void FinishDialogue(bool skipRewards = false)
         {
+            _skipHoldTimer = 0f;
+            GameInputReader.SuppressMouseAction(0.22f);
             _isPlaying = false;
             if (dialogueUI != null) dialogueUI.Hide();
 

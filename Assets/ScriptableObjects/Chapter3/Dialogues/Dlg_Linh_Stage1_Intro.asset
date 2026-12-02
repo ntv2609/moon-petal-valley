@@ -15,33 +15,39 @@ MonoBehaviour:
   dialogueID: dlg_linh_stage1_intro
   lines:
   - speakerNameKey: Linh
-    textKey: "Ch\xE0o ch\u1ECB Wen! Em l\xE0 Linh, ng\u01B0\u1EDDi s\u01B0u t\u1EA7m th\u1EA3o m\u1ED9c v\u1EEBa qua c\u1EA7u m\u1EDBi s\u1EEDa s\xE1ng nay."
+    textKey: "Ch\xE0o ch\u1ECB Wen! Em l\xE0 Linh, ng\u01B0\u1EDDi hay \u0111i t\xECm th\u1EA3o m\u1ED9c quanh b\u1EDD s\xF4ng. S\xE1ng nay th\u1EA5y c\xE2y c\u1EA7u s\u1EEDa xong, em m\u1EEBng qu\xE1 n\xEAn gh\xE9 sang l\xE0ng ngay."
     portraitOverride: {fileID: 0}
     speakerId: linh
     requiredFlag: 
     blockedFlag: 
   - speakerNameKey: Wen
-    textKey: "Ch\xE0o m\u1EEBng em t\u1EDBi Moonpetal! Nghe n\xF3i em mu\u1ED1n g\xF3p m\u1ED9t gian h\xE0ng cho Ch\u1EE3 \u0110\xEAm?"
+    textKey: "Ch\xE0o em, Linh. M\u1ECDi ng\u01B0\u1EDDi \u0111ang mu\u1ED1n m\u1EDF l\u1EA1i Ch\u1EE3 \u0110\xEAm B\u1EDD S\xF4ng sau nhi\u1EC1u n\u0103m, m\xE0 ch\u1ECB ch\u01B0a t\u1EEBng chu\u1EA9n b\u1ECB d\u1ECBp n\xE0y bao gi\u1EDD."
     portraitOverride: {fileID: 0}
     speakerId: wen
     requiredFlag: 
     blockedFlag: 
   - speakerNameKey: Linh
-    textKey: "D\u1EA1 v\xE2ng! Em h\xE1i s\u1EB5n \xEDt C\xFAc B\u1EDD S\xF4ng b\xEAn b\u1EDD n\u01B0\u1EDBc, ch\u1ECB c\u1EA7m l\xE0m nguy\xEAn li\u1EC7u th\u1EED nh\xE9."
+    textKey: "B\xEAn b\u1EDD s\xF4ng ph\xEDa \u0110\xF4ng \u0111ang n\u1EDF r\u1ED9 C\xFAc B\u1EDD S\xF4ng, em h\xE1i s\u1EB5n m\u1ED9t \xEDt bi\u1EBFu ch\u1ECB n\xE8. H\xF4m n\xE0o thi\u1EBFu nguy\xEAn li\u1EC7u ch\u1ECB c\u1EE9 ra \u0111\xF3 h\xE1i th\xEAm."
     portraitOverride: {fileID: 0}
     speakerId: linh
     requiredFlag: 
     blockedFlag: 
-  - speakerNameKey: Lumi
-    textKey: "Nh\u1EDB gh\xE9 l\xF2 b\xE1nh b\xE0 Hana n\u1EEFa nh\xE9 Wen, t\u1EDB th\u1EA5y c\xF3 \xE1nh D\u01B0 \xC2m \u1EA5m \xE1p \u0111ang ph\xE1t s\xE1ng \u1EDF \u0111\xF3!"
+  - speakerNameKey: Linh
+    textKey: "Tr\u01B0\u1EDBc khi b\xE0y bi\u1EC7n, ch\u1ECB th\u1EED gh\xE9 qua l\xF2 b\xE1nh c\u0169 c\u1EE7a b\xE0 Hana xem sao, nghe d\xE2n l\xE0ng b\u1EA3o h\u01A1i \u1EA5m t\u1EEB nh\u1EEFng m\xF9a Ch\u1EE3 \u0110\xEAm x\u01B0a v\u1EABn c\xF2n v\u01B0\u01A1ng \u1EDF \u0111\xF3."
     portraitOverride: {fileID: 0}
-    speakerId: lumi
+    speakerId: linh
+    requiredFlag: 
+    blockedFlag: 
+  - speakerNameKey: Linh
+    textKey: "C\xF2n m\u1EA5y m\xF3n qu\xE0 mang ra ch\u1EE3 th\xEC m\xECnh c\u1EE9 gom nguy\xEAn li\u1EC7u r\u1ED3i l\xE0m d\u1EA7n t\u1EA1i b\xE0n g\u1ED7 \u1EDF qu\u1EA3ng tr\u01B0\u1EDDng trong ba ng\xE0y t\u1EDBi. T\u1EDBi t\u1ED1i ng\xE0y th\u1EE9 ba, khi m\u1ECDi ng\u01B0\u1EDDi d\u1EF1ng xong gian h\xE0ng ngo\xE0i c\u1EA7u l\xE0 Ch\u1EE3 \u0110\xEAm s\u1EBD l\xEAn \u0111\xE8n th\xF4i!"
+    portraitOverride: {fileID: 0}
+    speakerId: linh
     requiredFlag: 
     blockedFlag: 
   choices: []
   setsStoryFlagOnFinish: flag_ch3_started
-  givesItemOnFinish: {fileID: 0}
-  givesItemAmount: 0
+  givesItemOnFinish: {fileID: 11400000, guid: 2da01c8541193774ea7338c2d8fe1820, type: 2}
+  givesItemAmount: 2
   extraRewards: []
   consumesRequiredItem: {fileID: 0}
   consumesAmount: 0

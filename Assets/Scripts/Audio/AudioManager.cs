@@ -24,10 +24,16 @@ namespace MoonpetalValley.Audio
         private float _bgmBaseVolume = 0.25f;
         private float _sfxVolumeScale = 1f;
         private float _suppressStaminaSlashUntil;
+        private AudioClip _sfxHealClip;
+        private AudioClip _sfxBuffClip;
+        private AudioClip _sfxPlayerHurtClip;
+        private AudioClip _sfxLowHpBeatClip;
+        private AudioClip _sfxEnemyHitCrispClip;
 
         private void Awake()
         {
             BuildCharacterVoiceBlips();
+            BuildCombatFeedbackClips();
         }
 
         private void OnEnable()
@@ -181,6 +187,133 @@ namespace MoonpetalValley.Audio
         }
 
         public void PlayUIClick() => PlaySFX(sfxUiClick, 0.45f);
+
+        private void BuildCombatFeedbackClips()
+        {
+            _sfxHealClip = CreateChimeArpeggioClip("sfx_heal_proc", new float[] { 523.25f, 659.25f, 783.99f }, 0.34f);
+            _sfxBuffClip = CreateBuffWhooshClip("sfx_buff_proc", 0.38f);
+            _sfxPlayerHurtClip = CreatePlayerHurtClip("sfx_player_hurt_proc", 0.22f);
+            _sfxLowHpBeatClip = CreateHeartbeatClip("sfx_low_hp_beat_proc", 0.16f);
+            _sfxEnemyHitCrispClip = CreateEnemyHitCrispClip("sfx_enemy_hit_crisp_proc", 0.10f);
+        }
+
+        private static AudioClip CreateChimeArpeggioClip(string clipName, float[] freqs, float durationSec)
+        {
+            int sr = 22050;
+            int samples = Mathf.Max(512, Mathf.RoundToInt(sr * durationSec));
+            float[] data = new float[samples];
+            int seg = samples / Mathf.Max(1, freqs.Length);
+            for (int i = 0; i < samples; i++)
+            {
+                float t = (float)i / sr;
+                int idx = Mathf.Min(freqs.Length - 1, i / Mathf.Max(1, seg));
+                float localNorm = (float)(i - idx * seg) / Mathf.Max(1, seg);
+                float env = Mathf.Sin(Mathf.Clamp01(localNorm) * Mathf.PI) * (1f - (float)i / samples * 0.35f);
+                float f = freqs[idx];
+                float sig = Mathf.Sin(2f * Mathf.PI * f * t) * 0.65f + Mathf.Sin(2f * Mathf.PI * f * 2f * t) * 0.22f;
+                data[i] = sig * env * 0.42f;
+            }
+            AudioClip clip = AudioClip.Create(clipName, samples, 1, sr, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        private static AudioClip CreateBuffWhooshClip(string clipName, float durationSec)
+        {
+            int sr = 22050;
+            int samples = Mathf.Max(512, Mathf.RoundToInt(sr * durationSec));
+            float[] data = new float[samples];
+            float phase = 0f;
+            for (int i = 0; i < samples; i++)
+            {
+                float norm = (float)i / samples;
+                float freq = Mathf.Lerp(260f, 680f, norm * norm);
+                phase += 2f * Mathf.PI * freq / sr;
+                float env = Mathf.Sin(norm * Mathf.PI) * Mathf.Pow(1f - norm * 0.4f, 1.2f);
+                float tone = Mathf.Sin(phase) * 0.55f + Mathf.Sin(phase * 1.5f) * 0.25f;
+                data[i] = tone * env * 0.45f;
+            }
+            AudioClip clip = AudioClip.Create(clipName, samples, 1, sr, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        private static AudioClip CreatePlayerHurtClip(string clipName, float durationSec)
+        {
+            int sr = 22050;
+            int samples = Mathf.Max(512, Mathf.RoundToInt(sr * durationSec));
+            float[] data = new float[samples];
+            float phase = 0f;
+            uint rng = 2463534242u;
+            for (int i = 0; i < samples; i++)
+            {
+                float norm = (float)i / samples;
+                float freq = Mathf.Lerp(175f, 64f, norm);
+                phase += 2f * Mathf.PI * freq / sr;
+                rng ^= rng << 13; rng ^= rng >> 17; rng ^= rng << 5;
+                float noise = ((rng & 0xFFFF) / 32768f - 1f) * Mathf.Clamp01(1f - norm * 4.5f) * 0.35f;
+                float env = Mathf.Pow(1f - norm, 1.7f);
+                data[i] = (Mathf.Sin(phase) * 0.78f + noise) * env * 0.62f;
+            }
+            AudioClip clip = AudioClip.Create(clipName, samples, 1, sr, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        private static AudioClip CreateHeartbeatClip(string clipName, float durationSec)
+        {
+            int sr = 22050;
+            int samples = Mathf.Max(512, Mathf.RoundToInt(sr * durationSec));
+            float[] data = new float[samples];
+            for (int i = 0; i < samples; i++)
+            {
+                float t = (float)i / sr;
+                float norm = (float)i / samples;
+                float env = Mathf.Sin(norm * Mathf.PI) * (1f - norm * 0.5f);
+                data[i] = Mathf.Sin(2f * Mathf.PI * 58f * t) * env * 0.48f;
+            }
+            AudioClip clip = AudioClip.Create(clipName, samples, 1, sr, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        private static AudioClip CreateEnemyHitCrispClip(string clipName, float durationSec)
+        {
+            int sr = 22050;
+            int samples = Mathf.Max(256, Mathf.RoundToInt(sr * durationSec));
+            float[] data = new float[samples];
+            float phase = 0f;
+            uint rng = 135792468u;
+            for (int i = 0; i < samples; i++)
+            {
+                float norm = (float)i / samples;
+                float freq = Mathf.Lerp(340f, 130f, norm);
+                phase += 2f * Mathf.PI * freq / sr;
+                rng ^= rng << 13; rng ^= rng >> 17; rng ^= rng << 5;
+                float snap = ((rng & 0xFFFF) / 32768f - 1f) * Mathf.Clamp01(1f - norm * 6f) * 0.42f;
+                float env = Mathf.Pow(1f - norm, 2.0f);
+                data[i] = (Mathf.Sin(phase) * 0.58f + snap) * env * 0.50f;
+            }
+            AudioClip clip = AudioClip.Create(clipName, samples, 1, sr, false);
+            clip.SetData(data, 0);
+            return clip;
+        }
+
+        public void PlayHealSfx() => PlaySFX(_sfxHealClip != null ? _sfxHealClip : sfxBloom, 0.58f);
+        public void PlayBuffSfx() => PlaySFX(_sfxBuffClip != null ? _sfxBuffClip : sfxBloom, 0.62f);
+        public void PlayPlayerHurtSfx() => PlaySFX(_sfxPlayerHurtClip != null ? _sfxPlayerHurtClip : sfxHit, 0.72f);
+        public void PlayLowHpHeartbeatSfx() => PlaySFX(_sfxLowHpBeatClip, 0.24f);
+
+        public void PlayEnemyHitCrispSfx(bool heavy = false)
+        {
+            if (IsMuted || sfxSource == null) return;
+            AudioClip clip = _sfxEnemyHitCrispClip != null ? _sfxEnemyHitCrispClip : sfxHit;
+            if (clip == null) return;
+            float prevPitch = sfxSource.pitch;
+            sfxSource.pitch = heavy ? Random.Range(0.86f, 0.96f) : Random.Range(1.00f, 1.14f);
+            sfxSource.PlayOneShot(clip, heavy ? 0.60f : 0.46f);
+            sfxSource.pitch = prevPitch;
+        }
 
         private void HandleItemChanged(string _, int __) => PlaySFX(sfxPickup, 0.45f);
         private void HandleEnemyDefeated(string _) => PlaySFX(sfxHit, 0.65f);

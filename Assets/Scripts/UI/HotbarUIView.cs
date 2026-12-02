@@ -144,7 +144,7 @@ namespace MoonpetalValley.UI
                 if (slotCounts != null && i < slotCounts.Length && slotCounts[i] != null)
                 {
                     if (slot == null || slot.IsEmpty) slotCounts[i].text = "";
-                    else if (slot.item.itemID == "item_watering_can") slotCounts[i].text = inv.WateringCanCharges + "/20";
+                    else if (slot.item.itemID == "item_watering_can" || slot.item.itemID == "item_watering_can_lv2") slotCounts[i].text = inv.WateringCanCharges + "/" + inv.CurrentMaxWaterCharges;
                     else if (slot.amount > 1) slotCounts[i].text = slot.amount.ToString();
                     else slotCounts[i].text = "";
                 }

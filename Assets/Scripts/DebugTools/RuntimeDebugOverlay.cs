@@ -57,6 +57,9 @@ namespace MoonpetalValley.DebugTools
                 if (GameRoot.Instance != null && GameRoot.Instance.Flags != null)
                 {
                     GameRoot.Instance.Flags.ClearAllFlags();
+                    StoryProgressionPresets.ClearAllChapter2State();
+                    StoryProgressionPresets.ClearAllChapter3State();
+                    StoryProgressionPresets.RefreshActiveSceneWorldObjects();
                     RefreshStatusText();
                 }
             });
@@ -320,14 +323,10 @@ namespace MoonpetalValley.DebugTools
             int logicalStage = stageCode >= 50 ? 5 : stageCode;
             bool swampCleared = stageCode == 51 || logicalStage >= 6;
 
-            // Luôn đồng bộ nền Chương 1 + Lưỡi Hái Trăng
-            f.SetFlag("flag_intro_cutscene_done", true);
-            f.SetFlag("flag_tutorial_done", true);
-            f.SetFlag("flag_lumi_awakened", true);
-            f.SetFlag("flag_nv1_completed", true);
+            // Đồng bộ toàn bộ cờ Chương 1 + xóa sạch dữ liệu Chương 3 nếu nhảy lùi
+            StoryProgressionPresets.ApplyChapter1Complete();
+            StoryProgressionPresets.ClearAllChapter3State();
             f.SetFlag("flag_ch2_entered_riverbank", true);
-            if (inv != null && !inv.HasItem("item_moon_sickle", 1))
-                inv.AddItemById("item_moon_sickle", 1, false);
 
             // Đồng bộ toàn bộ 15 cờ tuyến tính Chương 2
             f.SetFlag(Chapter2StateManager.FlagSoloBridgeFailed, logicalStage >= 1);
@@ -392,15 +391,8 @@ namespace MoonpetalValley.DebugTools
                 return;
             }
 
-            // Đang ở đúng scene -> ép đồng bộ ngay các controller đang chạy
-            var schedules = UnityEngine.Object.FindObjectsByType<Chapter2NPCSchedule>(FindObjectsInactive.Include);
-            for (int i = 0; i < schedules.Length; i++) schedules[i].ForceRefreshSchedule();
-
-            var barriers = UnityEngine.Object.FindObjectsByType<SwampMistBarrierController>(FindObjectsInactive.Include);
-            for (int i = 0; i < barriers.Length; i++) barriers[i].RefreshBarrierState();
-
-            var waveArena = UnityEngine.Object.FindAnyObjectByType<SwampWaveCombatController>();
-            if (waveArena != null) waveArena.SyncFromFlags();
+            // Đang ở đúng scene -> ép đồng bộ ngay toàn bộ controller & world objects
+            StoryProgressionPresets.RefreshActiveSceneWorldObjects();
 
             if (stageCode == 0)
             {
@@ -506,32 +498,19 @@ namespace MoonpetalValley.DebugTools
         private void OnClickSkipPrologue()
         {
             if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
-            var f = GameRoot.Instance.Flags;
-            f.SetFlag("flag_intro_cutscene_done", true);
-            f.SetFlag("flag_intro_letter_read", true);
-            f.SetFlag("flag_greenhouse_cleared", true);
-            f.SetFlag("flag_lumi_awakened", true);
-            f.SetFlag("flag_solo_plant_failed", true);
-            f.SetFlag("flag_tutorial_done", true);
-            if (GameRoot.Instance.Inventory != null)
+            StoryProgressionPresets.ApplyChapter1PrologueOnly();
+            if (GameRoot.Instance.Inventory != null && !GameRoot.Instance.Inventory.HasItem("item_moonpetal_seed_core", 1))
                 GameRoot.Instance.Inventory.AddItemById("item_moonpetal_seed_core", 1, false);
-            GameEventBus.RaiseToastRequested("Đã bỏ qua Mở Đầu!");
+            StoryProgressionPresets.RefreshActiveSceneWorldObjects();
+            GameEventBus.RaiseToastRequested("Đã bỏ qua Mở Đầu (đồng bộ sạch Nhà Kính)!");
             RefreshStatusText();
         }
 
         private void OnClickPrepClimax()
         {
             if (GameRoot.Instance == null) return;
-            OnClickSkipPrologue();
-            var f = GameRoot.Instance.Flags;
-            f.SetFlag("flag_met_bach_at_gate", true);
-            f.SetFlag("flag_garden_slimes_cleared", true);
-            f.SetFlag("flag_garden_bench_cleaned", true);
-            f.SetFlag("flag_hana_bread_done", true);
-            f.SetFlag("flag_toby_cat_slimes_cleared", true);
-            f.SetFlag("flag_toby_cat_saved", true);
-            f.SetFlag("flag_otis_mailbox_fixed", true);
-            f.SetFlag("flag_bach_letters_read", true);
+            StoryProgressionPresets.ApplyChapter1PreClimax();
+            StoryProgressionPresets.RefreshActiveSceneWorldObjects();
 
             var inv = GameRoot.Instance.Inventory;
             if (inv != null)

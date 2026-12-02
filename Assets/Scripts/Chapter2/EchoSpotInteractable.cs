@@ -12,6 +12,7 @@ namespace MoonpetalValley.Chapter2
         [SerializeField] private float interactRadius = 2.2f;
         [SerializeField] private DialogueData postEchoDialogue;
         [SerializeField] private SpriteRenderer shimmerRenderer;
+        [SerializeField] private bool lockAfterCompleted = true;
 
         private bool IsAlreadyCompleted()
         {
@@ -25,6 +26,7 @@ namespace MoonpetalValley.Chapter2
             get
             {
                 if (!gameObject.activeInHierarchy || echoData == null) return false;
+                if (lockAfterCompleted && IsAlreadyCompleted()) return false;
                 if (EchoManager.Instance != null && EchoManager.Instance.IsPlaying) return false;
                 if (Chapter2StateManager.Instance != null)
                 {

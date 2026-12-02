@@ -3,6 +3,7 @@ using UnityEngine.InputSystem;
 using MoonpetalValley.Core;
 using MoonpetalValley.Data;
 using MoonpetalValley.Inventory;
+using MoonpetalValley.VFX;
 
 namespace MoonpetalValley.Player {
     public class PlayerCombatBuffController : MonoBehaviour {
@@ -115,35 +116,44 @@ namespace MoonpetalValley.Player {
             var player = Object.FindAnyObjectByType<PlayerController2D>();
             Vector3 popPos = player != null ? player.transform.position + Vector3.up * 0.9f : Vector3.zero;
 
+            Vector3 vfxPos = player != null ? player.transform.position : Vector3.zero;
+            var vfx = CombatFeedbackVfxController.GetOrCreate();
+
             if (itemId == ItemMoonElixirId) {
                 stats.RestoreStats(20, 85, true);
                 if (player != null) player.GrantInvulnerability(2.0f);
+                if (vfx != null) vfx.TriggerHealVfx(vfxPos, new Color(0.50f, 0.95f, 1f, 1f), true);
                 if (JuiceEffectsManager.Instance != null)
-                    JuiceEffectsManager.Instance.SpawnFloatingNumber(popPos, "+85 Máu & Bất Tử!", new Color(0.55f, 0.94f, 1f));
+                    JuiceEffectsManager.Instance.SpawnFloatingNumber(popPos, "+85 HP", new Color(0.55f, 0.96f, 1f), true);
+                if (GameRoot.Instance.Audio != null) GameRoot.Instance.Audio.PlayHealSfx();
                 GameEventBus.RaiseToastRequested("Đã uống Tinh Chất Ánh Trăng: +85 Máu, +20 Thể Lực & 2s Bất Tử!");
             }
             else if (itemId == ItemDewTeaId) {
                 stats.RestoreStats(15, 45, true);
+                if (vfx != null) vfx.TriggerHealVfx(vfxPos, new Color(0.45f, 1f, 0.68f, 1f), false);
                 if (JuiceEffectsManager.Instance != null)
-                    JuiceEffectsManager.Instance.SpawnFloatingNumber(popPos, "+45 Máu!", new Color(0.55f, 1f, 0.72f));
+                    JuiceEffectsManager.Instance.SpawnFloatingNumber(popPos, "+45 HP", new Color(0.55f, 1f, 0.72f));
+                if (GameRoot.Instance.Audio != null) GameRoot.Instance.Audio.PlayHealSfx();
                 GameEventBus.RaiseToastRequested("Đã uống Trà Sương Ấm: +45 Máu & +15 Thể Lực!");
             }
             else if (itemId == ItemNightfireCakeId) {
                 _nightfireTimer = 45f;
                 stats.RestoreStats(20, 10, false);
+                if (vfx != null) vfx.TriggerBuffBurstVfx(vfxPos, new Color(1f, 0.62f, 0.22f, 1f));
                 if (JuiceEffectsManager.Instance != null)
-                    JuiceEffectsManager.Instance.SpawnFloatingNumber(popPos, "Bánh Lửa Đêm! +40% DMG", new Color(1f, 0.65f, 0.28f));
+                    JuiceEffectsManager.Instance.SpawnFloatingNumber(popPos, "+40% DMG", new Color(1f, 0.70f, 0.28f), true);
+                if (GameRoot.Instance.Audio != null) GameRoot.Instance.Audio.PlayBuffSfx();
                 GameEventBus.RaiseToastRequested("Bánh Lửa Đêm kích hoạt 45s: +40% Sát Thương & +25% Tốc Độ!");
             }
             else {
                 int stam = Mathf.Max(0, data.staminaRestore);
                 int hp = Mathf.Max(0, data.lightHPRestore);
                 stats.RestoreStats(stam, hp, data.clearsExhaustionPenalty);
+                if (vfx != null) vfx.TriggerHealVfx(vfxPos, new Color(1f, 0.90f, 0.48f, 1f), false);
                 if (JuiceEffectsManager.Instance != null)
-                    JuiceEffectsManager.Instance.SpawnFloatingNumber(popPos, hp > 0 ? ("+" + hp + " Máu") : ("+" + stam + " Thể Lực"), new Color(1f, 0.92f, 0.55f));
+                    JuiceEffectsManager.Instance.SpawnFloatingNumber(popPos, hp > 0 ? ("+" + hp + " HP") : ("+" + stam + " TL"), new Color(1f, 0.92f, 0.55f));
+                if (GameRoot.Instance.Audio != null) GameRoot.Instance.Audio.PlayHealSfx();
             }
-
-            if (GameRoot.Instance.Audio != null) GameRoot.Instance.Audio.PlayUIClick();
             return true;
         }
 

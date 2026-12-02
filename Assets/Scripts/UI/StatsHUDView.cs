@@ -14,11 +14,15 @@ namespace MoonpetalValley.UI
         [SerializeField] private TMP_Text staminaText;
         [SerializeField] private GameObject exhaustedBadge;
 
-        private const float LowThreshold = 0.25f;
+        private const float LowThreshold = 0.30f;
 
         private float _hpRatio = 1f;
         private float _staminaRatio = 1f;
         private bool _isExhausted;
+        private int _lastHpValue = -1;
+        private float _hpHurtFlashTimer;
+        private float _hpHealFlashTimer;
+        private Vector3 _hpBaseScale = Vector3.one;
 
         private readonly Color _hpBaseColor = Color.white;
         private readonly Color _hpDangerColor = new Color(1.0f, 0.36f, 0.36f, 1f);
@@ -30,6 +34,7 @@ namespace MoonpetalValley.UI
 
         private void Awake()
         {
+            if (lightHPFill != null) _hpBaseScale = lightHPFill.rectTransform.localScale;
             if (exhaustedBadge != null)
             {
                 var badgeTmp = exhaustedBadge.GetComponentInChildren<TMP_Text>(true);
@@ -71,14 +76,30 @@ namespace MoonpetalValley.UI
 
             if (lightHPFill != null)
             {
-                if (_hpRatio <= LowThreshold)
+                if (_hpHurtFlashTimer > 0f)
+                {
+                    _hpHurtFlashTimer = Mathf.Max(0f, _hpHurtFlashTimer - Time.unscaledDeltaTime);
+                    float k = _hpHurtFlashTimer / 0.28f;
+                    lightHPFill.color = Color.Lerp(_hpBaseColor, new Color(1f, 0.24f, 0.22f, 1f), k);
+                    lightHPFill.rectTransform.localScale = _hpBaseScale * (1f + 0.08f * k);
+                }
+                else if (_hpHealFlashTimer > 0f)
+                {
+                    _hpHealFlashTimer = Mathf.Max(0f, _hpHealFlashTimer - Time.unscaledDeltaTime);
+                    float k = _hpHealFlashTimer / 0.26f;
+                    lightHPFill.color = Color.Lerp(_hpBaseColor, new Color(0.55f, 1f, 0.78f, 1f), k);
+                    lightHPFill.rectTransform.localScale = _hpBaseScale * (1f + 0.05f * k);
+                }
+                else if (_hpRatio <= LowThreshold)
                 {
                     float pulse = 0.5f + 0.5f * Mathf.Sin(t * 7.8f);
                     lightHPFill.color = Color.Lerp(_hpBaseColor, _hpDangerColor, pulse);
+                    lightHPFill.rectTransform.localScale = _hpBaseScale;
                 }
                 else
                 {
                     lightHPFill.color = _hpBaseColor;
+                    lightHPFill.rectTransform.localScale = _hpBaseScale;
                 }
             }
 
@@ -104,6 +125,12 @@ namespace MoonpetalValley.UI
 
         private void HandleLightHPChanged(int current, int max)
         {
+            if (_lastHpValue >= 0)
+            {
+                if (current < _lastHpValue) _hpHurtFlashTimer = 0.28f;
+                else if (current > _lastHpValue) _hpHealFlashTimer = 0.26f;
+            }
+            _lastHpValue = current;
             _hpRatio = max > 0 ? Mathf.Clamp01((float)current / max) : 0f;
             if (lightHPFill != null) lightHPFill.fillAmount = _hpRatio;
             if (lightHPText != null) lightHPText.text = string.Format("Máu Ánh Sáng: {0}/{1}", current, max);

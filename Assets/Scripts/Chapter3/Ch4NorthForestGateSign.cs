@@ -1,5 +1,7 @@
 using UnityEngine;
 using MoonpetalValley.Core;
+using MoonpetalValley.Chapter2;
+using MoonpetalValley.Chapter4;
 
 namespace MoonpetalValley.Chapter3
 {
@@ -37,7 +39,7 @@ namespace MoonpetalValley.Chapter3
 
         private void HandleFlagChanged(string flagId, bool _)
         {
-            if (flagId == Chapter3StateManager.FlagCh3Completed)
+            if (flagId == Chapter3StateManager.FlagCh3Completed || flagId == Chapter4StateManager.FlagCh4Started)
                 RefreshVisual();
         }
 
@@ -57,7 +59,7 @@ namespace MoonpetalValley.Chapter3
         private void Update()
         {
             if (unlockedGlowRenderer == null || !unlockedGlowRenderer.enabled || !_glowInit) return;
-            float bob = Mathf.Sin(Time.time * 3.0f) * 0.06f;
+            float bob = Mathf.Sin(Time.time * 2.8f) * 0.04f;
             unlockedGlowRenderer.transform.localPosition = _glowBaseLocalPos + new Vector3(0f, bob, 0f);
         }
 
@@ -73,10 +75,10 @@ namespace MoonpetalValley.Chapter3
 
         public float InteractRadius => interactRadius;
         public Vector2 InteractionWorldPosition => transform.position;
-        public Vector3 PointerAnchorPosition => transform.position + new Vector3(0f, 1.25f, 0f);
+        public Vector3 PointerAnchorPosition => transform.position + new Vector3(0f, 1.15f, 0f);
         public string InteractionPromptLabel => IsUnlocked()
-            ? "Lối Vào Rừng Phía Bắc - Chương 4 [E]"
-            : "Biển Chỉ Đường Rừng Phía Bắc [E]";
+            ? "Tiến Vào Rừng Thì Thầm (Chương 4)"
+            : "Biển Chỉ Đường Rừng Phía Bắc";
 
         public void Interact()
         {
@@ -94,17 +96,39 @@ namespace MoonpetalValley.Chapter3
                 return;
             }
 
-            Chapter3StateManager st = Chapter3StateManager.Instance;
-            int ksCount = st != null ? st.CollectedKeepsakeCount : 7;
-            int warmth = st != null ? Mathf.RoundToInt(st.WarmthScore) : 100;
+            bool alreadyStarted = GameRoot.Instance.Flags != null &&
+                                  GameRoot.Instance.Flags.HasFlag(Chapter4StateManager.FlagCh4Started);
 
-            var unlockedLines = new (string speaker, string body)[]
+            if (!alreadyStarted)
             {
-                ("Biển Chỉ Đường", "Lối Vào Rừng Phía Bắc đã quang sương! Hành trình Chương 4 đang chờ phía trước."),
-                ("Linh", "Chị Wen đã giữ đủ " + ksCount + "/7 Kỷ Vật (Độ Ấm Chợ Đêm: " + warmth + "%). Em sẽ đứng đợi ở bìa rừng ngay khi Chương 4 mở cửa!"),
-                ("Lumi", "Trong lúc chuẩn bị, cậu có thể bấm [K] bất cứ lúc nào để mở lại Sổ Kỷ Vật hoặc dạo quanh thung lũng nhé!")
-            };
-            GameRoot.Instance.Dialogue.StartQuickLines(unlockedLines, null);
+                var introLines = new (string speaker, string body)[]
+                {
+                    ("Biển Chỉ Đường", "Lối mòn dẫn vào Rừng Thì Thầm đã quang sương. Hơi lạnh từ phía Bắc thoảng mùi nhựa thông cổ."),
+                    ("Lumi", "Wen ơi... em thấy ánh lửa trại của Linh và Ông Bach ở ngay bìa rừng phía trước. Mình đi thôi!")
+                };
+                GameRoot.Instance.Dialogue.StartQuickLines(introLines, EnterNorthForest);
+            }
+            else
+            {
+                EnterNorthForest();
+            }
+        }
+
+        private void EnterNorthForest()
+        {
+            if (GameRoot.Instance != null && GameRoot.Instance.Flags != null)
+            {
+                GameRoot.Instance.Flags.SetFlag(Chapter4StateManager.FlagCh4Started, true);
+            }
+            if (Chapter2StateManager.Instance != null)
+            {
+                Chapter2StateManager.Instance.PendingSceneSpawnId = "Spawn_ForestEntrance";
+            }
+            if (GameRoot.Instance != null && GameRoot.Instance.Audio != null)
+            {
+                GameRoot.Instance.Audio.PlayUIClick();
+            }
+            SceneRoadFadeOverlay.TransitionToScene(Chapter4StateManager.NorthForestSceneName);
         }
 
         public void HideLegacyPrompt() { }

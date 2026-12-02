@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
 using MoonpetalValley.Core;
+using MoonpetalValley.VFX;
 using MoonpetalValley.Combat;
 using MoonpetalValley.UI;
 
@@ -156,10 +157,9 @@ namespace MoonpetalValley.Player {
 
             var player = UnityEngine.Object.FindAnyObjectByType<PlayerController2D>();
             if (player != null) {
-                GameObject ftGo = new GameObject("FeverBannerPop");
-                ftGo.transform.position = player.transform.position + new Vector3(0f, 1.15f, 0f);
-                var ft = ftGo.AddComponent<FloatingDamageText>();
-                ft.Initialize("CƠN SỐT ÁNH TRĂNG!", new Color(0.58f, 0.98f, 1f, 1f), vnFont);
+                var vfx = CombatFeedbackVfxController.GetOrCreate();
+                if (vfx != null) vfx.TriggerBuffBurstVfx(player.transform.position, new Color(0.55f, 0.96f, 1f, 1f));
+                if (GameRoot.Instance != null && GameRoot.Instance.Audio != null) GameRoot.Instance.Audio.PlayBuffSfx();
                 EnsureAura(player.transform);
             }
 

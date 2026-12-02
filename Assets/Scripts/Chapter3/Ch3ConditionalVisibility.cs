@@ -78,12 +78,22 @@ namespace MoonpetalValley.Chapter3
             if (_npcs != null)
             {
                 for (int i = 0; i < _npcs.Length; i++)
-                    if (_npcs[i] != null) _npcs[i].enabled = visible;
+                {
+                    if (_npcs[i] == null) continue;
+                    _npcs[i].enabled = visible;
+                    if (visible) InteractionManager.Register(_npcs[i]);
+                    else InteractionManager.Unregister(_npcs[i]);
+                }
             }
             if (_echoSpots != null)
             {
                 for (int i = 0; i < _echoSpots.Length; i++)
-                    if (_echoSpots[i] != null) _echoSpots[i].enabled = visible;
+                {
+                    if (_echoSpots[i] == null) continue;
+                    _echoSpots[i].enabled = visible;
+                    if (visible) InteractionManager.Register(_echoSpots[i]);
+                    else InteractionManager.Unregister(_echoSpots[i]);
+                }
             }
         }
 

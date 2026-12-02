@@ -268,8 +268,7 @@ namespace MoonpetalValley.Combat
 
             int dmg = enemyData != null ? enemyData.contactDamage : 10;
             GameRoot.Instance?.Stats?.TakeLightDamage(dmg, false);
-            JuiceEffectsManager.Instance?.SpawnFloatingNumber(player.transform.position + Vector3.up * 0.7f, "-" + dmg, new Color(1f, 0.42f, 0.36f));
-            JuiceEffectsManager.Instance?.TriggerCameraShake(0.14f, 0.16f);
+                        JuiceEffectsManager.Instance?.TriggerCameraShake(0.14f, 0.16f);
 
             if (enemyData == null || enemyData.appliesSlowOnHit) player.ApplySlow();
         }
@@ -288,8 +287,7 @@ namespace MoonpetalValley.Combat
             _flashTimer = 0.16f;
             if (spriteRenderer != null) spriteRenderer.color = new Color(0.75f, 1f, 1f, 1f);
 
-            JuiceEffectsManager.Instance?.SpawnFloatingNumber(transform.position + Vector3.up * 0.55f, "-" + amount, new Color(0.70f, 0.98f, 1f));
-            JuiceEffectsManager.Instance?.TriggerCameraShake(0.08f, 0.09f);
+            if (JuiceEffectsManager.Instance != null) JuiceEffectsManager.Instance.SpawnEnemyHitFeedback(transform.position + Vector3.up * 0.35f, knockbackDir, amount, amount >= 22);
 
             if (hpBarRoot != null) hpBarRoot.SetActive(true);
             if (hpBarFill != null) hpBarFill.localScale = new Vector3(Mathf.Clamp01((float)_currentHP / maxHP), 1f, 1f);

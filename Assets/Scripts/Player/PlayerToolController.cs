@@ -162,23 +162,25 @@ namespace MoonpetalValley.Player
                     var tile = FarmGridManager.Instance.FindClosestTile(targetPos, 1.1f);
                     if (tile != null && tile.State != FarmTileState.Untilled && !tile.IsWatered)
                     {
-                        if (GameRoot.Instance.Inventory.ConsumeWaterCharge())
+                        bool isAoE = item.itemID == "item_watering_can_lv2"
+                            || (GameRoot.Instance.Flags != null && GameRoot.Instance.Flags.HasFlag("flag_forge_watering_lv2"));
+                        int wateredCount = 0;
+                        if (GameRoot.Instance.Inventory.WateringCanCharges > 0)
                         {
-                            bool isAoE = item.itemID == "item_watering_can_lv2"
-                                || (GameRoot.Instance.Flags != null && GameRoot.Instance.Flags.HasFlag("flag_forge_watering_lv2"));
                             if (isAoE)
                             {
                                 var areaTiles = FarmGridManager.Instance.FindTilesInRadius(tile.transform.position, 1.65f);
                                 for (int k = 0; k < areaTiles.Count; k++)
-                                    if (areaTiles[k] != null && areaTiles[k].State != FarmTileState.Untilled && !areaTiles[k].IsWatered)
-                                        areaTiles[k].TryWater();
-                                if (JuiceEffectsManager.Instance != null)
+                                    if (areaTiles[k] != null && areaTiles[k].State != FarmTileState.Untilled && !areaTiles[k].IsWatered && areaTiles[k].TryWater())
+                                        wateredCount++;
+                                if (JuiceEffectsManager.Instance != null && wateredCount > 0)
                                     JuiceEffectsManager.Instance.SpawnFloatingNumber(tile.transform.position + Vector3.up * 0.7f, "TƯỚI 3x3!", new Color(0.45f, 0.94f, 1f));
                             }
-                            else
-                            {
-                                tile.TryWater();
-                            }
+                            else if (tile.TryWater()) { wateredCount = 1; }
+                        }
+                        int waterCost = (isAoE && wateredCount >= 2) ? 2 : 1;
+                        if (wateredCount > 0 && GameRoot.Instance.Inventory.ConsumeWaterCharge(waterCost))
+                        {
                             int cost = statsConfig != null ? statsConfig.waterStaminaCost : 2;
                             GameRoot.Instance.Stats?.ConsumeStamina(cost);
                             TriggerSwingFeedback(WenToolAnimType.WateringCan);

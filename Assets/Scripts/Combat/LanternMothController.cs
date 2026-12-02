@@ -250,8 +250,6 @@ namespace MoonpetalValley.Combat
         {
             if (_isDefeated || _state == MothState.Dying) return;
             EnterState(MothState.Stunned, Mathf.Max(0.5f, duration));
-            if (JuiceEffectsManager.Instance != null)
-                JuiceEffectsManager.Instance.SpawnFloatingNumber(transform.position + Vector3.up * 0.7f, "Choáng!", new Color(1f, 0.94f, 0.45f));
         }
 
         public void TakePurifyDamage(int amount, Vector2 knockbackDir, float knockbackForce)
@@ -265,8 +263,7 @@ namespace MoonpetalValley.Combat
 
             if (JuiceEffectsManager.Instance != null)
             {
-                JuiceEffectsManager.Instance.SpawnFloatingNumber(transform.position + Vector3.up * 0.6f, "-" + amount, new Color(0.70f, 0.98f, 1f));
-                JuiceEffectsManager.Instance.TriggerCameraShake(0.06f, 0.08f);
+                JuiceEffectsManager.Instance.SpawnEnemyHitFeedback(transform.position + Vector3.up * 0.40f, knockbackDir, amount, amount >= 22);
             }
             if (hpBarRoot != null) hpBarRoot.SetActive(true);
             if (hpBarFill != null)

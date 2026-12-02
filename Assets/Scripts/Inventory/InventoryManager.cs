@@ -18,9 +18,11 @@ namespace MoonpetalValley.Inventory
 
     public class InventoryManager : MonoBehaviour, ISaveable, IResettable
     {
-        public const int TotalSlots = 16;
+        public const int TotalSlots = 32;
         public const int HotbarSize = 8;
         public const int MaxWaterCharges = 20;
+        public const int UpgradedMaxWaterCharges = 45;
+        public int CurrentMaxWaterCharges => (HasItem("item_watering_can_lv2", 1) || (GameRoot.Instance != null && GameRoot.Instance.Flags != null && GameRoot.Instance.Flags.HasFlag("flag_forge_watering_lv2"))) ? UpgradedMaxWaterCharges : MaxWaterCharges;
 
         [SerializeField] private ItemDatabaseSO itemDatabase;
 
@@ -212,6 +214,43 @@ namespace MoonpetalValley.Inventory
             return remaining == 0;
         }
 
+        public bool CanDropItem(ItemData item)
+        {
+            if (item == null) return false;
+            if (item.isQuestProtected) return false;
+            if (item.category == ItemCategory.Tool || item.category == ItemCategory.KeyItem || item.category == ItemCategory.MoonpetalShard)
+                return false;
+            string id = item.itemID ?? "";
+            if (id == "item_hoe" || id == "item_watering_can" || id == "item_watering_can_lv2" || id == "item_hatchet" || id == "item_moon_sickle" || id == "item_moon_sickle_lv2")
+                return false;
+            return true;
+        }
+
+        public bool TryDropSlot(int slotIndex, int amountToDrop, out string failReason)
+        {
+            failReason = "";
+            if (slotIndex < 0 || slotIndex >= TotalSlots) return false;
+            InventorySlot slot = _slots[slotIndex];
+            if (slot == null || slot.IsEmpty) return false;
+            if (!CanDropItem(slot.item))
+            {
+                failReason = "Không thể vứt nông cụ hoặc vật phẩm nhiệm vụ.";
+                return false;
+            }
+            int take = Mathf.Clamp(amountToDrop, 1, slot.amount);
+            ItemData droppedItem = slot.item;
+            slot.amount -= take;
+            if (slot.amount <= 0) { slot.item = null; slot.amount = 0; }
+
+            var player = UnityEngine.Object.FindAnyObjectByType<MoonpetalValley.Player.PlayerController2D>();
+            Vector3 basePos = player != null ? player.transform.position : Vector3.zero;
+            Vector2 offset = new Vector2(UnityEngine.Random.Range(-0.45f, 0.45f), -1.10f + UnityEngine.Random.Range(-0.15f, 0.15f));
+            WorldLootDrop.SpawnRuntimeDrop(droppedItem, take, basePos + (Vector3)offset, 1.25f);
+            OnInventoryChanged?.Invoke();
+            GameEventBus.RaiseToastRequested("Đã vứt " + GetLocalizedItemName(droppedItem) + " x" + take);
+            return true;
+        }
+
         public bool RemoveItem(string itemId, int amount = 1)
         {
             if (string.IsNullOrEmpty(itemId) || amount <= 0) return false;
@@ -276,23 +315,58 @@ namespace MoonpetalValley.Inventory
             return true;
         }
 
-        public bool ConsumeWaterCharge()
+        public bool ReplaceItemInPlace(string oldItemId, string newItemId)
         {
+            ItemData newData = GetItemDataById(newItemId);
+            if (newData == null) return false;
+            bool replaced = false;
+            for (int i = 0; i < TotalSlots; i++)
+            {
+                if (!_slots[i].IsEmpty && _slots[i].item.itemID == oldItemId)
+                {
+                    if (!replaced)
+                    {
+                        _slots[i].item = newData;
+                        _slots[i].amount = 1;
+                        replaced = true;
+                    }
+                    else
+                    {
+                        _slots[i].item = null;
+                        _slots[i].amount = 0;
+                    }
+                }
+            }
+            if (!replaced)
+            {
+                if (!HasItem(newItemId, 1)) AddItem(newData, 1, false);
+            }
+            OnInventoryChanged?.Invoke();
+            GameEventBus.RaiseItemChanged(newItemId, GetItemCount(newItemId));
+            return true;
+        }
+
+        public bool ConsumeWaterCharge(int cost = 1)
+        {
+            int spend = Mathf.Max(1, cost);
             if (WateringCanCharges <= 0)
             {
                 GameEventBus.RaiseToastRequested("Bình Tưới đã hết nước! Hãy ra Giếng Nước bấm [E] để múc đầy.");
                 return false;
             }
-            WateringCanCharges--;
+            WateringCanCharges = Mathf.Max(0, WateringCanCharges - spend);
             OnInventoryChanged?.Invoke();
+            if (WateringCanCharges == 0)
+                GameEventBus.RaiseToastRequested("Bình Tưới vừa cạn nước! Ghé Giếng Nước bấm [E] để múc đầy.");
             return true;
         }
 
-        public void RefillWateringCan()
+        public void RefillWateringCan(bool showToast = true)
         {
-            WateringCanCharges = MaxWaterCharges;
+            int cap = CurrentMaxWaterCharges;
+            WateringCanCharges = cap;
             OnInventoryChanged?.Invoke();
-            GameEventBus.RaiseToastRequested("Đã múc đầy Bình Tưới (20/20).");
+            if (showToast) GameEventBus.RaiseToastRequested(string.Format("Đã múc đầy Bình Tưới ({0}/{0}).", cap));
         }
 
         public string GetLocalizedItemName(ItemData data)
@@ -376,7 +450,7 @@ namespace MoonpetalValley.Inventory
             if (data == null) return;
 
             SelectedHotbarIndex = Mathf.Clamp(data.selectedIndex, 0, HotbarSize - 1);
-            WateringCanCharges = Mathf.Clamp(data.waterCharges, 0, MaxWaterCharges);
+            WateringCanCharges = Mathf.Clamp(data.waterCharges, 0, UpgradedMaxWaterCharges);
 
             if (data.slots != null)
             {

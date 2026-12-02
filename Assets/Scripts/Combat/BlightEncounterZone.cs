@@ -16,11 +16,18 @@ namespace MoonpetalValley.Combat
         private void OnEnable()
         {
             GameEventBus.OnSaveLoaded += SyncWithStoryFlags;
+            GameEventBus.OnStoryFlagChanged += HandleStoryFlagChanged;
         }
 
         private void OnDisable()
         {
             GameEventBus.OnSaveLoaded -= SyncWithStoryFlags;
+            GameEventBus.OnStoryFlagChanged -= HandleStoryFlagChanged;
+        }
+
+        private void HandleStoryFlagChanged(string flagId, bool _)
+        {
+            if (!string.IsNullOrEmpty(completionFlag) && flagId == completionFlag) SyncWithStoryFlags();
         }
 
         private void Start()
@@ -33,16 +40,11 @@ namespace MoonpetalValley.Combat
             if (string.IsNullOrEmpty(completionFlag)) return;
             if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
 
-            if (GameRoot.Instance.Flags.HasFlag(completionFlag))
+            bool isCleared = GameRoot.Instance.Flags.HasFlag(completionFlag);
+            _completed = isCleared;
+            for (int i = 0; i < slimes.Count; i++)
             {
-                _completed = true;
-                for (int i = 0; i < slimes.Count; i++)
-                {
-                    if (slimes[i] != null)
-                    {
-                        slimes[i].gameObject.SetActive(false);
-                    }
-                }
+                if (slimes[i] != null) slimes[i].gameObject.SetActive(!isCleared);
             }
         }
 

@@ -40,7 +40,7 @@ namespace MoonpetalValley.EditorTools
             Sprite linhPortrait = LoadLinhPortrait(linhIdle);
             Sprite ovenGlow = AssetDatabase.LoadAssetAtPath<Sprite>(OvenGlowPath);
 
-            ItemData riverDaisy = AssetDatabase.LoadAssetAtPath<ItemData>(Ch3DataRoot + "/Items/item_river_daisy.asset");
+            ItemData riverDaisy = AssetDatabase.LoadAssetAtPath<ItemData>("Assets/Data/Items/Item_item_river_daisy.asset");
 
             // 1. Build 4 stage dialogues for Linh
             var dlgStage1 = CreateOrUpdateDialogue(
@@ -132,7 +132,7 @@ namespace MoonpetalValley.EditorTools
             {
                 new EchoBeat
                 {
-                    speakerName = "Bà Nội (Thời Trẻ)", speakerId = "mara",
+                    speakerName = "Bà Nội (Thời Trẻ)", speakerId = "grandma_young",
                     bodyText = "Hana à, mẻ bánh mật ong trăng non chín vàng rồi! Kẻo dân làng đợi ngoài cầu đó.",
                     durationSeconds = 4.2f, kaelPlaysAction = true, maraPlaysAction = false,
                     overlayTint = new Color(0.28f, 0.20f, 0.12f, 0.36f)
@@ -146,7 +146,7 @@ namespace MoonpetalValley.EditorTools
                 },
                 new EchoBeat
                 {
-                    speakerName = "Bà Nội (Thời Trẻ)", speakerId = "mara",
+                    speakerName = "Bà Nội (Thời Trẻ)", speakerId = "grandma_young",
                     bodyText = "Chợ Đêm không cần giàu sang, chỉ cần lò còn ấm và mọi người còn nhớ đường về với nhau.",
                     durationSeconds = 4.5f, kaelPlaysAction = true, maraPlaysAction = false,
                     overlayTint = new Color(0.24f, 0.24f, 0.32f, 0.38f)
@@ -380,7 +380,7 @@ namespace MoonpetalValley.EditorTools
             try
             {
                 var sr = go.AddComponent<SpriteRenderer>();
-                sr.sortingLayerName = "Entities";
+                sr.sortingLayerName = "WorldObjects";
                 sr.sprite = idleList.Count > 0 ? idleList[0] : null;
                 sr.color = tint;
 
@@ -460,7 +460,7 @@ namespace MoonpetalValley.EditorTools
             var npcGo = GameObject.Find("NPC_Linh") ?? new GameObject("NPC_Linh");
             npcGo.transform.position = new Vector3(3.8f, 1.8f, 0f);
             var sr = GetOrAdd<SpriteRenderer>(npcGo);
-            sr.sortingLayerName = "Entities";
+            sr.sortingLayerName = "WorldObjects";
             if (linhIdle != null && linhIdle.Length > 0) sr.sprite = linhIdle[0];
 
             GetOrAdd<YSortRenderer>(npcGo);
@@ -486,7 +486,7 @@ namespace MoonpetalValley.EditorTools
             var echoGo = GameObject.Find("EchoSpot_HanaOven") ?? new GameObject("EchoSpot_HanaOven");
             echoGo.transform.position = new Vector3(-5.0f, 3.8f, 0f);
             var esr = GetOrAdd<SpriteRenderer>(echoGo);
-            esr.sortingLayerName = "Entities";
+            esr.sortingLayerName = "WorldObjects";
             esr.sprite = ovenGlow;
             esr.color = new Color(1f, 0.94f, 0.78f, 0.85f);
 

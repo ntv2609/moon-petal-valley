@@ -19,15 +19,21 @@ namespace MoonpetalValley.EditorTools
             bool isCh1Crop16 = p.Contains("/Art/Sprites/Crops/");
             bool isCh2World = p.Contains("/Art/Sprites/Chapter2/");
             bool isCh2Crop32 = p.Contains("/Art/Sprites/Chapter2/Farming/crop_");
+            bool isCh2HeroProp24 = p.Contains("/Art/Sprites/Chapter2/Props/prop_kael_forge") ||
+                                   p.Contains("/Art/Sprites/Chapter2/Farming/prop_brewing_cauldron");
             bool isCh2Mist = p.EndsWith("ch2_river_mist_strip.png");
             bool isCh3World16 = p.Contains("/Art/Sprites/Chapter3/Stalls/") ||
                                 p.Contains("/Art/Sprites/Chapter3/Props/") ||
                                 p.EndsWith("ui_ch3_warmth_heart.png");
+            bool isCh4Sprite = p.Contains("/Art/Sprites/Chapter4/");
+            bool isCh4ItemOrEnemy = p.Contains("/Art/Sprites/Chapter4/Items/") ||
+                                    p.Contains("/Art/Sprites/Chapter4/Enemies/");
+            bool isCh4Char = p.Contains("/Art/Sprites/Chapter4/Characters/");
             bool isPortrait = p.Contains("/Art/Sprites/Portraits/");
             bool isCh2Char = p.Contains("/Art/Characters/");
 
             if (!isWen && !isLumi && !isSlime && !isNpc && !isEnv && !isCh1Crop16 &&
-                !isCh2World && !isCh3World16 && !isPortrait && !isCh2Char)
+                !isCh2World && !isCh3World16 && !isCh4Sprite && !isPortrait && !isCh2Char)
                 return;
 
             var importer = (TextureImporter)assetImporter;
@@ -54,10 +60,18 @@ namespace MoonpetalValley.EditorTools
                 else if (p.Contains("/actor_")) importer.spritePixelsPerUnit = 24f;
                 else importer.spritePixelsPerUnit = 20f;
             }
+            else if (isCh4Sprite)
+            {
+                importer.filterMode = FilterMode.Point;
+                if (isCh4ItemOrEnemy) importer.spritePixelsPerUnit = 32f;
+                else if (isCh4Char) importer.spritePixelsPerUnit = 20f;
+                else importer.spritePixelsPerUnit = 16f;
+            }
             else
             {
                 importer.filterMode = FilterMode.Point;
                 if (isSlime || isSoil32 || isCh2Crop32) importer.spritePixelsPerUnit = 32f;
+                else if (isCh2HeroProp24) importer.spritePixelsPerUnit = 24f;
                 else if (isEnv || isCh1Crop16 || isCh2World || isCh3World16) importer.spritePixelsPerUnit = 16f;
                 else importer.spritePixelsPerUnit = 20f;
             }

@@ -111,11 +111,11 @@ namespace MoonpetalValley.UI
             }
             else if (comboStep == 2)
             {
-                ShowBadge("2 HIT — NGUYỆT NGƯỢC", new Color(0.58f, 1f, 0.88f, 1f), new Color(0.07f, 0.18f, 0.20f, 0.82f), 1.15f);
+                ShowBadge("2 HIT - NGUYỆT NGƯỢC", new Color(0.58f, 1f, 0.88f, 1f), new Color(0.07f, 0.18f, 0.20f, 0.82f), 1.15f);
             }
             else if (comboStep == 3)
             {
-                ShowBadge("3 HIT — HOA TRĂNG!", new Color(1f, 0.91f, 0.48f, 1f), new Color(0.22f, 0.14f, 0.18f, 0.88f), 1.30f);
+                ShowBadge("3 HIT - HOA TRĂNG!", new Color(1f, 0.91f, 0.48f, 1f), new Color(0.22f, 0.14f, 0.18f, 0.88f), 1.30f);
             }
         }
 

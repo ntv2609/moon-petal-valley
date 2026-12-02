@@ -470,7 +470,6 @@ GameObject:
   m_Component:
   - component: {fileID: 29232871}
   - component: {fileID: 29232873}
-  - component: {fileID: 29232872}
   m_Layer: 0
   m_Name: EastPondReeds_2
   m_TagString: Untagged
@@ -493,23 +492,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 224524147}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &29232872
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 29232870}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 29232873}
-  isDynamic: 0
-  useSpriteBottomBounds: 1
-  footYOffset: 0
-  orderBias: 0
 --- !u!212 &29232873
 SpriteRenderer:
   serializedVersion: 3
@@ -555,8 +537,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 751938039
-  m_SortingLayer: 6
+  m_SortingLayerID: 997292142
+  m_SortingLayer: 4
   m_SortingOrder: -400
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: aa6300d19fb4c8148a395119e9d3db81, type: 3}
@@ -580,7 +562,6 @@ GameObject:
   m_Component:
   - component: {fileID: 33441529}
   - component: {fileID: 33441531}
-  - component: {fileID: 33441530}
   m_Layer: 0
   m_Name: EastPondReeds_1
   m_TagString: Untagged
@@ -603,23 +584,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 224524147}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &33441530
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 33441528}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 33441531}
-  isDynamic: 0
-  useSpriteBottomBounds: 1
-  footYOffset: 0
-  orderBias: 0
 --- !u!212 &33441531
 SpriteRenderer:
   serializedVersion: 3
@@ -665,8 +629,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 751938039
-  m_SortingLayer: 6
+  m_SortingLayerID: 997292142
+  m_SortingLayer: 4
   m_SortingOrder: -110
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: aa6300d19fb4c8148a395119e9d3db81, type: 3}
@@ -1932,9 +1896,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 751938039
-  m_SortingLayer: 6
-  m_SortingOrder: 245
+  m_SortingLayerID: 1458399544
+  m_SortingLayer: 9
+  m_SortingOrder: 8
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: a85bf69e82c3a084b97749a7850ad82f, type: 3}
   m_Color: {r: 0.24, g: 0.42, b: 0.44, a: 0.2}
@@ -2276,6 +2240,8 @@ MonoBehaviour:
   smoothTime: 0.16
   minBounds: {x: -14.5, y: -8.8}
   maxBounds: {x: 14.5, y: 7.6}
+  autoClampToGroundTilemap: 1
+  mapEdgeMargin: 0.18
 --- !u!81 &213410938
 AudioListener:
   m_ObjectHideFlags: 0
@@ -3168,8 +3134,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 2024494762
-  m_SortingLayer: 1
+  m_SortingLayerID: 997292142
+  m_SortingLayer: 4
   m_SortingOrder: 6
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 12a8ead58cc86144ca48c78c5b423d14, type: 3}
@@ -3332,7 +3298,6 @@ GameObject:
   m_Component:
   - component: {fileID: 294434186}
   - component: {fileID: 294434188}
-  - component: {fileID: 294434187}
   m_Layer: 0
   m_Name: WestPondReeds_1
   m_TagString: Untagged
@@ -3355,23 +3320,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 224524147}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &294434187
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 294434185}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 294434188}
-  isDynamic: 0
-  useSpriteBottomBounds: 1
-  footYOffset: 0
-  orderBias: 0
 --- !u!212 &294434188
 SpriteRenderer:
   serializedVersion: 3
@@ -3417,8 +3365,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 751938039
-  m_SortingLayer: 6
+  m_SortingLayerID: 997292142
+  m_SortingLayer: 4
   m_SortingOrder: 550
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: aa6300d19fb4c8148a395119e9d3db81, type: 3}
@@ -11145,8 +11093,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 751938039
-  m_SortingLayer: 6
+  m_SortingLayerID: 997292142
+  m_SortingLayer: 4
   m_SortingOrder: 16
   m_MaskInteraction: 0
   m_Sprite: {fileID: 5378778903491248155, guid: b5ea524aa9520b148b1579f80255fa00, type: 3}
@@ -13928,6 +13876,7 @@ MonoBehaviour:
   interactRadius: 2.2
   postEchoDialogue: {fileID: 11400000, guid: a733afb97a717544c93145ff85029704, type: 2}
   shimmerRenderer: {fileID: 479592732}
+  lockAfterCompleted: 1
 --- !u!4 &678871208
 Transform:
   m_ObjectHideFlags: 0
@@ -14040,9 +13989,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 751938039
-  m_SortingLayer: 6
-  m_SortingOrder: 250
+  m_SortingLayerID: 1458399544
+  m_SortingLayer: 9
+  m_SortingOrder: 8
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 12ffeba75e9ba1d4d9276503152e1b04, type: 3}
   m_Color: {r: 0.45, g: 0.65, b: 0.68, a: 0.26}
@@ -14294,13 +14243,37 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7376899334052373789, guid: 2df4313715c170245a4e681f261d411e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 700360897}
   m_SourcePrefab: {fileID: 100100000, guid: 2df4313715c170245a4e681f261d411e, type: 3}
 --- !u!4 &700360895 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4586807183799563261, guid: 2df4313715c170245a4e681f261d411e, type: 3}
   m_PrefabInstance: {fileID: 700360894}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &700360896 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7376899334052373789, guid: 2df4313715c170245a4e681f261d411e, type: 3}
+  m_PrefabInstance: {fileID: 700360894}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &700360897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 700360896}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38431ab147c55d74c8b741f2b61f1fe5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.VFX.CharacterGroundShadow
+  shadowScale: {x: 1.1, y: 0.9}
+  footOffsetY: -0.46
+  shadowAlpha: 0.55
+  autoMeasureFootOffset: 0
 --- !u!1 &704592345
 GameObject:
   m_ObjectHideFlags: 0
@@ -14755,8 +14728,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 2024494762
-  m_SortingLayer: 1
+  m_SortingLayerID: 997292142
+  m_SortingLayer: 4
   m_SortingOrder: 6
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 0f04f9723728ec741a3d973e90c9ee4a, type: 3}
@@ -16080,8 +16053,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 2024494762
-  m_SortingLayer: 1
+  m_SortingLayerID: 997292142
+  m_SortingLayer: 4
   m_SortingOrder: 6
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 12a8ead58cc86144ca48c78c5b423d14, type: 3}
@@ -18115,8 +18088,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 710943244686258965, guid: 7d4ba1bf549f4634593c2f228045c6cd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 940677301}
   m_SourcePrefab: {fileID: 100100000, guid: 7d4ba1bf549f4634593c2f228045c6cd, type: 3}
+--- !u!1 &940677300 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 710943244686258965, guid: 7d4ba1bf549f4634593c2f228045c6cd, type: 3}
+  m_PrefabInstance: {fileID: 940677299}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &940677301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 940677300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38431ab147c55d74c8b741f2b61f1fe5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.VFX.CharacterGroundShadow
+  shadowScale: {x: 0.68, y: 0.56}
+  footOffsetY: -0.44
+  shadowAlpha: 0.55
+  autoMeasureFootOffset: 0
 --- !u!1 &941987861
 GameObject:
   m_ObjectHideFlags: 0
@@ -19833,9 +19830,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 751938039
-  m_SortingLayer: 6
-  m_SortingOrder: 250
+  m_SortingLayerID: 1458399544
+  m_SortingLayer: 9
+  m_SortingOrder: 8
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 12ffeba75e9ba1d4d9276503152e1b04, type: 3}
   m_Color: {r: 0.45, g: 0.65, b: 0.68, a: 0.26}
@@ -20707,8 +20704,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 2024494762
-  m_SortingLayer: 1
+  m_SortingLayerID: 997292142
+  m_SortingLayer: 4
   m_SortingOrder: 6
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 12a8ead58cc86144ca48c78c5b423d14, type: 3}
@@ -20983,8 +20980,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 2024494762
-  m_SortingLayer: 1
+  m_SortingLayerID: 997292142
+  m_SortingLayer: 4
   m_SortingOrder: 6
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 0f04f9723728ec741a3d973e90c9ee4a, type: 3}
@@ -33825,9 +33822,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 751938039
-  m_SortingLayer: 6
-  m_SortingOrder: 250
+  m_SortingLayerID: 1458399544
+  m_SortingLayer: 9
+  m_SortingOrder: 8
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 12ffeba75e9ba1d4d9276503152e1b04, type: 3}
   m_Color: {r: 0.45, g: 0.65, b: 0.68, a: 0.26}
@@ -33936,9 +33933,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 751938039
-  m_SortingLayer: 6
-  m_SortingOrder: 250
+  m_SortingLayerID: 1458399544
+  m_SortingLayer: 9
+  m_SortingOrder: 8
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 12ffeba75e9ba1d4d9276503152e1b04, type: 3}
   m_Color: {r: 0.45, g: 0.65, b: 0.68, a: 0.26}
@@ -38040,9 +38037,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 751938039
-  m_SortingLayer: 6
-  m_SortingOrder: 245
+  m_SortingLayerID: 1458399544
+  m_SortingLayer: 9
+  m_SortingOrder: 8
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: a85bf69e82c3a084b97749a7850ad82f, type: 3}
   m_Color: {r: 0.24, g: 0.42, b: 0.44, a: 0.2}
@@ -40227,9 +40224,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 751938039
-  m_SortingLayer: 6
-  m_SortingOrder: 250
+  m_SortingLayerID: 1458399544
+  m_SortingLayer: 9
+  m_SortingOrder: 8
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 12ffeba75e9ba1d4d9276503152e1b04, type: 3}
   m_Color: {r: 0.45, g: 0.65, b: 0.68, a: 0.26}
@@ -42208,9 +42205,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 751938039
-  m_SortingLayer: 6
-  m_SortingOrder: 245
+  m_SortingLayerID: 1458399544
+  m_SortingLayer: 9
+  m_SortingOrder: 8
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: a85bf69e82c3a084b97749a7850ad82f, type: 3}
   m_Color: {r: 0.24, g: 0.42, b: 0.44, a: 0.2}
@@ -45808,8 +45805,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 2024494762
-  m_SortingLayer: 1
+  m_SortingLayerID: 997292142
+  m_SortingLayer: 4
   m_SortingOrder: 6
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 0f04f9723728ec741a3d973e90c9ee4a, type: 3}
@@ -45900,8 +45897,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 2024494762
-  m_SortingLayer: 1
+  m_SortingLayerID: 997292142
+  m_SortingLayer: 4
   m_SortingOrder: 6
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 12a8ead58cc86144ca48c78c5b423d14, type: 3}
@@ -46268,8 +46265,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 2024494762
-  m_SortingLayer: 1
+  m_SortingLayerID: 997292142
+  m_SortingLayer: 4
   m_SortingOrder: 6
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 0f04f9723728ec741a3d973e90c9ee4a, type: 3}
@@ -47782,8 +47779,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 2024494762
-  m_SortingLayer: 1
+  m_SortingLayerID: 997292142
+  m_SortingLayer: 4
   m_SortingOrder: 6
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 12a8ead58cc86144ca48c78c5b423d14, type: 3}
@@ -48895,9 +48892,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 751938039
-  m_SortingLayer: 6
-  m_SortingOrder: 245
+  m_SortingLayerID: 1458399544
+  m_SortingLayer: 9
+  m_SortingOrder: 8
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: a85bf69e82c3a084b97749a7850ad82f, type: 3}
   m_Color: {r: 0.24, g: 0.42, b: 0.44, a: 0.2}

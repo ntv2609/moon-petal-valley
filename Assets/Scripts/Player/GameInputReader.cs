@@ -13,6 +13,18 @@ namespace MoonpetalValley.Player
         public bool InventoryPressed { get; private set; }
         public bool PausePressed { get; private set; }
         public int HotbarSlotPressed { get; private set; } = -1;
+        private static float _suppressMouseActionUntil;
+
+        public static void SuppressMouseAction(float durationSeconds = 0.22f)
+        {
+            float target = Time.unscaledTime + Mathf.Max(0.05f, durationSeconds);
+            if (target > _suppressMouseActionUntil) _suppressMouseActionUntil = target;
+        }
+
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (hasFocus) SuppressMouseAction(0.24f);
+        }
 
         private void Update()
         {
@@ -53,7 +65,7 @@ namespace MoonpetalValley.Player
                 else if (kb.digit7Key.wasPressedThisFrame) hotbar = 6;
                 else if (kb.digit8Key.wasPressedThisFrame) hotbar = 7;
             }
-            if (mouse != null && mouse.leftButton.wasPressedThisFrame)
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame && Time.unscaledTime >= _suppressMouseActionUntil)
             {
                 action = true;
             }
@@ -61,7 +73,7 @@ namespace MoonpetalValley.Player
             move.x = Input.GetAxisRaw("Horizontal");
             move.y = Input.GetAxisRaw("Vertical");
             dash = Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.LeftShift);
-            action = Input.GetKeyDown(KeyCode.J) || Input.GetMouseButtonDown(0);
+            action = Input.GetKeyDown(KeyCode.J) || (Input.GetMouseButtonDown(0) && Time.unscaledTime >= _suppressMouseActionUntil);
             interact = Input.GetKeyDown(KeyCode.E);
             lumi = Input.GetKeyDown(KeyCode.Q);
             diary = Input.GetKeyDown(KeyCode.B);

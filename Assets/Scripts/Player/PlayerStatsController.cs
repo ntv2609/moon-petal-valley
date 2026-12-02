@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using MoonpetalValley.Core;
 using MoonpetalValley.Data;
+using MoonpetalValley.VFX;
 
 namespace MoonpetalValley.Player
 {
@@ -79,8 +80,14 @@ namespace MoonpetalValley.Player
                 return;
             }
 
+            int prevHp = CurrentLightHP;
             CurrentLightHP = Mathf.Clamp(CurrentLightHP - amount, 0, MaxLightHP);
             GameEventBus.RaiseLightHPChanged(CurrentLightHP, MaxLightHP);
+            if (CurrentLightHP < prevHp)
+            {
+                var vfx = CombatFeedbackVfxController.GetOrCreate();
+                if (vfx != null) { vfx.TriggerPlayerHurtVfx(prevHp - CurrentLightHP, (float)CurrentLightHP / Mathf.Max(1, MaxLightHP)); }
+            }
 
             if (player != null && !ignoreInvulnerability)
             {

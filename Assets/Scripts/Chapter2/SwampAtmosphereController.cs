@@ -86,8 +86,8 @@ namespace MoonpetalValley.Chapter2
             Sprite spr = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
             _overlaySr.sprite = spr;
             _overlaySr.color = Color.white;
-            _overlaySr.sortingLayerName = "WorldObjects";
-            _overlaySr.sortingOrder = 320;
+            _overlaySr.sortingLayerName = "FogOverlay";
+            _overlaySr.sortingOrder = 25;
         }
 
         private void BuildWetWeatherParticles()
@@ -108,8 +108,8 @@ namespace MoonpetalValley.Chapter2
                 var sr = g.AddComponent<SpriteRenderer>();
                 sr.sprite = streakSpr;
                 sr.color = new Color(0.72f, 0.92f, 0.90f, 0.34f);
-                sr.sortingLayerName = "WorldObjects";
-                sr.sortingOrder = 305;
+                sr.sortingLayerName = "WeatherVFX";
+                sr.sortingOrder = 20;
                 _drops.Add(new DrizzleDrop
                 {
                     tr = g.transform,
@@ -148,8 +148,8 @@ namespace MoonpetalValley.Chapter2
                 var sr = g.AddComponent<SpriteRenderer>();
                 sr.sprite = dotSpr;
                 sr.color = new Color(0.62f, 1.0f, 0.78f, 0.48f);
-                sr.sortingLayerName = "WorldObjects";
-                sr.sortingOrder = 290;
+                sr.sortingLayerName = "WeatherVFX";
+                sr.sortingOrder = 18;
                 _spores.Add(new DampSpore
                 {
                     tr = g.transform,

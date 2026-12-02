@@ -165,7 +165,7 @@ namespace MoonpetalValley.Chapter2
             }
             JuiceEffectsManager.Instance?.TriggerCameraShake(0.14f, 0.25f);
             GameRoot.Instance?.Audio?.PlayUIClick();
-            SetLine("Wen", "Á—! Chết thật, trượt tay mất rồi...");
+            SetLine("Wen", "Á-! Chết thật, trượt tay mất rồi...");
             yield return WaitOrAdvance(3.6f);
 
             SetLine("Tinh Linh Lumi", "Đấy! Lumi đã bảo rồi mà! Wen cứ hễ thấy hỏng là lao vào tự làm y như hồi Nhà Kính!");

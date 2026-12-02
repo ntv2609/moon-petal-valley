@@ -82,12 +82,24 @@ namespace MoonpetalValley.UI
             RefreshLabels();
         }
 
+        private void OnApplicationFocus(bool hasFocus)
+        {
+            if (!hasFocus && !Screen.fullScreen && !_isOpen &&
+                GameRoot.Instance != null && GameRoot.Instance.State != null &&
+                GameRoot.Instance.State.IsGameplayActive)
+            {
+                Open();
+            }
+        }
+
         public void Close()
         {
             _isOpen = false;
             if (tipsModalRoot != null) tipsModalRoot.SetActive(false);
             if (panelRoot != null) panelRoot.SetActive(false);
-            if (GameRoot.Instance.State.CurrentState == GameState.PauseMenu)
+            GameInputReader.SuppressMouseAction(0.22f);
+            if (GameRoot.Instance != null && GameRoot.Instance.State != null &&
+                GameRoot.Instance.State.CurrentState == GameState.PauseMenu)
             {
                 GameRoot.Instance.State.ReturnToGameplay();
             }

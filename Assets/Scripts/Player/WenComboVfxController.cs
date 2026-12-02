@@ -95,7 +95,6 @@ namespace MoonpetalValley.Player
                 {
                     JuiceEffectsManager.Instance.TriggerHitstop(0.048f);
                     JuiceEffectsManager.Instance.TriggerCameraShake(0.18f, 0.16f);
-                    JuiceEffectsManager.Instance.SpawnFloatingNumber(hitPos + new Vector2(0f, 0.65f), "HOA TRĂNG!", new Color(1f, 0.90f, 0.42f, 1f));
                 }
                 else if (isDashStrike)
                 {

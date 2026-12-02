@@ -18,6 +18,7 @@ namespace MoonpetalValley.Audio
         private const string OWNER_COMBAT = "probe_combat";
         private const string OWNER_RELAY = "probe_relay";
         private const string OWNER_MARKET = "probe_market";
+        private const string OWNER_FLASHBACK = "probe_flashback";
         private const string OWNER_CUTSCENE = "probe_cutscene";
 
         private MusicManager _manager;
@@ -106,7 +107,8 @@ namespace MoonpetalValley.Audio
             if (ContainsIgnoreCase(rules.titleSceneNames, CurrentSceneName))
             {
                 IsInMist = false; IsInCombat = false; IsCutsceneActive = false;
-                _manager.PopContext(OWNER_MIST); _manager.PopContext(OWNER_COMBAT); _manager.PopContext(OWNER_RELAY); _manager.PopContext(OWNER_MARKET); _manager.PopContext(OWNER_CUTSCENE);
+                _manager.PopContext(OWNER_MIST); _manager.PopContext(OWNER_COMBAT); _manager.PopContext(OWNER_RELAY);
+                _manager.PopContext(OWNER_MARKET); _manager.PopContext(OWNER_FLASHBACK); _manager.PopContext(OWNER_CUTSCENE);
                 _manager.ClearDucking("dialogue");
                 _manager.PushContext(OWNER_BASE, MusicContext.Title);
                 return;
@@ -125,11 +127,34 @@ namespace MoonpetalValley.Audio
             {
                 isNight = rules.useDuskAsNight ? GameRoot.Instance.Time.IsDuskOrNight : GameRoot.Instance.Time.IsNight;
             }
+
             bool isRiver = ContainsIgnoreCase(rules.riverSceneNames, CurrentSceneName);
+            bool isNorthForest = ContainsIgnoreCase(rules.northForestSceneNames, CurrentSceneName) ||
+                                 string.Equals(CurrentSceneName, "NorthForest_Chapter4", StringComparison.OrdinalIgnoreCase);
+            bool isFlashback = ContainsIgnoreCase(rules.flashbackSceneNames, CurrentSceneName) ||
+                               string.Equals(CurrentSceneName, "Flashback_TenNights", StringComparison.OrdinalIgnoreCase) ||
+                               (MoonpetalValley.Chapter4.Chapter4StateManager.Instance != null &&
+                                MoonpetalValley.Chapter4.Chapter4StateManager.Instance.IsFlashbackRunning);
+
             MusicContext baseCtx = isNight ? MusicContext.Safe_Night : MusicContext.Safe_Day;
-            if (isRiver && !isNight && _manager.Library != null && _manager.Library.GetTrackForContext(MusicContext.Zone_River_Day)?.clip != null)
+            if (isNorthForest && _manager.Library != null && _manager.Library.GetTrackForContext(MusicContext.Zone_NorthForest)?.clip != null)
+            {
+                baseCtx = MusicContext.Zone_NorthForest;
+            }
+            else if (isNorthForest)
+            {
+                baseCtx = MusicContext.Safe_Night;
+            }
+            else if (isRiver && !isNight && _manager.Library != null && _manager.Library.GetTrackForContext(MusicContext.Zone_River_Day)?.clip != null)
+            {
                 baseCtx = MusicContext.Zone_River_Day;
+            }
             _manager.PushContext(OWNER_BASE, baseCtx);
+
+            if (isFlashback && _manager.Library != null && _manager.Library.GetTrackForContext(MusicContext.Flashback_Memory)?.clip != null)
+                _manager.PushContext(OWNER_FLASHBACK, MusicContext.Flashback_Memory);
+            else
+                _manager.PopContext(OWNER_FLASHBACK);
 
             bool relayOn = Chapter2StateManager.Instance != null && Chapter2StateManager.Instance.IsRelayEventActive;
             if (relayOn && _manager.Library != null && _manager.Library.GetTrackForContext(MusicContext.Set_LanternRelay)?.clip != null)
@@ -145,7 +170,7 @@ namespace MoonpetalValley.Audio
                 _manager.PopContext(OWNER_MARKET);
 
             if (_player == null) _player = FindAnyObjectByType<PlayerController2D>();
-            if (_player == null)
+            if (_player == null || isFlashback)
             {
                 IsInMist = false; IsInCombat = false;
                 _manager.PopContext(OWNER_MIST); _manager.PopContext(OWNER_COMBAT);

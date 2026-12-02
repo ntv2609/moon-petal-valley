@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using MoonpetalValley.Core;
 using MoonpetalValley.Inventory;
 using MoonpetalValley.Chapter2;
+using MoonpetalValley.Chapter4;
 
 namespace MoonpetalValley.Narrative
 {
@@ -44,11 +45,13 @@ namespace MoonpetalValley.Narrative
             StoryFlagManager f = GameRoot.Instance.Flags;
             InventoryManager inv = GameRoot.Instance.Inventory;
 
-            string text = f.HasFlag("flag_ch2_completed")
-                ? ComputeChapter3Objective(f, inv)
-                : (f.HasFlag("flag_nv1_completed")
-                    ? ComputeChapter2Objective(f, inv)
-                    : ComputeChapter1Objective(f, inv));
+            string text = f.HasFlag("flag_ch3_completed")
+                ? ComputeChapter4Objective(f, inv)
+                : (f.HasFlag("flag_ch2_completed")
+                    ? ComputeChapter3Objective(f, inv)
+                    : (f.HasFlag("flag_nv1_completed")
+                        ? ComputeChapter2Objective(f, inv)
+                        : ComputeChapter1Objective(f, inv)));
 
             CurrentObjectiveSummary = text;
             OnObjectiveTextChanged?.Invoke(CurrentObjectiveSummary);
@@ -115,7 +118,6 @@ namespace MoonpetalValley.Narrative
         {
             string activeScene = SceneManager.GetActiveScene().name;
 
-            // Stage 0: Arrival
             if (!f.HasFlag(Chapter2StateManager.FlagSoloBridgeFailed))
             {
                 if (activeScene != Chapter2StateManager.Chapter2SceneName)
@@ -125,19 +127,16 @@ namespace MoonpetalValley.Narrative
                 return "<b>CHƯƠNG 2 (1/8): Nhịp Cầu Đứt Đoạn</b>\n- Tiến về phía Tây tới đầu cây cầu gãy kiểm tra";
             }
 
-            // Stage 1: Meet Kael
             if (!f.HasFlag(Chapter2StateManager.FlagMetKael))
             {
                 return "<b>CHƯƠNG 2 (2/8): Xưởng Mộc Bờ Đông</b>\n- Gặp Ông Kael ở Xưởng Gỗ Bờ Đông hỏi chuyện cây cầu [E]";
             }
 
-            // Stage 2: East Clue at Night (1/3)
             if (!f.HasFlag(Chapter2StateManager.FlagClue1Done))
             {
                 return "<b>CHƯƠNG 2 (3/8): Điều Tra Bờ Đông (1/3)</b>\n- Ngồi Ghế Đá Bờ Sông chờ đến 18:30 [E]\n- Kiểm tra Phoi bào gỗ lim gần đầu cầu Đông [E]";
             }
 
-            // Stage 3: Cross to West Bank, Meet Mara & West Clue (2/3)
             if (!f.HasFlag(Chapter2StateManager.FlagMetMara))
             {
                 return "<b>CHƯƠNG 2 (4/8): Chuyến Đò Sang Bờ Tây</b>\n- Chèo Đò Ngang phía Nam sang Bờ Tây gặp Bà Mara [E]";
@@ -147,7 +146,6 @@ namespace MoonpetalValley.Narrative
                 return "<b>CHƯƠNG 2 (4/8): Điều Tra Bờ Tây (2/3)</b>\n- Kiểm tra Dấu ủng dính bùn gần mố cầu Tây vào ban đêm (18:30+) [E]";
             }
 
-            // Stage 4: Otis Note (3/3) -> Kael Bronze Frame -> Mara Storm Lamp Oil
             if (!f.HasFlag(Chapter2StateManager.FlagClue3Done))
             {
                 return "<b>CHƯƠNG 2 (5/8): Sổ Ghi Chép Năm Xưa (3/3)</b>\n- Quay về Bờ Đông kiểm tra Sổ ghi chép cũ của Bác Otis ban đêm [E]";
@@ -161,7 +159,6 @@ namespace MoonpetalValley.Narrative
                 return "<b>CHƯƠNG 2 (5/8): Ngọn Lửa Phá Sương</b>\n- Sang Bờ Tây nhờ Bà Mara châm Dầu Đèn Bão để mở lối vào Đầm Lầy [E]";
             }
 
-            // Stage 5: West Swamp Combat & Echo 1
             if (!f.HasFlag(Chapter2StateManager.FlagSwampCleared))
             {
                 return "<b>CHƯƠNG 2 (6/8): Đầm Lầy Bờ Tây</b>\n- Tiến vào Đầm Lầy phía Bắc Bờ Tây, thanh tẩy quái sương tìm Chao Kính Đèn Bão";
@@ -171,13 +168,11 @@ namespace MoonpetalValley.Narrative
                 return "<b>CHƯƠNG 2 (6/8): Dư Âm Đèn Bão</b>\n- Ghép đủ 2 nửa Đèn Bão, dùng Ánh Soi xem Dư Âm quá khứ [E]";
             }
 
-            // Stage 6: Echo 2 at Broken Pier
             if (!f.HasFlag(Chapter2StateManager.FlagEcho2Done))
             {
                 return "<b>CHƯƠNG 2 (7/8): Dư Âm Đêm Bão</b>\n- Quay về mố cầu gãy Bờ Sông dùng Ánh Soi xem sự thật đêm bão 3 năm trước [E]";
             }
 
-            // Stage 7: Agree with Kael & Lantern Relay Night
             if (!f.HasFlag(Chapter2StateManager.FlagRelayAgreed))
             {
                 return "<b>CHƯƠNG 2 (8/8): Lời Hẹn Nối Cầu</b>\n- Gặp Ông Kael ở Bờ Đông thống nhất kế hoạch Đêm Chuyền Đèn [E]";
@@ -192,25 +187,123 @@ namespace MoonpetalValley.Narrative
 
         private static string ComputeChapter3Objective(StoryFlagManager f, InventoryManager inv)
         {
-            if (f.HasFlag("flag_ch3_completed"))
-            {
-                return "<b>HOÀN THÀNH CHƯƠNG 3!</b>\n- Đã lưu 7 Kỷ Vật & mở đường tới Rừng Phía Bắc (Chương 4).";
-            }
+            string activeScene = SceneManager.GetActiveScene().name;
+            bool inVillage = activeScene == Chapter2StateManager.MainVillageSceneName;
+            bool inRiver = activeScene == Chapter2StateManager.Chapter2SceneName;
+
             if (f.HasFlag("flag_ch3_market_done"))
             {
                 int ks = MoonpetalValley.Chapter3.Chapter3StateManager.Instance != null
                     ? MoonpetalValley.Chapter3.Chapter3StateManager.Instance.CollectedKeepsakeCount : 0;
-                return "<b>CHƯƠNG 3: Mười Đôi Tay & Cao Trào</b>\n- Ghé các gian hàng nhận đủ Kỷ Vật (" + ks + "/7) trước khi sương dâng";
+                if (!inRiver)
+                {
+                    return "<b>CHƯƠNG 3 (5/6): Mười Đôi Tay (" + ks + "/7 Kỷ Vật)</b>\n- Sang Bờ Sông (lối Tây-Nam Làng Chính) ghé 7 gian hàng nhận Kỷ Vật [E]";
+                }
+                if (ks < 7)
+                {
+                    return "<b>CHƯƠNG 3 (5/6): Mười Đôi Tay (" + ks + "/7 Kỷ Vật)</b>\n- Ghé 7 gian hàng hai bên cầu nhận Kỷ Vật [E] (Bấm [K] mở Sổ Kỷ Vật)";
+                }
+                return "<b>CHƯƠNG 3 (5/6): Cao Trào Sương Dâng</b>\n- Đã đủ 7/7 Kỷ Vật! Hoàn tất phân đoạn Cao Trào trên cầu Bờ Sông";
             }
+
             if (f.HasFlag("flag_ch3_stalls_built_day3"))
             {
-                return "<b>CHƯƠNG 3: Khai Hội Chợ Đêm</b>\n- Tới cây cầu đã nối ở Bờ Sông khi chiều buông để mở Chợ Đêm đầu tiên";
+                if (!inRiver)
+                {
+                    return "<b>CHƯƠNG 3 (4/6): Khai Hội Chợ Đêm</b>\n- Đi lối Tây-Nam Làng Chính sang Bờ Sông để mở Chợ Đêm trên cầu";
+                }
+                return "<b>CHƯƠNG 3 (4/6): Khai Hội Chợ Đêm</b>\n- Tới đầu cầu Bờ Đông vào chiều tối (18:30+) bấm [E] khai mạc Chợ Đêm";
             }
+
+            if (!f.HasFlag("flag_ch3_started"))
+            {
+                if (!inVillage)
+                {
+                    return "<b>CHƯƠNG 3 (1/6): Vị Khách Qua Cầu</b>\n- Quay về Làng Chính gặp Linh ở Quảng Trường [E] để bắt đầu Chợ Đêm";
+                }
+                return "<b>CHƯƠNG 3 (1/6): Vị Khách Qua Cầu</b>\n- Gặp Linh ở Quảng Trường Làng Chính (phía Đông đài phun nước) [E]";
+            }
+
+            if (!f.HasFlag("flag_ch3_hana_echo_done"))
+            {
+                if (!inVillage)
+                {
+                    return "<b>CHƯƠNG 3 (2/6): Lò Bánh Năm Xưa</b>\n- Quay về Làng Chính, tới Tiệm Bánh Bà Hana soi Dư Âm Lò Bánh [E]";
+                }
+                return "<b>CHƯƠNG 3 (2/6): Lò Bánh Năm Xưa</b>\n- Tới trước Tiệm Bánh Bà Hana (Tây-Bắc quảng trường) soi Dư Âm Lò Bánh [E]";
+            }
+
             int crafted = MoonpetalValley.Chapter3.Chapter3StateManager.Instance != null
                 ? MoonpetalValley.Chapter3.Chapter3StateManager.Instance.TotalCraftedItems : 0;
             int dayNum = MoonpetalValley.Chapter3.Chapter3StateManager.Instance != null
                 ? Mathf.Max(1, MoonpetalValley.Chapter3.Chapter3StateManager.Instance.CurrentPrepDayNumber) : 1;
-            return "<b>CHƯƠNG 3: Chuẩn Bị Chợ Đêm (Ngày " + dayNum + "/3)</b>\n- Hái Hoa Cúc Sông ở Bờ Sông & chế biến tại Bàn Chuẩn Bị (" + crafted + "/5 món)";
+
+            if (crafted >= 5 && dayNum < 3)
+            {
+                return "<b>CHƯƠNG 3 (3/6): Chờ Sáng Ngày 3 (" + crafted + "/5 món)</b>\n- Đã chuẩn bị đủ hàng! Về Giường ngủ qua Ngày 3 để dựng 7 gian hàng Chợ Đêm";
+            }
+
+            int daisyCount = inv != null ? inv.GetItemCount("item_river_daisy") : 0;
+            if (inRiver)
+            {
+                return "<b>CHƯƠNG 3 (3/6): Chuẩn Bị Ngày " + dayNum + "/3 (" + crafted + "/5 món)</b>\n- Hái Hoa Cúc Sông ven bờ (đang có " + daisyCount + ") rồi về Làng Chính chế biến tại Bàn Chuẩn Bị [E]";
+            }
+            return "<b>CHƯƠNG 3 (3/6): Chuẩn Bị Ngày " + dayNum + "/3 (" + crafted + "/5 món)</b>\n- Chế biến tại Bàn Chuẩn Bị Chợ Đêm (Nam quảng trường) [E] hoặc sang Bờ Sông hái thêm Cúc Sông";
+        }
+
+        private static string ComputeChapter4Objective(StoryFlagManager f, InventoryManager inv)
+        {
+            string activeScene = SceneManager.GetActiveScene().name;
+            bool inForest = activeScene == Chapter4StateManager.NorthForestSceneName;
+            bool inFlashback = activeScene == Chapter4StateManager.FlashbackSceneName;
+
+            if (f.HasFlag(Chapter4StateManager.FlagCh4Completed))
+            {
+                return "<b>HOÀN THÀNH CHƯƠNG 4!</b>\n- Đã nhận Cánh Hoa Ký Ức & mở lối lên Đỉnh Sương Mù (Chương 5).";
+            }
+
+            if (inFlashback)
+            {
+                return "<b>HỒI TƯỞNG: Mười Đêm Đầu Tiên</b>\n- Giữ ấm bên bếp lửa & gieo hạt chăm khu vườn hoang của Evelyn [E]";
+            }
+
+            if (!f.HasFlag(Chapter4StateManager.FlagCh4Started))
+            {
+                if (activeScene == Chapter2StateManager.Chapter2SceneName)
+                {
+                    return "<b>CHƯƠNG 4 (1/6): Rừng Thì Thầm</b>\n- Tới Biển Chỉ Đường Rừng Phía Bắc (rìa Đông-Bắc Bờ Sông) bấm [E] tiến vào Rừng Thì Thầm";
+                }
+                return "<b>CHƯƠNG 4 (1/6): Rừng Thì Thầm</b>\n- Sang Bờ Sông và tới rìa Đông-Bắc kiểm tra Biển Chỉ Đường Rừng Phía Bắc [E]";
+            }
+
+            if (!inForest)
+            {
+                return "<b>CHƯƠNG 4: Rừng Thì Thầm</b>\n- Quay lại Rừng Thì Thầm qua lối rìa Đông-Bắc Bờ Sông [E]";
+            }
+
+            if (!f.HasFlag(Chapter4StateManager.FlagCh4MetLinhForest))
+            {
+                return "<b>CHƯƠNG 4 (2/6): Trại Bìa Rừng Bắc</b>\n- Gặp Linh và Ông Bach bên bếp lửa ở Bìa Rừng Phía Bắc [E]";
+            }
+
+            if (!f.HasFlag(Chapter4StateManager.FlagCh4SilverSickleForged))
+            {
+                int shards = inv != null ? inv.GetItemCount("item_silver_mist_shard") : 0;
+                return "<b>CHƯƠNG 4 (3/6): Liềm Ánh Trăng Bạc</b>\n- Tìm 3 Mảnh Bạc Sương (" + shards + "/3) quanh Rừng Sương Cổ và rèn Liềm Bạc tại Lò Ông Bach [E]";
+            }
+
+            if (!f.HasFlag(Chapter4StateManager.FlagCh4MirrorCorridorSolved))
+            {
+                int rCount = Chapter4StateManager.Instance != null ? Chapter4StateManager.Instance.ReadReliefCount : 0;
+                return "<b>CHƯƠNG 4 (4/6): Hành Lang Gương Đá</b>\n- Xoay Gương Đá [E] dẫn tia ánh trăng qua 3 Phù Điêu Cổ (" + Mathf.Min(rCount, 3) + "/3) để mở Cổng Đá";
+            }
+
+            if (!f.HasFlag(Chapter4StateManager.FlagCh4FlashbackDone))
+            {
+                return "<b>CHƯƠNG 4 (5/6): Cây Ánh Trăng Hóa Đá</b>\n- Tiến vào Bãi Trống phía Bắc và chạm Phù Điêu 4 dưới gốc Cây Ánh Trăng Hóa Đá [E]";
+            }
+
+            return "<b>CHƯƠNG 4 (6/6): Thân Phận Của Lumi</b>\n- Trò chuyện cùng Lumi, Linh và Ông Bach trước gốc Cây Ánh Trăng Hóa Đá";
         }
 
         private void HandleSaveLoaded_Step40()

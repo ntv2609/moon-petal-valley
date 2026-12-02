@@ -48,6 +48,12 @@ namespace MoonpetalValley.UI
         private Action<int> _onChoicePicked;
         private bool _showingChoices;
         private bool _isLogOpen;
+        private Button _skipButton;
+        private Image _skipFillImage;
+        private Button _standaloneLogButton;
+        private ScrollRect _logScrollRect;
+        public event Action OnSkipRequested;
+        public event Action OnStandaloneLogButtonClicked;
 
         public bool IsTyping => _isTyping;
         public bool IsShowingChoices => _showingChoices;
@@ -63,12 +69,157 @@ namespace MoonpetalValley.UI
 
             if (choiceButtonA != null) choiceButtonA.onClick.AddListener(() => PickChoice(0));
             if (choiceButtonB != null) choiceButtonB.onClick.AddListener(() => PickChoice(1));
-            if (btnCloseLog != null) btnCloseLog.onClick.AddListener(CloseLog);
+            if (btnCloseLog != null)
+            {
+                btnCloseLog.onClick.RemoveAllListeners();
+                btnCloseLog.onClick.AddListener(() => OnStandaloneLogButtonClicked?.Invoke());
+            }
+            EnsureSkipButton();
+            EnsureStandaloneLogHudButton();
+            EnsureScrollableLogPanel();
+        }
+
+        private void EnsureStandaloneLogHudButton()
+        {
+            if (_standaloneLogButton != null) return;
+            Transform existing = transform.Find("BtnStandaloneDialogueLog");
+            GameObject go = existing != null ? existing.gameObject : new GameObject("BtnStandaloneDialogueLog");
+            if (existing == null) go.transform.SetParent(transform, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            if (rt == null) rt = go.AddComponent<RectTransform>();
+            rt.anchorMin = new Vector2(1f, 1f);
+            rt.anchorMax = new Vector2(1f, 1f);
+            rt.pivot = new Vector2(1f, 1f);
+            rt.sizeDelta = new Vector2(142f, 34f);
+            rt.anchoredPosition = new Vector2(-24f, -242f);
+            Image bg = go.GetComponent<Image>();
+            if (bg == null) bg = go.AddComponent<Image>();
+            bg.color = new Color(0.18f, 0.12f, 0.08f, 0.92f);
+            Outline ol = go.GetComponent<Outline>();
+            if (ol == null) ol = go.AddComponent<Outline>();
+            ol.effectColor = new Color(0.82f, 0.68f, 0.42f, 0.85f);
+            ol.effectDistance = new Vector2(1.5f, -1.5f);
+            _standaloneLogButton = go.GetComponent<Button>();
+            if (_standaloneLogButton == null) _standaloneLogButton = go.AddComponent<Button>();
+            _standaloneLogButton.targetGraphic = bg;
+            _standaloneLogButton.onClick.RemoveAllListeners();
+            _standaloneLogButton.onClick.AddListener(() => OnStandaloneLogButtonClicked?.Invoke());
+
+            Transform lblTf = go.transform.Find("Label");
+            GameObject lblGo = lblTf != null ? lblTf.gameObject : new GameObject("Label");
+            if (lblTf == null) lblGo.transform.SetParent(go.transform, false);
+            TMP_Text tmp = lblGo.GetComponent<TextMeshProUGUI>();
+            if (tmp == null) tmp = lblGo.AddComponent<TextMeshProUGUI>();
+            if (continueHintText != null && continueHintText.font != null) tmp.font = continueHintText.font;
+            tmp.text = "Lịch sử [L]";
+            tmp.fontSize = 15;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.color = new Color(0.99f, 0.94f, 0.80f, 1f);
+            RectTransform lrt = tmp.rectTransform;
+            lrt.anchorMin = Vector2.zero; lrt.anchorMax = Vector2.one;
+            lrt.offsetMin = Vector2.zero; lrt.offsetMax = Vector2.zero;
+        }
+
+        private void EnsureScrollableLogPanel()
+        {
+            if (logPanelRoot == null || logBodyText == null || _logScrollRect != null) return;
+            if (logPanelRoot.transform.Find("LogScrollView") != null) return;
+            GameObject sv = new GameObject("LogScrollView", typeof(RectTransform), typeof(Image), typeof(ScrollRect));
+            sv.transform.SetParent(logPanelRoot.transform, false);
+            RectTransform srt = sv.GetComponent<RectTransform>();
+            srt.anchorMin = Vector2.zero; srt.anchorMax = Vector2.one;
+            srt.offsetMin = new Vector2(28f, 68f); srt.offsetMax = new Vector2(-28f, -64f);
+            sv.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.12f);
+            _logScrollRect = sv.GetComponent<ScrollRect>();
+            _logScrollRect.horizontal = false; _logScrollRect.vertical = true;
+            _logScrollRect.movementType = ScrollRect.MovementType.Clamped;
+            _logScrollRect.scrollSensitivity = 32f;
+
+            GameObject vp = new GameObject("Viewport", typeof(RectTransform), typeof(Image), typeof(RectMask2D));
+            vp.transform.SetParent(sv.transform, false);
+            RectTransform vprt = vp.GetComponent<RectTransform>();
+            vprt.anchorMin = Vector2.zero; vprt.anchorMax = Vector2.one;
+            vprt.offsetMin = new Vector2(6f, 4f); vprt.offsetMax = new Vector2(-6f, -4f);
+            vp.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.01f);
+            _logScrollRect.viewport = vprt;
+
+            logBodyText.transform.SetParent(vp.transform, false);
+            RectTransform brt = logBodyText.rectTransform;
+            brt.anchorMin = new Vector2(0f, 1f); brt.anchorMax = new Vector2(1f, 1f);
+            brt.pivot = new Vector2(0.5f, 1f);
+            brt.anchoredPosition = Vector2.zero; brt.sizeDelta = new Vector2(0f, 0f);
+            ContentSizeFitter csf = logBodyText.gameObject.GetComponent<ContentSizeFitter>();
+            if (csf == null) csf = logBodyText.gameObject.AddComponent<ContentSizeFitter>();
+            csf.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+            csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            _logScrollRect.content = brt;
+        }
+
+        private void EnsureSkipButton()
+        {
+            if (panelRoot == null || _skipButton != null) return;
+            Transform existing = panelRoot.transform.Find("BtnSkipDialogue");
+            GameObject go = existing != null ? existing.gameObject : new GameObject("BtnSkipDialogue");
+            if (existing == null) go.transform.SetParent(panelRoot.transform, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            if (rt == null) rt = go.AddComponent<RectTransform>();
+            rt.anchorMin = new Vector2(1f, 1f);
+            rt.anchorMax = new Vector2(1f, 1f);
+            rt.pivot = new Vector2(1f, 1f);
+            rt.sizeDelta = new Vector2(142f, 30f);
+            rt.anchoredPosition = new Vector2(-18f, -12f);
+            Image bg = go.GetComponent<Image>();
+            if (bg == null) bg = go.AddComponent<Image>();
+            bg.color = new Color(0.24f, 0.16f, 0.10f, 0.90f);
+            _skipButton = go.GetComponent<Button>();
+            if (_skipButton == null) _skipButton = go.AddComponent<Button>();
+            _skipButton.targetGraphic = bg;
+            _skipButton.onClick.RemoveAllListeners();
+            _skipButton.onClick.AddListener(() => OnSkipRequested?.Invoke());
+
+            GameObject fillGo = new GameObject("SkipProgressFill");
+            fillGo.transform.SetParent(go.transform, false);
+            RectTransform frt = fillGo.AddComponent<RectTransform>();
+            frt.anchorMin = new Vector2(0f, 0f);
+            frt.anchorMax = new Vector2(0f, 1f);
+            frt.offsetMin = Vector2.zero;
+            frt.offsetMax = Vector2.zero;
+            _skipFillImage = fillGo.AddComponent<Image>();
+            _skipFillImage.color = new Color(0.88f, 0.68f, 0.28f, 0.65f);
+            _skipFillImage.raycastTarget = false;
+
+            GameObject lblGo = new GameObject("Label");
+            lblGo.transform.SetParent(go.transform, false);
+            TextMeshProUGUI tmp = lblGo.AddComponent<TextMeshProUGUI>();
+            if (continueHintText != null && continueHintText.font != null) tmp.font = continueHintText.font;
+            tmp.text = "Bỏ qua >> [Tab]";
+            tmp.fontSize = 13;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.color = new Color(0.99f, 0.94f, 0.80f, 1f);
+            RectTransform lrt = tmp.rectTransform;
+            lrt.anchorMin = Vector2.zero; lrt.anchorMax = Vector2.one;
+            lrt.offsetMin = Vector2.zero; lrt.offsetMax = Vector2.zero;
+        }
+
+        public void SetSkipProgress(float progress01, bool visible)
+        {
+            if (_skipButton != null) _skipButton.gameObject.SetActive(visible);
+            if (_skipFillImage != null)
+            {
+                RectTransform frt = _skipFillImage.rectTransform;
+                frt.anchorMax = new Vector2(Mathf.Clamp01(progress01), 1f);
+            }
         }
 
         private void Update()
         {
             float dt = Time.unscaledDeltaTime;
+            if (_standaloneLogButton != null)
+            {
+                bool showBtn = GameRoot.Instance != null && GameRoot.Instance.State != null &&
+                               (GameRoot.Instance.State.IsGameplayActive || GameRoot.Instance.State.CurrentState == GameState.Dialogue || _isLogOpen);
+                if (_standaloneLogButton.gameObject.activeSelf != showBtn) _standaloneLogButton.gameObject.SetActive(showBtn);
+            }
 
             if (_isTyping && bodyText != null)
             {
@@ -122,11 +273,12 @@ namespace MoonpetalValley.UI
             _isTyping = _fullBody.Length > 0;
             if (bodyText != null) bodyText.text = "";
 
+            SetSkipProgress(0f, true);
             if (continueHintText != null)
             {
                 continueHintText.text = isLastLine
                     ? "[L] Nhật ký  |  [E / Space] Kết thúc"
-                    : "[L] Nhật ký  |  [E / Space] Tiếp tục >>";
+                    : "[L] Nhật ký  |  [Tab] Giữ bỏ qua  |  [E / Space] Tiếp >>";
             }
 
             ApplyDualPortraits(portrait, alignLeft, isFloatingSpirit, keepOtherSide);
@@ -196,6 +348,7 @@ namespace MoonpetalValley.UI
         {
             _onChoicePicked = onPicked;
             _showingChoices = true;
+            SetSkipProgress(0f, false);
             if (choiceContainer != null) choiceContainer.SetActive(true);
             if (choiceLabelA != null) choiceLabelA.text = "1. " + labelA;
             if (choiceLabelB != null) choiceLabelB.text = "2. " + labelB;
@@ -243,6 +396,11 @@ namespace MoonpetalValley.UI
             logBodyText.text = sb.ToString().TrimEnd();
             logPanelRoot.SetActive(true);
             _isLogOpen = true;
+            if (_logScrollRect != null)
+            {
+                LayoutRebuilder.ForceRebuildLayoutImmediate(logBodyText.rectTransform);
+                _logScrollRect.verticalNormalizedPosition = 0f;
+            }
         }
 
         public void CloseLog()

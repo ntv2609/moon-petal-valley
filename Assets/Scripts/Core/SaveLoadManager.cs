@@ -58,7 +58,8 @@ namespace MoonpetalValley.Core
         {
             return sceneName == "MoonpetalValley_MVP" ||
                    sceneName == "Riverbank_Chapter2" ||
-                   sceneName == "WestSwamp_Chapter2";
+                   sceneName == "WestSwamp_Chapter2" ||
+                   sceneName == "NorthForest_Chapter4";
         }
 
         public string GetSavedSceneName()
@@ -112,6 +113,14 @@ namespace MoonpetalValley.Core
             if (GameRoot.Instance == null) return;
 
             string activeScene = SceneManager.GetActiveScene().name;
+            if (activeScene == "Flashback_TenNights")
+            {
+                if (!isAutoSave)
+                {
+                    GameEventBus.RaiseToastRequested("Không thể ghi đè file lưu chính trong lúc đang ở Hồi Tưởng.");
+                }
+                return;
+            }
             string sceneToSave = IsPlayableWorldScene(activeScene) ? activeScene : DefaultWorldScene;
 
             var payload = new SaveFilePayload

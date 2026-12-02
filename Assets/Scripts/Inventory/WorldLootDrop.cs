@@ -17,12 +17,36 @@ namespace MoonpetalValley.Inventory
 
         public void Initialize(ItemData data, int count)
         {
+            Initialize(data, count, 0.25f);
+        }
+
+        public void Initialize(ItemData data, int count, float pickupDelaySeconds)
+        {
             itemData = data;
             amount = Mathf.Max(1, count);
+            _spawnLockTimer = Mathf.Max(0.20f, pickupDelaySeconds);
             if (spriteRenderer != null && itemData != null && itemData.icon != null)
             {
                 spriteRenderer.sprite = itemData.icon;
             }
+        }
+
+        public static WorldLootDrop SpawnRuntimeDrop(ItemData data, int count, Vector3 worldPos, float pickupDelay = 1.25f)
+        {
+            if (data == null || count <= 0) return null;
+            GameObject go = new GameObject("DroppedItem_" + data.itemID);
+            go.transform.position = worldPos;
+            GameObject vis = new GameObject("Visual");
+            vis.transform.SetParent(go.transform, false);
+            vis.transform.localScale = new Vector3(0.75f, 0.75f, 1f);
+            SpriteRenderer sr = vis.AddComponent<SpriteRenderer>();
+            sr.sprite = data.icon;
+            sr.sortingLayerName = "WorldObjects";
+            sr.sortingOrder = Mathf.RoundToInt(-worldPos.y * 100f) + 2;
+            WorldLootDrop drop = go.AddComponent<WorldLootDrop>();
+            drop.spriteRenderer = sr;
+            drop.Initialize(data, count, pickupDelay);
+            return drop;
         }
 
         private void Start()

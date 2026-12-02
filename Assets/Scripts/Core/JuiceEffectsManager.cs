@@ -2,6 +2,7 @@ using UnityEngine;
 using TMPro;
 using MoonpetalValley.UI;
 using MoonpetalValley.Player;
+using MoonpetalValley.VFX;
 
 namespace MoonpetalValley.Core
 {
@@ -80,12 +81,26 @@ namespace MoonpetalValley.Core
             _hitstopRemaining = Mathf.Max(_hitstopRemaining, Mathf.Clamp(duration, 0.01f, 0.12f));
         }
 
-        public void SpawnFloatingNumber(Vector3 worldPos, string text, Color color)
+        public void SpawnFloatingNumber(Vector3 worldPos, string text, Color color, bool isHeavy = false)
         {
             GameObject go = new GameObject("FloatingNumber");
             go.transform.position = worldPos;
             var comp = go.AddComponent<FloatingDamageText>();
-            comp.Initialize(text, color, vnFont);
+            comp.Initialize(text, color, vnFont, isHeavy);
+        }
+
+        public void SpawnEnemyHitFeedback(Vector3 enemyPos, Vector2 hitDir, int damage, bool isHeavy = false)
+        {
+            var vfx = CombatFeedbackVfxController.GetOrCreate();
+            if (vfx != null) { vfx.SpawnHitSpark(enemyPos, hitDir, isHeavy); }
+            if (GameRoot.Instance != null && GameRoot.Instance.Audio != null) { GameRoot.Instance.Audio.PlayEnemyHitCrispSfx(isHeavy); }
+            TriggerHitstop(isHeavy ? 0.042f : 0.026f);
+            TriggerCameraShake(isHeavy ? 0.11f : 0.07f, isHeavy ? 0.11f : 0.08f);
+
+            Color numColor = isHeavy
+                ? new Color(1.00f, 0.92f, 0.45f, 1f)
+                : new Color(0.95f, 0.99f, 1.00f, 1f);
+            SpawnFloatingNumber(enemyPos + new Vector3(0f, 0.42f, 0f), damage.ToString(), numColor, isHeavy);
         }
 
         public void TriggerCameraShake(float intensity = 0.09f, float duration = 0.12f)

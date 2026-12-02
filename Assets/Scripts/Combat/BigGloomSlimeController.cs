@@ -188,8 +188,6 @@ namespace MoonpetalValley.Combat
                 int dmg = enemyData != null ? enemyData.contactDamage : 15;
                 if (GameRoot.Instance != null && GameRoot.Instance.Stats != null)
                     GameRoot.Instance.Stats.TakeLightDamage(dmg, false);
-                if (JuiceEffectsManager.Instance != null)
-                    JuiceEffectsManager.Instance.SpawnFloatingNumber(_player.transform.position + Vector3.up * 0.7f, "-" + dmg, new Color(1f, 0.42f, 0.36f));
                 if (enemyData == null || enemyData.appliesSlowOnHit) _player.ApplySlow();
             }
         }
@@ -306,7 +304,6 @@ namespace MoonpetalValley.Combat
                 GameRoot.Instance.Stats.TakeLightDamage(dmg, false);
             if (JuiceEffectsManager.Instance != null)
             {
-                JuiceEffectsManager.Instance.SpawnFloatingNumber(player.transform.position + Vector3.up * 0.7f, "-" + dmg, new Color(1f, 0.42f, 0.36f));
                 JuiceEffectsManager.Instance.TriggerCameraShake(0.14f, 0.16f);
             }
             if (enemyData == null || enemyData.appliesSlowOnHit) player.ApplySlow();
@@ -317,8 +314,6 @@ namespace MoonpetalValley.Combat
             if (_isDefeated || _state == BigSlimeState.Dying) return;
             _moveVelocity = Vector2.zero;
             EnterState(BigSlimeState.Stunned, Mathf.Max(0.4f, duration));
-            if (JuiceEffectsManager.Instance != null)
-                JuiceEffectsManager.Instance.SpawnFloatingNumber(transform.position + Vector3.up * 0.85f, "Choáng!", new Color(1f, 0.94f, 0.45f));
         }
 
         public void TakePurifyDamage(int amount, Vector2 knockbackDir, float knockbackForce)
@@ -334,8 +329,7 @@ namespace MoonpetalValley.Combat
 
             if (JuiceEffectsManager.Instance != null)
             {
-                JuiceEffectsManager.Instance.SpawnFloatingNumber(transform.position + Vector3.up * 0.78f, "-" + amount, new Color(0.70f, 0.98f, 1f));
-                JuiceEffectsManager.Instance.TriggerCameraShake(0.09f, 0.10f);
+                JuiceEffectsManager.Instance.SpawnEnemyHitFeedback(transform.position + Vector3.up * 0.50f, knockbackDir, amount, amount >= 22);
             }
             if (hpBarRoot != null) hpBarRoot.SetActive(true);
             if (hpBarFill != null)
@@ -355,7 +349,6 @@ namespace MoonpetalValley.Combat
             _hasSplit = true;
             if (JuiceEffectsManager.Instance != null)
             {
-                JuiceEffectsManager.Instance.SpawnFloatingNumber(transform.position + Vector3.up * 1.05f, "Phân tách!", new Color(0.86f, 0.58f, 1f));
                 JuiceEffectsManager.Instance.TriggerCameraShake(0.12f, 0.14f);
             }
             if (miniSlimePrefab == null) return;
