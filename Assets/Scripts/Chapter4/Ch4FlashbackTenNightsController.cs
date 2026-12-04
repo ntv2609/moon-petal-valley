@@ -1,3 +1,4 @@
+using MoonpetalValley.UI;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -439,7 +440,7 @@ namespace MoonpetalValley.Chapter4
             brt.anchoredPosition = new Vector2(0f, -14f);
             brt.sizeDelta = new Vector2(920f, 76f);
             Image bImg = banner.AddComponent<Image>();
-            bImg.color = new Color(0.08f, 0.09f, 0.16f, 0.80f);
+            MoonpetalUIStyler.ApplyPanel(bImg, UIPanelStyle.BannerOrnate);
             bImg.raycastTarget = false;
 
             GameObject titleGo = new GameObject("Title");

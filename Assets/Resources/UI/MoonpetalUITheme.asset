@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63b583a979c88f445adb35f96ff0c71a, type: 3}
+  m_Name: MoonpetalUITheme
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.UI.MoonpetalUITheme
+  panelDarkObsidian: {fileID: 21300000, guid: 3d1a8118c1b5011429fa57fa39f96085, type: 3}
+  panelParchment: {fileID: 21300000, guid: a6e48d134d4843d4aaa84cd7874d4126, type: 3}
+  panelDialogue: {fileID: 21300000, guid: 658dae1b26463d0438b9aa7eec2e8108, type: 3}
+  panelNameplate: {fileID: 21300000, guid: 17fea13b7cfa64d4dbc59a67cb9bc132, type: 3}
+  panelPortraitFrame: {fileID: 21300000, guid: 10d61805ccf26014bbfc4fa147616739, type: 3}
+  panelCardRow: {fileID: 21300000, guid: db815b1e396194f448cf76fad2bd5c22, type: 3}
+  panelBannerOrnate: {fileID: 21300000, guid: 6d724cd8eb5ae034b80b5cf74a2a5a97, type: 3}
+  panelChatBubble: {fileID: 21300000, guid: 40a64a6a7bba58e4cbf5ac996d8a4dd2, type: 3}
+  panelCutsceneFrame: {fileID: 21300000, guid: 566d2a7d7b78ad0449cd5f7c9c707e46, type: 3}
+  buttonWood: {fileID: 21300000, guid: ec36493ccaaea63488f607c570c17971, type: 3}
+  buttonPrimary: {fileID: 21300000, guid: 021ae77ec7dc48d40bc870d2d0378dd2, type: 3}
+  buttonDanger: {fileID: 21300000, guid: 98d63aed1b616da459b8b6d7e02363dc, type: 3}
+  buttonParchment: {fileID: 21300000, guid: e42da7488445429478ac559112a8d0d7, type: 3}
+  buttonClose: {fileID: 21300000, guid: 9b67a0a9fdc46184c89fa2417588ab24, type: 3}
+  slotNormal: {fileID: 21300000, guid: 1f801724cd1e96246920c04b58570455, type: 3}
+  slotSelected: {fileID: 21300000, guid: 6f7dd87c9392f844ab43d465791318f7, type: 3}
+  slotQuick: {fileID: 21300000, guid: 0bfbd8bd19aa2aa43a6e88d749396b04, type: 3}
+  badgeCombo: {fileID: 21300000, guid: 6ed7bc1d6bfc1c14a9b5afcd71b04649, type: 3}
+  barFrame: {fileID: 21300000, guid: 3e27abf51b29fda4cbc20361a8c09510, type: 3}
+  barFillHp: {fileID: 21300000, guid: 67f90575bad8f014885b3a85e8dc0e3a, type: 3}
+  barFillStamina: {fileID: 21300000, guid: 38d9bf5aed7eb984d89129833dd24f66, type: 3}
+  barFillBoss: {fileID: 21300000, guid: 4bbc4890f74369444a4e2c879d6bc9e5, type: 3}
+  barBossFrame: {fileID: 21300000, guid: 297ca2842e8154f4ebf6c351fe4660ca, type: 3}
+  sliderTrack: {fileID: 21300000, guid: c46fcc6c7032e0744b30cfed4ca392af, type: 3}
+  sliderKnob: {fileID: 21300000, guid: 23428e5239690bf4a99403f31388162a, type: 3}
+  iconLightHp: {fileID: 21300000, guid: e29a894521188894c97be6fedc693e70, type: 3}
+  iconStamina: {fileID: 21300000, guid: 51c89877c76cf4d47897be8e1a3a1640, type: 3}
+  dividerGold: {fileID: 21300000, guid: 4e748f3d5ff029b409d3301b41db894c, type: 3}
+  iconMusicOn: {fileID: 21300000, guid: 6021f034e2a7cf244b70831f8e388fcc, type: 3}
+  iconMusicOff: {fileID: 21300000, guid: 8fb1851204d8f074dbd5eb7bdbf9bd45, type: 3}
+  iconSfxOn: {fileID: 21300000, guid: 132a651623eaccf4c8135deffc10b156, type: 3}
+  iconSfxOff: {fileID: 21300000, guid: 4e7924a266bc4f34c9c494a06a41333a, type: 3}
+  menuFont: {fileID: 11400000, guid: dfb176b9eb1cdde4aa7bdbf1da9698d0, type: 2}
+  storyFont: {fileID: 11400000, guid: 10fa593c015d1d147ac5782c4926fe53, type: 2}
+  hudCleanFont: {fileID: 11400000, guid: a09c98e549e36544691f46b8d74e00d7, type: 2}
+  dynamicFont: {fileID: 11400000, guid: b8d13fc4284cbdc4fb7ead31e9c3982e, type: 2}
+  titleGold: {r: 0.96, g: 0.86, b: 0.6, a: 1}
+  bodyLight: {r: 0.95, g: 0.92, b: 0.87, a: 1}
+  bodyInkParchment: {r: 0.18, g: 0.12, b: 0.08, a: 1}
+  subtitleMuted: {r: 0.79, g: 0.75, b: 0.67, a: 1}
+  accentMoonlight: {r: 0.49, g: 0.85, b: 0.98, a: 1}
+  accentAmber: {r: 0.96, g: 0.78, b: 0.36, a: 1}
+  accentCrimson: {r: 0.9, g: 0.42, b: 0.48, a: 1}
+  accentEmerald: {r: 0.45, g: 0.86, b: 0.62, a: 1}
+  modalDimmer: {r: 0.03, g: 0.03, b: 0.06, a: 0.76}

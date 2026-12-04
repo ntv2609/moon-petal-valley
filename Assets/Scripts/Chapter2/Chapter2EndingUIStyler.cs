@@ -1,3 +1,4 @@
+using MoonpetalValley.UI;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -22,17 +23,9 @@ namespace MoonpetalValley.Chapter2
 
         private void LateUpdate()
         {
-            if (Chapter2EndingController.Instance == null || !Chapter2EndingController.Instance.IsPlaying)
-            {
-                _styledCanvas = null;
-                return;
-            }
-
-            GameObject canvasGo = GameObject.Find("Ch2CompletionCanvas");
-            if (canvasGo == null || canvasGo == _styledCanvas) return;
-
-            ApplyCozySkin(canvasGo);
-            _styledCanvas = canvasGo;
+            // Styling is now applied natively by Chapter2EndingController via MoonpetalUIStyler.
+            // Component kept for prefab backward compatibility with zero LateUpdate Find overhead.
+            enabled = false;
         }
 
         private void ApplyCozySkin(GameObject canvasGo)

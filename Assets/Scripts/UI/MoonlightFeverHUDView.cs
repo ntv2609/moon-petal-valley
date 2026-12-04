@@ -79,7 +79,7 @@ namespace MoonpetalValley.UI {
             rt.pivot = new Vector2(1f, 0f);
             rt.anchoredPosition = new Vector2(-28f, 24f);
             rt.sizeDelta = new Vector2(286f, 88f);
-            _root.GetComponent<Image>().color = new Color(0.10f, 0.09f, 0.16f, 0.90f);
+            MoonpetalUIStyler.ApplyPanel(_root.GetComponent<Image>(), UIPanelStyle.BannerOrnate, null, false);
 
             _outline = _root.AddComponent<Outline>();
             _outline.effectColor = new Color(0.58f, 0.40f, 0.92f, 0.92f);
@@ -118,7 +118,7 @@ namespace MoonpetalValley.UI {
             var brt = bg.GetComponent<RectTransform>();
             brt.anchorMin = aMin; brt.anchorMax = aMax;
             brt.offsetMin = Vector2.zero; brt.offsetMax = Vector2.zero;
-            bg.GetComponent<Image>().color = new Color(0.18f, 0.18f, 0.26f, 0.95f);
+            MoonpetalUIStyler.ApplyBarFrame(bg.GetComponent<Image>(), UIBarStyle.Standard);
 
             GameObject fill = new GameObject(name + "Fill", typeof(RectTransform), typeof(Image));
             fill.transform.SetParent(bg.transform, false);

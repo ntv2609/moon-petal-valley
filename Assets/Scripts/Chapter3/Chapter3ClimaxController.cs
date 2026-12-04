@@ -1,3 +1,4 @@
+using MoonpetalValley.UI;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -283,7 +284,7 @@ namespace MoonpetalValley.Chapter3
             ert.anchorMax = Vector2.one;
             ert.offsetMin = Vector2.zero;
             ert.offsetMax = Vector2.zero;
-            _endingCardRoot.GetComponent<Image>().color = new Color(0.03f, 0.04f, 0.08f, 0.80f);
+            MoonpetalUIStyler.ApplyDimmer(_endingCardRoot.GetComponent<Image>());
 
             GameObject box = new GameObject("Box", typeof(RectTransform), typeof(Image));
             box.transform.SetParent(_endingCardRoot.transform, false);
@@ -300,7 +301,7 @@ namespace MoonpetalValley.Chapter3
             }
             else
             {
-                bImg.color = new Color(0.15f, 0.12f, 0.09f, 0.96f);
+                MoonpetalUIStyler.ApplyPanel(bImg, UIPanelStyle.DarkObsidian);
             }
 
             AddLabel(box.transform, font, "HOÀN THÀNH CHƯƠNG 3: CHỢ ĐÊM ĐẦU TIÊN", 30f, FontStyles.Bold,
@@ -331,7 +332,7 @@ namespace MoonpetalValley.Chapter3
             }
             else
             {
-                btnImg.color = new Color(0.26f, 0.42f, 0.30f, 1f);
+                MoonpetalUIStyler.ApplyButtonImage(btnImg, UIButtonStyle.Primary);
             }
             btn.GetComponent<Button>().onClick.AddListener(CloseCompletionCard);
 

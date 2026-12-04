@@ -68,9 +68,9 @@ namespace MoonpetalValley.UI {
             rt.anchoredPosition = pos;
             rt.sizeDelta = new Vector2(128f, 90f);
             var bg = box.AddComponent<Image>();
-            bg.color = new Color(0.14f, 0.10f, 0.12f, 0.88f);
-
+            MoonpetalUIStyler.ApplySlot(bg, UISlotStyle.Quick);
             var border = box.AddComponent<Outline>();
+            border.enabled = false;
             border.effectColor = accent;
             border.effectDistance = new Vector2(2f, -2f);
 

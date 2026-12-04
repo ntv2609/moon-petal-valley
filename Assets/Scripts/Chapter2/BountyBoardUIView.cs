@@ -1,3 +1,4 @@
+using MoonpetalValley.UI;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -86,17 +87,14 @@ namespace MoonpetalValley.Chapter2 {
             var bgRt = _panelRoot.GetComponent<RectTransform>();
             bgRt.anchorMin = Vector2.zero; bgRt.anchorMax = Vector2.one;
             bgRt.offsetMin = Vector2.zero; bgRt.offsetMax = Vector2.zero;
-            _panelRoot.GetComponent<Image>().color = new Color(0.04f, 0.05f, 0.09f, 0.72f);
+            MoonpetalUIStyler.ApplyDimmer(_panelRoot.GetComponent<Image>());
 
             GameObject box = new GameObject("Box", typeof(RectTransform), typeof(Image));
             box.transform.SetParent(_panelRoot.transform, false);
             var brt = box.GetComponent<RectTransform>();
             brt.anchorMin = new Vector2(0.5f, 0.5f); brt.anchorMax = new Vector2(0.5f, 0.5f);
             brt.sizeDelta = new Vector2(860f, 610f);
-            box.GetComponent<Image>().color = new Color(0.13f, 0.12f, 0.17f, 0.96f);
-            var ol = box.AddComponent<Outline>();
-            ol.effectColor = new Color(0.55f, 0.86f, 0.74f, 1f);
-            ol.effectDistance = new Vector2(3f, -3f);
+            MoonpetalUIStyler.ApplyPanel(box.GetComponent<Image>(), UIPanelStyle.DarkObsidian);
 
             MakeText(box.transform, "Title", "BẢNG NHIỆM VỤ BỜ ĐÔNG (4 MINI-BOUNTIES)", fnt, 25f, new Color(0.76f, 0.98f, 0.86f),
                 new Vector2(0.5f, 1f), new Vector2(0f, -32f), new Vector2(800f, 40f), TextAlignmentOptions.Center);
@@ -110,7 +108,7 @@ namespace MoonpetalValley.Chapter2 {
                 rrt.anchorMin = new Vector2(0.5f, 1f); rrt.anchorMax = new Vector2(0.5f, 1f);
                 rrt.anchoredPosition = new Vector2(0f, -112f - i * 108f);
                 rrt.sizeDelta = new Vector2(800f, 94f);
-                row.GetComponent<Image>().color = new Color(0.18f, 0.17f, 0.24f, 0.95f);
+                MoonpetalUIStyler.ApplyPanel(row.GetComponent<Image>(), UIPanelStyle.CardRow);
 
                 MakeText(row.transform, "Name", b.title, fnt, 19f, new Color(1f, 0.95f, 0.74f),
                     new Vector2(0f, 1f), new Vector2(18f, -18f), new Vector2(580f, 26f), TextAlignmentOptions.Left);
@@ -155,10 +153,10 @@ namespace MoonpetalValley.Chapter2 {
             var rt = g.GetComponent<RectTransform>();
             rt.anchorMin = anc; rt.anchorMax = anc; rt.pivot = new Vector2(0.5f, 0.5f);
             rt.anchoredPosition = pos; rt.sizeDelta = size;
-            g.GetComponent<Image>().color = bg;
             var btn = g.GetComponent<Button>();
             btn.onClick.AddListener(onClick);
             lbl = MakeText(g.transform, "Lbl", label, f, 16f, Color.white, new Vector2(0.5f, 0.5f), Vector2.zero, size, TextAlignmentOptions.Center);
+            MoonpetalUIStyler.ApplyButton(btn, n.Contains("Close") ? UIButtonStyle.Wood : UIButtonStyle.Primary, lbl);
             return btn;
         }
     }

@@ -33,11 +33,16 @@ namespace MoonpetalValley.UI
         private GameInputReader _input;
         private bool _isOpen;
 
-        private bool _audioSlidersBuilt;
+        // Dedicated Audio Settings Popup (replaces inline sliders & old mute toggle)
+        private GameObject _audioModalRoot;
         private Slider _bgmSlider;
         private Slider _sfxSlider;
         private TMP_Text _bgmValueText;
         private TMP_Text _sfxValueText;
+        private Image _bgmIconImage;
+        private Image _sfxIconImage;
+        private float _savedBgmBeforeMute = 0.7f;
+        private float _savedSfxBeforeMute = 1.0f;
         private float _lastSfxPreviewTime;
 
         private void Awake()
@@ -48,7 +53,7 @@ namespace MoonpetalValley.UI
             if (btnResume != null) btnResume.onClick.AddListener(Close);
             if (btnSave != null) btnSave.onClick.AddListener(OnClickSave);
             if (btnLoad != null) btnLoad.onClick.AddListener(OnClickLoad);
-            if (btnMute != null) btnMute.onClick.AddListener(OnClickMute);
+            if (btnMute != null) btnMute.onClick.AddListener(OnClickOpenAudioModal);
             if (btnDeleteSave != null) btnDeleteSave.onClick.AddListener(OnClickDeleteSave);
             if (btnToggleTutorial != null) btnToggleTutorial.onClick.AddListener(OnClickToggleTutorial);
             if (btnOpenTips != null) btnOpenTips.onClick.AddListener(OnClickOpenTips);
@@ -69,6 +74,11 @@ namespace MoonpetalValley.UI
 
             if (_input.PausePressed)
             {
+                if (_isOpen && _audioModalRoot != null && _audioModalRoot.activeSelf)
+                {
+                    CloseAudioModal();
+                    return;
+                }
                 if (_isOpen && tipsModalRoot != null && tipsModalRoot.activeSelf)
                 {
                     OnClickCloseTips();
@@ -84,7 +94,8 @@ namespace MoonpetalValley.UI
             _isOpen = true;
             if (panelRoot != null) panelRoot.SetActive(true);
             if (tipsModalRoot != null) tipsModalRoot.SetActive(false);
-            EnsureAudioSlidersBuilt();
+            if (_audioModalRoot != null) _audioModalRoot.SetActive(false);
+            EnsurePauseMenuCleanLayout();
             GameRoot.Instance.State.SetState(GameState.PauseMenu);
             if (GameRoot.Instance.Audio != null) GameRoot.Instance.Audio.PlayUIClick();
             RefreshLabels();
@@ -103,6 +114,7 @@ namespace MoonpetalValley.UI
         public void Close()
         {
             _isOpen = false;
+            if (_audioModalRoot != null) _audioModalRoot.SetActive(false);
             if (tipsModalRoot != null) tipsModalRoot.SetActive(false);
             if (panelRoot != null) panelRoot.SetActive(false);
             GameSettingsManager.Save();
@@ -128,14 +140,23 @@ namespace MoonpetalValley.UI
             }
         }
 
-        private void OnClickMute()
+        private void OnClickOpenAudioModal()
         {
-            GameSettingsManager.IsMuted = !GameSettingsManager.IsMuted;
-            GameSettingsManager.Save();
-            if (!GameSettingsManager.IsMuted && GameRoot.Instance != null && GameRoot.Instance.Audio != null)
+            if (GameRoot.Instance != null && GameRoot.Instance.Audio != null) GameRoot.Instance.Audio.PlayUIClick();
+            EnsureAudioModalBuilt();
+            if (_audioModalRoot != null)
             {
-                GameRoot.Instance.Audio.PlayUIClick();
+                _audioModalRoot.SetActive(true);
+                _audioModalRoot.transform.SetAsLastSibling();
+                SyncAudioModalControls();
             }
+        }
+
+        private void CloseAudioModal()
+        {
+            GameSettingsManager.Save();
+            if (GameRoot.Instance != null && GameRoot.Instance.Audio != null) GameRoot.Instance.Audio.PlayUIClick();
+            if (_audioModalRoot != null) _audioModalRoot.SetActive(false);
             RefreshLabels();
         }
 
@@ -177,7 +198,10 @@ namespace MoonpetalValley.UI
             if (GameRoot.Instance != null && GameRoot.Instance.Audio != null) GameRoot.Instance.Audio.PlayUIClick();
             GameSettingsManager.Save();
             _isOpen = false;
+            if (_audioModalRoot != null) _audioModalRoot.SetActive(false);
+            if (tipsModalRoot != null) tipsModalRoot.SetActive(false);
             if (panelRoot != null) panelRoot.SetActive(false);
+            Time.timeScale = 1f;
             if (GameRoot.Instance != null && GameRoot.Instance.State != null) GameRoot.Instance.State.ReturnToGameplay();
             if (GameRoot.Instance != null && GameRoot.Instance.Scenes != null)
             {
@@ -192,6 +216,7 @@ namespace MoonpetalValley.UI
         private void OnClickQuitGame()
         {
             if (GameRoot.Instance != null && GameRoot.Instance.Audio != null) GameRoot.Instance.Audio.PlayUIClick();
+            if (GameRoot.Instance != null && GameRoot.Instance.SaveLoad != null) GameRoot.Instance.SaveLoad.SaveGame(true);
             GameSettingsManager.Save();
 #if UNITY_EDITOR
             UnityEditor.EditorApplication.isPlaying = false;
@@ -206,14 +231,15 @@ namespace MoonpetalValley.UI
             {
                 var sl = GameRoot.Instance.SaveLoad;
                 saveStatusText.text = sl.HasSaveFile()
-                    ? "Bản lưu gần nhất: " + sl.LastSavedTimestamp
-                    : "Chưa có bản lưu game (Tự động lưu mỗi khi đi ngủ)";
+                    ? $"Bản lưu gần nhất: {sl.LastSavedTimestamp}"
+                    : "Chưa có bản lưu JSON nào";
             }
+
             if (muteButtonText != null)
             {
-                bool muted = GameSettingsManager.IsMuted || (GameRoot.Instance != null && GameRoot.Instance.Audio != null && GameRoot.Instance.Audio.IsMuted);
-                muteButtonText.text = muted ? "Âm Thanh: ĐANG TẮT" : "Âm Thanh: ĐANG BẬT";
+                muteButtonText.text = "Âm Thanh";
             }
+
             if (tutorialButtonText != null)
             {
                 bool enabled = TutorialManager.Instance != null
@@ -222,93 +248,256 @@ namespace MoonpetalValley.UI
                 tutorialButtonText.text = enabled ? "Gợi Ý Hướng Dẫn: ĐANG BẬT" : "Gợi Ý Hướng Dẫn: ĐÃ TẮT";
             }
 
-            if (_bgmSlider != null) _bgmSlider.SetValueWithoutNotify(GameSettingsManager.BgmVolume);
-            if (_sfxSlider != null) _sfxSlider.SetValueWithoutNotify(GameSettingsManager.SfxVolume);
-            UpdateVolumeTexts();
+            SyncAudioModalControls();
         }
 
-        private void UpdateVolumeTexts()
+        private void EnsurePauseMenuCleanLayout()
         {
-            if (_bgmValueText != null) _bgmValueText.text = Mathf.RoundToInt(GameSettingsManager.BgmVolume * 100f) + "%";
-            if (_sfxValueText != null) _sfxValueText.text = Mathf.RoundToInt(GameSettingsManager.SfxVolume * 100f) + "%";
+            if (panelRoot == null) return;
+
+            // Remove legacy inline AudioVolumeSlidersBox if present
+            Transform oldInline = FindChildRecursive(panelRoot.transform, "AudioVolumeSlidersBox");
+            if (oldInline != null)
+            {
+                oldInline.gameObject.SetActive(false);
+                Destroy(oldInline.gameObject);
+            }
+
+            // Ensure Pause Menu card wraps all buttons cleanly with zero overflow
+            Transform container = btnResume != null ? btnResume.transform.parent : null;
+            if (container != null)
+            {
+                VerticalLayoutGroup vlg = container.GetComponent<VerticalLayoutGroup>();
+                if (vlg != null)
+                {
+                    vlg.padding = new RectOffset(22, 22, 18, 18);
+                    vlg.spacing = 7f;
+                    vlg.childForceExpandHeight = false;
+                }
+                ContentSizeFitter csf = container.GetComponent<ContentSizeFitter>();
+                if (csf == null) csf = container.gameObject.AddComponent<ContentSizeFitter>();
+                csf.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+                csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+                Image cardImg = container.GetComponent<Image>();
+                if (cardImg != null) MoonpetalUIStyler.ApplyPanel(cardImg, UIPanelStyle.DarkObsidian);
+            }
+
+            // Unify every Pause Menu button cleanly (no muddy dark tints)
+            if (btnResume != null) MoonpetalUIStyler.ApplyButton(btnResume, UIButtonStyle.Primary);
+            if (btnSave != null) MoonpetalUIStyler.ApplyButton(btnSave, UIButtonStyle.Wood);
+            if (btnLoad != null) MoonpetalUIStyler.ApplyButton(btnLoad, UIButtonStyle.Wood);
+            if (btnMute != null) MoonpetalUIStyler.ApplyButton(btnMute, UIButtonStyle.Wood, muteButtonText);
+            if (btnDeleteSave != null) MoonpetalUIStyler.ApplyButton(btnDeleteSave, UIButtonStyle.Wood);
+            if (btnOpenTips != null) MoonpetalUIStyler.ApplyButton(btnOpenTips, UIButtonStyle.Wood);
+            if (btnToggleTutorial != null) MoonpetalUIStyler.ApplyButton(btnToggleTutorial, UIButtonStyle.Wood, tutorialButtonText);
+            if (btnMainMenu != null) MoonpetalUIStyler.ApplyButton(btnMainMenu, UIButtonStyle.Wood);
+            if (btnQuitGame != null) MoonpetalUIStyler.ApplyButton(btnQuitGame, UIButtonStyle.Danger);
         }
 
-        private void EnsureAudioSlidersBuilt()
+        private void EnsureAudioModalBuilt()
         {
-            if (_audioSlidersBuilt || panelRoot == null) return;
-            _audioSlidersBuilt = true;
+            if (_audioModalRoot != null || panelRoot == null) return;
 
-            TMP_FontAsset font = null;
-            if (muteButtonText != null) font = muteButtonText.font;
-            else if (saveStatusText != null) font = saveStatusText.font;
-            else if (JuiceEffectsManager.Instance != null) font = JuiceEffectsManager.Instance.VnFont;
+            TMP_FontAsset font = saveStatusText != null ? saveStatusText.font : (muteButtonText != null ? muteButtonText.font : null);
+            if (font == null && MoonpetalUITheme.Current != null) font = MoonpetalUITheme.Current.hudCleanFont;
 
-            Transform container = btnMute != null && btnMute.transform.parent != null
-                ? btnMute.transform.parent
-                : panelRoot.transform;
-            bool hasVerticalLayout = container.GetComponent<VerticalLayoutGroup>() != null;
+            _audioModalRoot = new GameObject("AudioSettingsModal");
+            _audioModalRoot.transform.SetParent(panelRoot.transform, false);
+            RectTransform dimRt = _audioModalRoot.AddComponent<RectTransform>();
+            dimRt.anchorMin = Vector2.zero;
+            dimRt.anchorMax = Vector2.one;
+            dimRt.offsetMin = Vector2.zero;
+            dimRt.offsetMax = Vector2.zero;
+            Image dimImg = _audioModalRoot.AddComponent<Image>();
+            MoonpetalUIStyler.ApplyDimmer(dimImg);
 
-            GameObject box = new GameObject("AudioVolumeSlidersBox");
-            if (hasVerticalLayout)
-            {
-                box.transform.SetParent(container, false);
-                if (btnMute != null) box.transform.SetSiblingIndex(btnMute.transform.GetSiblingIndex() + 1);
-                RectTransform brt = box.AddComponent<RectTransform>();
-                brt.sizeDelta = new Vector2(0f, 84f);
-                LayoutElement le = box.AddComponent<LayoutElement>();
-                le.minHeight = 84f;
-                le.preferredHeight = 84f;
-            }
-            else
-            {
-                box.transform.SetParent(panelRoot.transform, false);
-                RectTransform brt = box.AddComponent<RectTransform>();
-                brt.anchorMin = new Vector2(0.5f, 0.0f);
-                brt.anchorMax = new Vector2(0.5f, 0.0f);
-                brt.pivot = new Vector2(0.5f, 0.0f);
-                brt.anchoredPosition = new Vector2(0f, 24f);
-                brt.sizeDelta = new Vector2(460f, 92f);
-            }
+            GameObject card = new GameObject("AudioCard");
+            card.transform.SetParent(_audioModalRoot.transform, false);
+            RectTransform crt = card.AddComponent<RectTransform>();
+            crt.anchorMin = new Vector2(0.5f, 0.5f);
+            crt.anchorMax = new Vector2(0.5f, 0.5f);
+            crt.pivot = new Vector2(0.5f, 0.5f);
+            crt.sizeDelta = new Vector2(520f, 256f);
+            Image cardImg = card.AddComponent<Image>();
+            MoonpetalUIStyler.ApplyPanel(cardImg, UIPanelStyle.DarkObsidian);
 
-            Image bg = box.AddComponent<Image>();
-            bg.color = new Color(0.11f, 0.09f, 0.14f, 0.90f);
-            Outline outline = box.AddComponent<Outline>();
-            outline.effectColor = new Color(0.76f, 0.62f, 0.36f, 0.75f);
-            outline.effectDistance = new Vector2(1.5f, -1.5f);
-
-            VerticalLayoutGroup vlg = box.AddComponent<VerticalLayoutGroup>();
-            vlg.padding = new RectOffset(14, 14, 8, 8);
-            vlg.spacing = 6f;
+            VerticalLayoutGroup vlg = card.AddComponent<VerticalLayoutGroup>();
+            vlg.padding = new RectOffset(24, 24, 20, 20);
+            vlg.spacing = 14f;
             vlg.childAlignment = TextAnchor.MiddleCenter;
             vlg.childControlWidth = true;
             vlg.childControlHeight = true;
             vlg.childForceExpandWidth = true;
-            vlg.childForceExpandHeight = true;
+            vlg.childForceExpandHeight = false;
 
-            _bgmSlider = BuildSliderRow(box.transform, "Nhạc nền", font, GameSettingsManager.BgmVolume, out _bgmValueText, val =>
-            {
-                GameSettingsManager.BgmVolume = val;
-                UpdateVolumeTexts();
-            });
+            // Title
+            GameObject titleGo = new GameObject("Title");
+            titleGo.transform.SetParent(card.transform, false);
+            LayoutElement titleLe = titleGo.AddComponent<LayoutElement>();
+            titleLe.preferredHeight = 32f;
+            TMP_Text titleTmp = titleGo.AddComponent<TextMeshProUGUI>();
+            titleTmp.text = "CÀI ĐẶT ÂM THANH";
+            titleTmp.fontSize = 22f;
+            titleTmp.fontStyle = FontStyles.Bold;
+            titleTmp.alignment = TextAlignmentOptions.Center;
+            titleTmp.color = new Color(0.96f, 0.86f, 0.60f, 1f);
+            if (font != null) titleTmp.font = font;
 
-            _sfxSlider = BuildSliderRow(box.transform, "Hiệu ứng SFX", font, GameSettingsManager.SfxVolume, out _sfxValueText, val =>
-            {
-                GameSettingsManager.SfxVolume = val;
-                UpdateVolumeTexts();
-                if (Time.unscaledTime - _lastSfxPreviewTime >= 0.18f && GameRoot.Instance != null && GameRoot.Instance.Audio != null)
+            // Gold divider
+            GameObject divGo = new GameObject("Divider");
+            divGo.transform.SetParent(card.transform, false);
+            LayoutElement divLe = divGo.AddComponent<LayoutElement>();
+            divLe.preferredHeight = 10f;
+            Image divImg = divGo.AddComponent<Image>();
+            MoonpetalUIStyler.ApplyDivider(divImg);
+
+            // Row 1: BGM with clickable Music icon
+            _bgmSlider = BuildAudioSliderRow(
+                card.transform, "Nhạc nền", font, UIBarStyle.Stamina,
+                out _bgmIconImage, out _bgmValueText,
+                OnToggleBgmMuteIcon,
+                val =>
                 {
-                    _lastSfxPreviewTime = Time.unscaledTime;
-                    GameRoot.Instance.Audio.PlayUIClick();
-                }
-            });
+                    if (val > 0.001f)
+                    {
+                        _savedBgmBeforeMute = val;
+                        if (GameSettingsManager.IsMuted) GameSettingsManager.IsMuted = false;
+                    }
+                    GameSettingsManager.BgmVolume = val;
+                    SyncAudioModalControls();
+                });
+
+            // Row 2: SFX with clickable Speaker icon
+            _sfxSlider = BuildAudioSliderRow(
+                card.transform, "Hiệu ứng SFX", font, UIBarStyle.HP,
+                out _sfxIconImage, out _sfxValueText,
+                OnToggleSfxMuteIcon,
+                val =>
+                {
+                    if (val > 0.001f)
+                    {
+                        _savedSfxBeforeMute = val;
+                        if (GameSettingsManager.IsMuted) GameSettingsManager.IsMuted = false;
+                    }
+                    GameSettingsManager.SfxVolume = val;
+                    SyncAudioModalControls();
+                    if (val > 0.001f && Time.unscaledTime - _lastSfxPreviewTime >= 0.18f &&
+                        GameRoot.Instance != null && GameRoot.Instance.Audio != null)
+                    {
+                        _lastSfxPreviewTime = Time.unscaledTime;
+                        GameRoot.Instance.Audio.PlayUIClick();
+                    }
+                });
+
+            // Close button
+            GameObject closeGo = new GameObject("BtnCloseAudio");
+            closeGo.transform.SetParent(card.transform, false);
+            LayoutElement closeLe = closeGo.AddComponent<LayoutElement>();
+            closeLe.preferredHeight = 40f;
+            Image closeImg = closeGo.AddComponent<Image>();
+            Button closeBtn = closeGo.AddComponent<Button>();
+            closeBtn.targetGraphic = closeImg;
+            closeBtn.onClick.AddListener(CloseAudioModal);
+
+            GameObject closeLblGo = new GameObject("Label");
+            closeLblGo.transform.SetParent(closeGo.transform, false);
+            RectTransform clRt = closeLblGo.AddComponent<RectTransform>();
+            clRt.anchorMin = Vector2.zero;
+            clRt.anchorMax = Vector2.one;
+            clRt.offsetMin = Vector2.zero;
+            clRt.offsetMax = Vector2.zero;
+            TMP_Text closeTmp = closeLblGo.AddComponent<TextMeshProUGUI>();
+            closeTmp.text = "Đóng [Esc]";
+            closeTmp.fontSize = 17f;
+            closeTmp.fontStyle = FontStyles.Bold;
+            closeTmp.alignment = TextAlignmentOptions.Center;
+            if (font != null) closeTmp.font = font;
+            MoonpetalUIStyler.ApplyButton(closeBtn, UIButtonStyle.Primary, closeTmp);
+
+            _audioModalRoot.SetActive(false);
         }
 
-        private static Slider BuildSliderRow(
-            Transform parent, string label, TMP_FontAsset font, float initialVal,
-            out TMP_Text valueText, UnityEngine.Events.UnityAction<float> onChanged)
+        private void OnToggleBgmMuteIcon()
+        {
+            float cur = GameSettingsManager.IsMuted ? 0f : GameSettingsManager.BgmVolume;
+            if (cur > 0.001f)
+            {
+                _savedBgmBeforeMute = cur;
+                GameSettingsManager.BgmVolume = 0f;
+            }
+            else
+            {
+                if (GameSettingsManager.IsMuted) GameSettingsManager.IsMuted = false;
+                GameSettingsManager.BgmVolume = _savedBgmBeforeMute > 0.05f ? _savedBgmBeforeMute : 0.7f;
+            }
+            GameSettingsManager.Save();
+            if (GameRoot.Instance != null && GameRoot.Instance.Audio != null && GameSettingsManager.SfxVolume > 0.001f)
+            {
+                GameRoot.Instance.Audio.PlayUIClick();
+            }
+            SyncAudioModalControls();
+        }
+
+        private void OnToggleSfxMuteIcon()
+        {
+            float cur = GameSettingsManager.IsMuted ? 0f : GameSettingsManager.SfxVolume;
+            if (cur > 0.001f)
+            {
+                _savedSfxBeforeMute = cur;
+                GameSettingsManager.SfxVolume = 0f;
+            }
+            else
+            {
+                if (GameSettingsManager.IsMuted) GameSettingsManager.IsMuted = false;
+                GameSettingsManager.SfxVolume = _savedSfxBeforeMute > 0.05f ? _savedSfxBeforeMute : 1.0f;
+                if (GameRoot.Instance != null && GameRoot.Instance.Audio != null)
+                {
+                    GameRoot.Instance.Audio.PlayUIClick();
+                }
+            }
+            GameSettingsManager.Save();
+            SyncAudioModalControls();
+        }
+
+        private void SyncAudioModalControls()
+        {
+            float bgm = GameSettingsManager.IsMuted ? 0f : GameSettingsManager.BgmVolume;
+            float sfx = GameSettingsManager.IsMuted ? 0f : GameSettingsManager.SfxVolume;
+            if (bgm > 0.01f) _savedBgmBeforeMute = bgm;
+            if (sfx > 0.01f) _savedSfxBeforeMute = sfx;
+
+            if (_bgmSlider != null) _bgmSlider.SetValueWithoutNotify(bgm);
+            if (_sfxSlider != null) _sfxSlider.SetValueWithoutNotify(sfx);
+            if (_bgmValueText != null) _bgmValueText.text = bgm <= 0.001f ? "Tắt" : $"{Mathf.RoundToInt(bgm * 100f)}%";
+            if (_sfxValueText != null) _sfxValueText.text = sfx <= 0.001f ? "Tắt" : $"{Mathf.RoundToInt(sfx * 100f)}%";
+
+            MoonpetalUITheme theme = MoonpetalUITheme.Current;
+            if (theme != null)
+            {
+                if (_bgmIconImage != null)
+                {
+                    _bgmIconImage.sprite = bgm > 0.001f ? theme.iconMusicOn : theme.iconMusicOff;
+                    _bgmIconImage.color = Color.white;
+                }
+                if (_sfxIconImage != null)
+                {
+                    _sfxIconImage.sprite = sfx > 0.001f ? theme.iconSfxOn : theme.iconSfxOff;
+                    _sfxIconImage.color = Color.white;
+                }
+            }
+        }
+
+        private static Slider BuildAudioSliderRow(
+            Transform parent, string label, TMP_FontAsset font, UIBarStyle barStyle,
+            out Image iconImage, out TMP_Text valueText,
+            UnityEngine.Events.UnityAction onIconClick,
+            UnityEngine.Events.UnityAction<float> onChanged)
         {
             GameObject row = new GameObject("Row_" + label);
             row.transform.SetParent(parent, false);
+            LayoutElement rowLe = row.AddComponent<LayoutElement>();
+            rowLe.preferredHeight = 40f;
             HorizontalLayoutGroup hlg = row.AddComponent<HorizontalLayoutGroup>();
             hlg.spacing = 10f;
             hlg.childAlignment = TextAnchor.MiddleLeft;
@@ -317,27 +506,41 @@ namespace MoonpetalValley.UI
             hlg.childForceExpandWidth = false;
             hlg.childForceExpandHeight = false;
 
+            // Clickable Icon Toggle Button
+            GameObject iconBtnGo = new GameObject("BtnIcon_" + label);
+            iconBtnGo.transform.SetParent(row.transform, false);
+            LayoutElement iconLe = iconBtnGo.AddComponent<LayoutElement>();
+            iconLe.minWidth = 36f;
+            iconLe.preferredWidth = 36f;
+            iconLe.preferredHeight = 36f;
+            iconImage = iconBtnGo.AddComponent<Image>();
+            iconImage.preserveAspect = true;
+            Button iconBtn = iconBtnGo.AddComponent<Button>();
+            iconBtn.targetGraphic = iconImage;
+            iconBtn.onClick.AddListener(onIconClick);
+
+            // Label
             GameObject lblGo = new GameObject("Label");
             lblGo.transform.SetParent(row.transform, false);
             LayoutElement lblLe = lblGo.AddComponent<LayoutElement>();
-            lblLe.minWidth = 128f;
-            lblLe.preferredWidth = 128f;
+            lblLe.minWidth = 112f;
+            lblLe.preferredWidth = 112f;
             lblLe.preferredHeight = 28f;
-            TextMeshProUGUI lblTmp = lblGo.AddComponent<TextMeshProUGUI>();
-            if (font != null) lblTmp.font = font;
+            TMP_Text lblTmp = lblGo.AddComponent<TextMeshProUGUI>();
             lblTmp.text = label;
             lblTmp.fontSize = 16f;
             lblTmp.fontStyle = FontStyles.Bold;
-            lblTmp.color = new Color(0.95f, 0.90f, 0.78f, 1f);
+            lblTmp.color = new Color(0.98f, 0.94f, 0.84f, 1f);
             lblTmp.alignment = TextAlignmentOptions.MidlineLeft;
-            lblTmp.raycastTarget = false;
+            if (font != null) lblTmp.font = font;
 
+            // Slider
             GameObject sliderGo = new GameObject("Slider");
             sliderGo.transform.SetParent(row.transform, false);
             LayoutElement sLe = sliderGo.AddComponent<LayoutElement>();
             sLe.flexibleWidth = 1f;
             sLe.minWidth = 140f;
-            sLe.preferredHeight = 24f;
+            sLe.preferredHeight = 26f;
             Slider slider = sliderGo.AddComponent<Slider>();
             slider.minValue = 0f;
             slider.maxValue = 1f;
@@ -346,20 +549,19 @@ namespace MoonpetalValley.UI
             GameObject trackBg = new GameObject("Background");
             trackBg.transform.SetParent(sliderGo.transform, false);
             RectTransform bgRt = trackBg.AddComponent<RectTransform>();
-            bgRt.anchorMin = new Vector2(0f, 0.30f);
-            bgRt.anchorMax = new Vector2(1f, 0.70f);
+            bgRt.anchorMin = new Vector2(0f, 0.25f);
+            bgRt.anchorMax = new Vector2(1f, 0.75f);
             bgRt.offsetMin = Vector2.zero;
             bgRt.offsetMax = Vector2.zero;
-            Image bgImg = trackBg.AddComponent<Image>();
-            bgImg.color = new Color(0.24f, 0.22f, 0.28f, 1f);
+            trackBg.AddComponent<Image>();
 
             GameObject fillArea = new GameObject("FillArea");
             fillArea.transform.SetParent(sliderGo.transform, false);
             RectTransform faRt = fillArea.AddComponent<RectTransform>();
-            faRt.anchorMin = new Vector2(0f, 0.30f);
-            faRt.anchorMax = new Vector2(1f, 0.70f);
-            faRt.offsetMin = Vector2.zero;
-            faRt.offsetMax = Vector2.zero;
+            faRt.anchorMin = new Vector2(0f, 0.28f);
+            faRt.anchorMax = new Vector2(1f, 0.72f);
+            faRt.offsetMin = new Vector2(3f, 0f);
+            faRt.offsetMax = new Vector2(-3f, 0f);
 
             GameObject fill = new GameObject("Fill");
             fill.transform.SetParent(fillArea.transform, false);
@@ -368,46 +570,56 @@ namespace MoonpetalValley.UI
             fRt.anchorMax = Vector2.one;
             fRt.offsetMin = Vector2.zero;
             fRt.offsetMax = Vector2.zero;
-            Image fillImg = fill.AddComponent<Image>();
-            fillImg.color = new Color(0.86f, 0.72f, 0.38f, 1f);
+            fill.AddComponent<Image>();
 
             GameObject handleArea = new GameObject("HandleSlideArea");
             handleArea.transform.SetParent(sliderGo.transform, false);
             RectTransform haRt = handleArea.AddComponent<RectTransform>();
             haRt.anchorMin = Vector2.zero;
             haRt.anchorMax = Vector2.one;
-            haRt.offsetMin = new Vector2(8f, 0f);
-            haRt.offsetMax = new Vector2(-8f, 0f);
+            haRt.offsetMin = new Vector2(10f, 0f);
+            haRt.offsetMax = new Vector2(-10f, 0f);
 
             GameObject handle = new GameObject("Handle");
             handle.transform.SetParent(handleArea.transform, false);
             RectTransform hRt = handle.AddComponent<RectTransform>();
-            hRt.sizeDelta = new Vector2(16f, 22f);
+            hRt.sizeDelta = new Vector2(22f, 22f);
             Image hImg = handle.AddComponent<Image>();
-            hImg.color = new Color(0.98f, 0.94f, 0.82f, 1f);
 
             slider.fillRect = fRt;
             slider.handleRect = hRt;
             slider.targetGraphic = hImg;
-            slider.SetValueWithoutNotify(initialVal);
+            MoonpetalUIStyler.ApplySlider(slider, barStyle);
             slider.onValueChanged.AddListener(onChanged);
 
+            // Percentage / Muted label
             GameObject valGo = new GameObject("Value");
             valGo.transform.SetParent(row.transform, false);
             LayoutElement valLe = valGo.AddComponent<LayoutElement>();
-            valLe.minWidth = 48f;
-            valLe.preferredWidth = 48f;
+            valLe.minWidth = 50f;
+            valLe.preferredWidth = 50f;
             valLe.preferredHeight = 28f;
-            TextMeshProUGUI valTmp = valGo.AddComponent<TextMeshProUGUI>();
-            if (font != null) valTmp.font = font;
-            valTmp.text = Mathf.RoundToInt(initialVal * 100f) + "%";
+            TMP_Text valTmp = valGo.AddComponent<TextMeshProUGUI>();
             valTmp.fontSize = 15f;
-            valTmp.color = new Color(0.86f, 0.92f, 0.96f, 1f);
+            valTmp.fontStyle = FontStyles.Bold;
+            valTmp.color = new Color(0.92f, 0.94f, 0.96f, 1f);
             valTmp.alignment = TextAlignmentOptions.MidlineRight;
-            valTmp.raycastTarget = false;
+            if (font != null) valTmp.font = font;
             valueText = valTmp;
 
             return slider;
+        }
+
+        private static Transform FindChildRecursive(Transform parent, string targetName)
+        {
+            for (int i = 0; i < parent.childCount; i++)
+            {
+                Transform c = parent.GetChild(i);
+                if (c.name == targetName) return c;
+                Transform found = FindChildRecursive(c, targetName);
+                if (found != null) return found;
+            }
+            return null;
         }
     }
 }

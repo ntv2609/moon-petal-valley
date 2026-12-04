@@ -1,3 +1,4 @@
+using MoonpetalValley.UI;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -44,7 +45,7 @@ namespace MoonpetalValley.Chapter4
             rt.sizeDelta = new Vector2(720f, 84f);
 
             Image bg = _rootPanel.GetComponent<Image>();
-            bg.color = new Color(0.07f, 0.06f, 0.13f, 0.88f);
+            MoonpetalUIStyler.ApplyPanel(bg, UIPanelStyle.BannerOrnate);
             bg.raycastTarget = false;
 
             _titleText = CreateText(_rootPanel.transform, "Title", "<b>BÓNG VỌNG WEN — PHẢN CHIẾU CÔ ĐỘC</b>", useFont, 18f,
@@ -61,7 +62,7 @@ namespace MoonpetalValley.Chapter4
             trt.pivot = new Vector2(0f, 1f);
             trt.anchoredPosition = new Vector2(18f, -38f);
             trt.sizeDelta = new Vector2(684f, 18f);
-            track.GetComponent<Image>().color = new Color(0.16f, 0.14f, 0.24f, 1f);
+            MoonpetalUIStyler.ApplyBarFrame(track.GetComponent<Image>(), UIBarStyle.Boss);
 
             GameObject trailGo = new GameObject("Trail", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             trailGo.transform.SetParent(track.transform, false);
@@ -84,7 +85,7 @@ namespace MoonpetalValley.Chapter4
             fillRt.offsetMin = Vector2.zero;
             fillRt.offsetMax = Vector2.zero;
             _hpFill = fillGo.GetComponent<Image>();
-            _hpFill.color = new Color(0.56f, 0.34f, 0.92f, 1f);
+            MoonpetalUIStyler.ApplyBarFill(_hpFill, UIBarStyle.Boss, false);
             _hpFill.type = Image.Type.Filled;
             _hpFill.fillMethod = Image.FillMethod.Horizontal;
             _hpFill.fillAmount = 1f;

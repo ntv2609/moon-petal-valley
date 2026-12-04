@@ -75,6 +75,7 @@ namespace MoonpetalValley.UI
                 btnCloseLog.onClick.AddListener(() => OnStandaloneLogButtonClicked?.Invoke());
             }
             EnsureSkipButton();
+            EnsureDialogueTextPadding();
             EnsureStandaloneLogHudButton();
             EnsureScrollableLogPanel();
         }
@@ -94,11 +95,7 @@ namespace MoonpetalValley.UI
             rt.anchoredPosition = new Vector2(-24f, -242f);
             Image bg = go.GetComponent<Image>();
             if (bg == null) bg = go.AddComponent<Image>();
-            bg.color = new Color(0.18f, 0.12f, 0.08f, 0.92f);
-            Outline ol = go.GetComponent<Outline>();
-            if (ol == null) ol = go.AddComponent<Outline>();
-            ol.effectColor = new Color(0.82f, 0.68f, 0.42f, 0.85f);
-            ol.effectDistance = new Vector2(1.5f, -1.5f);
+            MoonpetalUIStyler.ApplyButtonImage(bg, UIButtonStyle.Wood);
             _standaloneLogButton = go.GetComponent<Button>();
             if (_standaloneLogButton == null) _standaloneLogButton = go.AddComponent<Button>();
             _standaloneLogButton.targetGraphic = bg;
@@ -167,10 +164,10 @@ namespace MoonpetalValley.UI
             rt.anchorMax = new Vector2(1f, 1f);
             rt.pivot = new Vector2(1f, 1f);
             rt.sizeDelta = new Vector2(142f, 30f);
-            rt.anchoredPosition = new Vector2(-18f, -12f);
+            rt.anchoredPosition = new Vector2(-26f, -18f);
             Image bg = go.GetComponent<Image>();
             if (bg == null) bg = go.AddComponent<Image>();
-            bg.color = new Color(0.24f, 0.16f, 0.10f, 0.90f);
+            MoonpetalUIStyler.ApplyButtonImage(bg, UIButtonStyle.Wood);
             _skipButton = go.GetComponent<Button>();
             if (_skipButton == null) _skipButton = go.AddComponent<Button>();
             _skipButton.targetGraphic = bg;
@@ -185,7 +182,8 @@ namespace MoonpetalValley.UI
             frt.offsetMin = Vector2.zero;
             frt.offsetMax = Vector2.zero;
             _skipFillImage = fillGo.AddComponent<Image>();
-            _skipFillImage.color = new Color(0.88f, 0.68f, 0.28f, 0.65f);
+            MoonpetalUIStyler.ApplyBarFill(_skipFillImage, UIBarStyle.Stamina, false);
+            _skipFillImage.color = new Color(1f, 0.95f, 0.78f, 0.72f);
             _skipFillImage.raycastTarget = false;
 
             GameObject lblGo = new GameObject("Label");
@@ -199,6 +197,41 @@ namespace MoonpetalValley.UI
             RectTransform lrt = tmp.rectTransform;
             lrt.anchorMin = Vector2.zero; lrt.anchorMax = Vector2.one;
             lrt.offsetMin = Vector2.zero; lrt.offsetMax = Vector2.zero;
+        }
+
+
+        private void EnsureDialogueTextPadding()
+        {
+            if (speakerText != null)
+            {
+                RectTransform rt = speakerText.rectTransform;
+                rt.anchorMin = new Vector2(0f, 1f);
+                rt.anchorMax = new Vector2(1f, 1f);
+                rt.pivot = new Vector2(0.5f, 1f);
+                rt.offsetMin = new Vector2(30f, -56f);
+                rt.offsetMax = new Vector2(-190f, -20f);
+                speakerText.margin = Vector4.zero;
+            }
+            if (bodyText != null)
+            {
+                RectTransform rt = bodyText.rectTransform;
+                rt.anchorMin = Vector2.zero;
+                rt.anchorMax = Vector2.one;
+                rt.offsetMin = new Vector2(30f, 52f);
+                rt.offsetMax = new Vector2(-30f, -60f);
+                bodyText.margin = Vector4.zero;
+            }
+            if (continueHintText != null)
+            {
+                RectTransform rt = continueHintText.rectTransform;
+                rt.anchorMin = new Vector2(0f, 0f);
+                rt.anchorMax = new Vector2(1f, 0f);
+                rt.pivot = new Vector2(0.5f, 0f);
+                rt.offsetMin = new Vector2(30f, 22f);
+                rt.offsetMax = new Vector2(-30f, 46f);
+                continueHintText.alignment = TextAlignmentOptions.MidlineRight;
+                continueHintText.margin = Vector4.zero;
+            }
         }
 
         public void SetSkipProgress(float progress01, bool visible)

@@ -1,3 +1,4 @@
+using MoonpetalValley.UI;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -284,7 +285,7 @@ namespace MoonpetalValley.Narrative
                 var rt = _bubbleRoot.GetComponent<RectTransform>();
                 rt.sizeDelta = new Vector2(280f, 46f);
                 var bg = _bubbleRoot.AddComponent<Image>();
-                bg.color = new Color(0.14f, 0.10f, 0.08f, 0.84f);
+                MoonpetalUIStyler.ApplyPanel(bg, UIPanelStyle.ChatBubble);
 
                 GameObject tGo = new GameObject("Txt");
                 tGo.transform.SetParent(_bubbleRoot.transform, false);
@@ -295,7 +296,7 @@ namespace MoonpetalValley.Narrative
                 _bubbleText = tGo.AddComponent<TextMeshProUGUI>();
                 _bubbleText.fontSize = 19f;
                 _bubbleText.alignment = TextAlignmentOptions.Center;
-                _bubbleText.color = new Color32(252, 244, 222, 255);
+                _bubbleText.color = new Color32(46, 30, 20, 255);
                 var existingTmp = promptObject != null ? promptObject.GetComponentInChildren<TMP_Text>(true) : null;
                 if (existingTmp != null && existingTmp.font != null) _bubbleText.font = existingTmp.font;
             }

@@ -1,3 +1,4 @@
+using MoonpetalValley.UI;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -106,7 +107,7 @@ namespace MoonpetalValley.Chapter3
             RectTransform rootRt = _rootPanel.GetComponent<RectTransform>();
             rootRt.anchorMin = Vector2.zero; rootRt.anchorMax = Vector2.one;
             rootRt.offsetMin = Vector2.zero; rootRt.offsetMax = Vector2.zero;
-            _rootPanel.GetComponent<Image>().color = new Color(0.04f, 0.05f, 0.09f, 0.78f);
+            MoonpetalUIStyler.ApplyDimmer(_rootPanel.GetComponent<Image>());
 
             GameObject card = new GameObject("BookPanel", typeof(RectTransform), typeof(Image));
             card.transform.SetParent(_rootPanel.transform, false);
@@ -114,8 +115,7 @@ namespace MoonpetalValley.Chapter3
             crt.anchorMin = new Vector2(0.5f, 0.5f); crt.anchorMax = new Vector2(0.5f, 0.5f);
             crt.sizeDelta = new Vector2(1040f, 680f);
             Image cImg = card.GetComponent<Image>();
-            if (panelWoodSprite != null) { cImg.sprite = panelWoodSprite; cImg.type = Image.Type.Sliced; cImg.color = Color.white; }
-            else cImg.color = new Color(0.14f, 0.11f, 0.09f, 0.96f);
+            MoonpetalUIStyler.ApplyPanel(cImg, UIPanelStyle.DarkObsidian);
 
             if (bookHeaderIcon != null)
             {
@@ -154,8 +154,7 @@ namespace MoonpetalValley.Chapter3
             brt.pivot = new Vector2(0.5f, 0f); brt.anchoredPosition = new Vector2(0f, 24f);
             brt.sizeDelta = new Vector2(260f, 48f);
             Image bImg = closeGo.GetComponent<Image>();
-            if (buttonWoodSprite != null) { bImg.sprite = buttonWoodSprite; bImg.type = Image.Type.Sliced; bImg.color = Color.white; }
-            else bImg.color = new Color(0.32f, 0.22f, 0.14f, 1f);
+            MoonpetalUIStyler.ApplyButton(bImg.GetComponent<Button>(), UIButtonStyle.Wood);
             closeGo.GetComponent<Button>().onClick.AddListener(Close);
 
             TextMeshProUGUI btnLbl = CreateText(closeGo.transform, "Label", font, "Đóng Sổ Kỷ Vật [K / Esc]", 18f, FontStyles.Bold,
@@ -192,9 +191,9 @@ namespace MoonpetalValley.Chapter3
 
                 GameObject item = new GameObject("Card_" + k.keepsakeId, typeof(RectTransform), typeof(Image));
                 item.transform.SetParent(_gridContainer, false);
-                item.GetComponent<Image>().color = has
-                    ? new Color(0.24f, 0.19f, 0.14f, 0.94f)
-                    : new Color(0.11f, 0.11f, 0.15f, 0.85f);
+                Image itemImg = item.GetComponent<Image>();
+                MoonpetalUIStyler.ApplyPanel(itemImg, UIPanelStyle.CardRow);
+                if (!has) itemImg.color = new Color(0.62f, 0.60f, 0.68f, 0.88f);
 
                 GameObject ic = new GameObject("Icon", typeof(RectTransform), typeof(Image));
                 ic.transform.SetParent(item.transform, false);

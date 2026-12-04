@@ -8792,7 +8792,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3d1a8118c1b5011429fa57fa39f96085, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 566d2a7d7b78ad0449cd5f7c9c707e46, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -8801,7 +8801,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 0.48
+  m_PixelsPerUnitMultiplier: 1
 --- !u!222 &179972964
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -23530,15 +23530,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.95, g: 0.78, b: 0.36, a: 0.95}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 3
+  m_Sprite: {fileID: 21300000, guid: 38d9bf5aed7eb984d89129833dd24f66, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
@@ -30904,7 +30904,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.86, g: 0.8, b: 0.72, a: 0.92}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -30920,7 +30920,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 0.55
+  m_PixelsPerUnitMultiplier: 1
 --- !u!222 &662357581
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -48472,6 +48472,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Combat.StaminaOrbArtRegistrar
   staminaOrbSprite: {fileID: 21300000, guid: 40566afd62fa65f4088cb2fe0be58ed6, type: 3}
   staminaSurgeSprite: {fileID: 21300000, guid: e7fd67b7ef5b2324889c92bb1667d525, type: 3}
+  popupFont: {fileID: 0}
 --- !u!1 &1090664397
 GameObject:
   m_ObjectHideFlags: 0

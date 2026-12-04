@@ -1,3 +1,4 @@
+using MoonpetalValley.UI;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -218,11 +219,7 @@ namespace MoonpetalValley.Chapter4
             rt.anchorMin = new Vector2(0.5f, 0.5f);
             rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.sizeDelta = new Vector2(760f, 440f);
-            _panelRoot.GetComponent<Image>().color = new Color(0.08f, 0.11f, 0.16f, 0.96f);
-
-            Outline border = _panelRoot.AddComponent<Outline>();
-            border.effectColor = new Color(0.58f, 0.84f, 0.96f, 0.85f);
-            border.effectDistance = new Vector2(3f, -3f);
+            MoonpetalUIStyler.ApplyPanel(_panelRoot.GetComponent<Image>(), UIPanelStyle.DarkObsidian);
 
             // Title
             CreateText(_panelRoot.transform, "Title", "LÒ RÈN BẠC DÃ CHIẾN - ÔNG BACH", 26,
@@ -235,7 +232,7 @@ namespace MoonpetalValley.Chapter4
             RectTransform irt = iconBox.GetComponent<RectTransform>();
             irt.anchoredPosition = new Vector2(-245f, 40f);
             irt.sizeDelta = new Vector2(130f, 130f);
-            iconBox.GetComponent<Image>().color = new Color(0.14f, 0.19f, 0.26f, 1f);
+            MoonpetalUIStyler.ApplySlot(iconBox.GetComponent<Image>(), UISlotStyle.Selected);
 
             GameObject iconGo = new GameObject("IconImg", typeof(RectTransform), typeof(Image));
             iconGo.transform.SetParent(iconBox.transform, false);
@@ -295,9 +292,9 @@ namespace MoonpetalValley.Chapter4
             RectTransform rt = go.GetComponent<RectTransform>();
             rt.anchoredPosition = pos;
             rt.sizeDelta = size;
-            go.GetComponent<Image>().color = bg;
             Button btn = go.GetComponent<Button>();
             labelTmp = CreateText(go.transform, "Label", label, 19, Color.white, TextAlignmentOptions.Center, Vector2.zero, size);
+            MoonpetalUIStyler.ApplyButton(btn, name.Contains("Close") ? UIButtonStyle.Wood : UIButtonStyle.Primary, labelTmp);
             return btn;
         }
     }

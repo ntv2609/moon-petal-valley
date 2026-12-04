@@ -202,11 +202,11 @@ namespace MoonpetalValley.UI
 
             Image img = go.GetComponent<Image>();
             if (img == null) img = go.AddComponent<Image>();
-            img.color = bgColor;
 
             Button btn = go.GetComponent<Button>();
             if (btn == null) btn = go.AddComponent<Button>();
             btn.targetGraphic = img;
+            MoonpetalUIStyler.ApplyButton(btn, UIButtonStyle.Danger);
 
             Transform lblTf = go.transform.Find("Label");
             GameObject lblGo = lblTf != null ? lblTf.gameObject : new GameObject("Label");

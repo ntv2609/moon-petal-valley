@@ -69,7 +69,7 @@ namespace MoonpetalValley.UI
             _group.interactable = false;
 
             _bgImage = badgeGo.AddComponent<Image>();
-            _bgImage.color = new Color(0.08f, 0.13f, 0.20f, 0.78f);
+            MoonpetalUIStyler.ApplyBadge(_bgImage);
             _bgImage.raycastTarget = false;
 
             GameObject textGo = new GameObject("ComboText");
@@ -123,7 +123,7 @@ namespace MoonpetalValley.UI
         {
             _label.text = text;
             _label.color = textColor;
-            if (_bgImage != null) _bgImage.color = bgColor;
+            if (_bgImage != null && _bgImage.sprite == null) _bgImage.color = bgColor; else if (_bgImage != null) _bgImage.color = Color.white;
 
             _visibleTimer = displayDuration;
             _punchTimer = 0.16f;

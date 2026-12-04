@@ -1,3 +1,4 @@
+using MoonpetalValley.UI;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -93,7 +94,7 @@ namespace MoonpetalValley.Chapter2
             }
             else
             {
-                bg.color = new Color(0.11f, 0.08f, 0.06f, 0.94f);
+                MoonpetalUIStyler.ApplyPanel(bg, UIPanelStyle.BannerOrnate);
             }
 
             Shadow panelShadow = _panelRoot.AddComponent<Shadow>();
@@ -196,7 +197,7 @@ namespace MoonpetalValley.Chapter2
             }
             else
             {
-                bgImg.color = new Color(0.16f, 0.12f, 0.10f, 0.95f);
+                MoonpetalUIStyler.ApplyBarFrame(bgImg, UIBarStyle.Standard);
             }
 
             GameObject fillGo = new GameObject(name + "_Fill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));

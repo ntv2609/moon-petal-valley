@@ -1,3 +1,4 @@
+using MoonpetalValley.UI;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -81,7 +82,7 @@ namespace MoonpetalValley.Chapter3
             GameObject dim = new GameObject("DimOverlay");
             dim.transform.SetParent(canvasGo.transform, false);
             Image dimImg = dim.AddComponent<Image>();
-            dimImg.color = new Color(0.06f, 0.04f, 0.03f, 0.68f);
+            MoonpetalUIStyler.ApplyDimmer(dimImg);
             RectTransform dimRt = dim.GetComponent<RectTransform>();
             dimRt.anchorMin = Vector2.zero;
             dimRt.anchorMax = Vector2.one;
@@ -98,7 +99,7 @@ namespace MoonpetalValley.Chapter3
                 panelImg.type = Image.Type.Sliced;
                 panelImg.color = Color.white;
             }
-            else { panelImg.color = new Color(0.22f, 0.14f, 0.09f, 0.96f); }
+            else { MoonpetalUIStyler.ApplyPanel(panelImg, UIPanelStyle.DarkObsidian); }
             RectTransform pRt = panel.GetComponent<RectTransform>();
             pRt.anchorMin = new Vector2(0.5f, 0.5f);
             pRt.anchorMax = new Vector2(0.5f, 0.5f);
@@ -185,7 +186,6 @@ namespace MoonpetalValley.Chapter3
             sbRt.sizeDelta = new Vector2(12f, -8f);
             sbRt.anchoredPosition = new Vector2(-3f, 0f);
             Image sbTrack = sbGo.AddComponent<Image>();
-            sbTrack.color = new Color(0.14f, 0.09f, 0.06f, 0.88f);
             Scrollbar sb = sbGo.AddComponent<Scrollbar>();
             sb.direction = Scrollbar.Direction.BottomToTop;
 
@@ -205,7 +205,8 @@ namespace MoonpetalValley.Chapter3
             hRt.offsetMin = Vector2.zero;
             hRt.offsetMax = Vector2.zero;
             Image hImg = handleGo.AddComponent<Image>();
-            hImg.color = new Color(0.84f, 0.69f, 0.45f, 0.95f);
+            sb.handleRect = handleGo.GetComponent<RectTransform>();
+            MoonpetalUIStyler.ApplyScrollbar(sb);
             sb.handleRect = hRt;
             sb.targetGraphic = hImg;
             _scrollRect.verticalScrollbar = sb;
@@ -251,7 +252,7 @@ namespace MoonpetalValley.Chapter3
             GameObject row = new GameObject("Row_" + recipe.recipeId);
             row.transform.SetParent(_listContainer, false);
             Image bg = row.AddComponent<Image>();
-            bg.color = new Color(0.16f, 0.11f, 0.08f, 0.88f);
+            MoonpetalUIStyler.ApplyPanel(bg, UIPanelStyle.CardRow);
             LayoutElement le = row.AddComponent<LayoutElement>();
             le.preferredHeight = 68f;
             le.minHeight = 68f;
@@ -340,6 +341,7 @@ namespace MoonpetalValley.Chapter3
             RectTransform rt = go.GetComponent<RectTransform>();
             rt.sizeDelta = size;
             Button btn = go.AddComponent<Button>();
+            MoonpetalUIStyler.ApplyButton(btn, name.Contains("Close") ? UIButtonStyle.Wood : UIButtonStyle.Primary);
             TextMeshProUGUI txt = CreateLabel(go.transform, "Label", label, 15, new Color(0.99f, 0.95f, 0.86f));
             txt.alignment = TextAlignmentOptions.Center;
             RectTransform trt = txt.rectTransform;

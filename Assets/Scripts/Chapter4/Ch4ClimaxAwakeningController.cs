@@ -1,3 +1,4 @@
+using MoonpetalValley.UI;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -357,7 +358,7 @@ namespace MoonpetalValley.Chapter4
             _endingCardRoot = new GameObject("Ch4CompleteCardRoot", typeof(RectTransform), typeof(Image));
             _endingCardRoot.transform.SetParent(cGo.transform, false);
             StretchFull(_endingCardRoot.GetComponent<RectTransform>());
-            _endingCardRoot.GetComponent<Image>().color = new Color(0.03f, 0.04f, 0.09f, 0.82f);
+            MoonpetalUIStyler.ApplyDimmer(_endingCardRoot.GetComponent<Image>());
 
             GameObject box = new GameObject("Box", typeof(RectTransform), typeof(Image));
             box.transform.SetParent(_endingCardRoot.transform, false);
@@ -365,8 +366,7 @@ namespace MoonpetalValley.Chapter4
             brt.anchorMin = brt.anchorMax = new Vector2(0.5f, 0.5f);
             brt.sizeDelta = new Vector2(880f, 460f);
             Image bImg = box.GetComponent<Image>();
-            if (panelWoodSprite != null) { bImg.sprite = panelWoodSprite; bImg.type = Image.Type.Sliced; bImg.color = Color.white; }
-            else bImg.color = new Color(0.14f, 0.12f, 0.10f, 0.96f);
+            MoonpetalUIStyler.ApplyPanel(bImg, UIPanelStyle.DarkObsidian);
 
             AddLabel(box.transform, font, "HOÀN THÀNH CHƯƠNG 4: RỪNG THÌ THẦM", 30f, FontStyles.Bold,
                 new Color(0.98f, 0.90f, 0.56f, 1f), new Vector2(0f, -34f), new Vector2(820f, 44f), TextAlignmentOptions.Center);
@@ -387,8 +387,7 @@ namespace MoonpetalValley.Chapter4
             btnRt.anchoredPosition = new Vector2(0f, 30f);
             btnRt.sizeDelta = new Vector2(360f, 52f);
             Image btnImg = btn.GetComponent<Image>();
-            if (buttonWoodSprite != null) { btnImg.sprite = buttonWoodSprite; btnImg.type = Image.Type.Sliced; btnImg.color = Color.white; }
-            else btnImg.color = new Color(0.24f, 0.36f, 0.44f, 1f);
+            MoonpetalUIStyler.ApplyButtonImage(btnImg, UIButtonStyle.Primary);
             btn.GetComponent<Button>().onClick.AddListener(CloseCompletionCard);
 
             TextMeshProUGUI lbl = AddLabel(btn.transform, font, "Tiếp Tục Hành Trình", 19f, FontStyles.Bold,

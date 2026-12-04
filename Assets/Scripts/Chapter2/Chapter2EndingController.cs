@@ -1,3 +1,4 @@
+using MoonpetalValley.UI;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
@@ -241,7 +242,7 @@ namespace MoonpetalValley.Chapter2
             bgRt.anchorMax = Vector2.one;
             bgRt.offsetMin = Vector2.zero;
             bgRt.offsetMax = Vector2.zero;
-            _summaryPanelRoot.GetComponent<Image>().color = new Color(0.04f, 0.06f, 0.11f, 0.72f);
+            MoonpetalUIStyler.ApplyDimmer(_summaryPanelRoot.GetComponent<Image>());
 
             GameObject card = new GameObject("Card", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             card.transform.SetParent(_summaryPanelRoot.transform, false);
@@ -249,7 +250,7 @@ namespace MoonpetalValley.Chapter2
             crt.anchorMin = new Vector2(0.5f, 0.5f);
             crt.anchorMax = new Vector2(0.5f, 0.5f);
             crt.sizeDelta = new Vector2(820f, 430f);
-            card.GetComponent<Image>().color = new Color(0.10f, 0.14f, 0.22f, 0.96f);
+            MoonpetalUIStyler.ApplyPanel(card.GetComponent<Image>(), UIPanelStyle.DarkObsidian);
 
             CreateText(card.transform, "Title", font,
                 "<b>CHÚC MỪNG HOÀN THÀNH CHƯƠNG 2!</b>", 30f,
@@ -277,7 +278,7 @@ namespace MoonpetalValley.Chapter2
             brt.pivot = new Vector2(0.5f, 0f);
             brt.anchoredPosition = new Vector2(0f, 32f);
             brt.sizeDelta = new Vector2(340f, 52f);
-            btnGo.GetComponent<Image>().color = new Color(0.20f, 0.58f, 0.44f, 1f);
+            MoonpetalUIStyler.ApplyButton(btnGo.GetComponent<Button>(), UIButtonStyle.Primary);
             btnGo.GetComponent<Button>().onClick.AddListener(CloseCompletionModal);
 
             CreateText(btnGo.transform, "Label", font, "<b>Tiếp tục khám phá Thung Lũng</b>", 20f,

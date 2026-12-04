@@ -1,3 +1,4 @@
+using MoonpetalValley.UI;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -69,7 +70,7 @@ namespace MoonpetalValley.Chapter2 {
             var bgRt = _rootPanel.AddComponent<RectTransform>();
             bgRt.anchorMin = Vector2.zero; bgRt.anchorMax = Vector2.one; bgRt.sizeDelta = Vector2.zero;
             var dim = _rootPanel.AddComponent<Image>();
-            dim.color = new Color(0.05f, 0.04f, 0.07f, 0.72f);
+            MoonpetalUIStyler.ApplyDimmer(dim);
 
             GameObject card = new GameObject("Card");
             card.transform.SetParent(_rootPanel.transform, false);
@@ -77,10 +78,7 @@ namespace MoonpetalValley.Chapter2 {
             cardRt.anchorMin = new Vector2(0.5f, 0.5f); cardRt.anchorMax = new Vector2(0.5f, 0.5f);
             cardRt.sizeDelta = new Vector2(820f, 560f);
             var cardImg = card.AddComponent<Image>();
-            cardImg.color = new Color(0.16f, 0.12f, 0.14f, 0.97f);
-            var ol = card.AddComponent<Outline>();
-            ol.effectColor = new Color(0.76f, 0.58f, 0.34f, 1f);
-            ol.effectDistance = new Vector2(3f, -3f);
+            MoonpetalUIStyler.ApplyPanel(cardImg, UIPanelStyle.DarkObsidian);
 
             CreateText(card.transform, "VẠC NẤU THUỐC VƯỜN ƯƠM", new Vector2(0f, 232f), new Vector2(760f, 44f), 28f, new Color(1f, 0.92f, 0.62f), TextAlignmentOptions.Center);
             CreateText(card.transform, "Nấu thuốc hồi máu & bánh buff từ nông sản rồi bấm [F] / [C] ngay trong trận đánh!", new Vector2(0f, 194f), new Vector2(760f, 30f), 17f, new Color(0.86f, 0.84f, 0.80f), TextAlignmentOptions.Center);
@@ -104,7 +102,7 @@ namespace MoonpetalValley.Chapter2 {
             rt.anchoredPosition = new Vector2(0f, y);
             rt.sizeDelta = new Vector2(750f, 76f);
             var bg = row.AddComponent<Image>();
-            bg.color = new Color(0.22f, 0.17f, 0.20f, 0.95f);
+            MoonpetalUIStyler.ApplyPanel(bg, UIPanelStyle.CardRow);
 
             CreateText(row.transform, title, new Vector2(-100f, 15f), new Vector2(520f, 28f), 19f, new Color(1f, 0.95f, 0.80f), TextAlignmentOptions.Left);
             var cnt = CreateText(row.transform, req, new Vector2(-100f, -16f), new Vector2(520f, 24f), 15f, new Color(0.78f, 0.86f, 0.94f), TextAlignmentOptions.Left);
@@ -178,8 +176,10 @@ namespace MoonpetalValley.Chapter2 {
             var rt = go.AddComponent<RectTransform>();
             rt.anchorMin = new Vector2(0.5f, 0.5f); rt.anchorMax = new Vector2(0.5f, 0.5f);
             rt.anchoredPosition = pos; rt.sizeDelta = size;
-            var img = go.AddComponent<Image>(); img.color = bgCol;
+            var img = go.AddComponent<Image>();
             var btn = go.AddComponent<Button>();
+            UIButtonStyle bStyle = label.Contains("Đóng") ? UIButtonStyle.Danger : UIButtonStyle.Primary;
+            MoonpetalUIStyler.ApplyButton(btn, bStyle);
             btn.targetGraphic = img;
             btn.onClick.AddListener(() => onClick?.Invoke());
             CreateText(go.transform, label, Vector2.zero, size, 17f, Color.white, TextAlignmentOptions.Center);

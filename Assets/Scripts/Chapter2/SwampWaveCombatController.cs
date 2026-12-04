@@ -1,3 +1,4 @@
+using MoonpetalValley.UI;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -494,7 +495,7 @@ namespace MoonpetalValley.Chapter2
             brt.pivot = new Vector2(0.5f, 1f);
             brt.anchoredPosition = new Vector2(0f, -18f);
             brt.sizeDelta = new Vector2(560f, 88f);
-            _hudBannerRoot.GetComponent<Image>().color = new Color(0.08f, 0.10f, 0.16f, 0.88f);
+            MoonpetalUIStyler.ApplyPanel(_hudBannerRoot.GetComponent<Image>(), UIPanelStyle.BannerOrnate);
 
             TMP_FontAsset fnt = hudFont != null ? hudFont : TMP_Settings.defaultFontAsset;
 
@@ -531,7 +532,7 @@ namespace MoonpetalValley.Chapter2
             bgrt.anchorMax = new Vector2(0.94f, 0.20f);
             bgrt.offsetMin = Vector2.zero;
             bgrt.offsetMax = Vector2.zero;
-            bgBar.GetComponent<Image>().color = new Color(0.16f, 0.20f, 0.28f, 0.95f);
+            MoonpetalUIStyler.ApplyBarFrame(bgBar.GetComponent<Image>(), UIBarStyle.Standard);
 
             GameObject fillBar = new GameObject("BarFill", typeof(RectTransform), typeof(Image));
             fillBar.transform.SetParent(bgBar.transform, false);
@@ -541,7 +542,7 @@ namespace MoonpetalValley.Chapter2
             frt.offsetMin = Vector2.zero;
             frt.offsetMax = Vector2.zero;
             _hudFillBar = fillBar.GetComponent<Image>();
-            _hudFillBar.color = new Color(0.62f, 0.36f, 0.95f, 1f);
+            MoonpetalUIStyler.ApplyBarFill(_hudFillBar, UIBarStyle.Boss, false);
             _hudFillBar.type = Image.Type.Filled;
             _hudFillBar.fillMethod = Image.FillMethod.Horizontal;
         }
