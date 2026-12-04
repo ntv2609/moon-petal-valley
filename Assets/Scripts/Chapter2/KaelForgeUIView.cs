@@ -78,7 +78,7 @@ namespace MoonpetalValley.Chapter2 {
         private void Start() { SyncForgePassiveModifiers(); }
 
         private void HandleFlagChanged(string flagId, bool value) {
-            if (flagId == FlagSickleLv2 || flagId == FlagNightwindBoots || flagId == FlagWateringLv2)
+            if (flagId == FlagSickleLv2 || flagId == FlagNightwindBoots || flagId == FlagWateringLv2 || flagId == "flag_ch4_silver_sickle_forged")
                 SyncForgePassiveModifiers();
         }
 
@@ -86,13 +86,23 @@ namespace MoonpetalValley.Chapter2 {
             if (GameRoot.Instance == null || GameRoot.Instance.Flags == null || PlayerCombatBuffController.Instance == null)
                 return;
             var flags = GameRoot.Instance.Flags;
-            float dmgBonus = flags.HasFlag(FlagSickleLv2) ? 0.30f : 0f;
+            float dmgBonus = flags.HasFlag("flag_ch4_silver_sickle_forged") ? 0.55f : (flags.HasFlag(FlagSickleLv2) ? 0.30f : 0f);
             float spdBonus = flags.HasFlag(FlagNightwindBoots) ? 0.20f : 0f;
             PlayerCombatBuffController.Instance.SetForgeModifiers(dmgBonus, spdBonus);
             var inv = GameRoot.Instance.Inventory;
             if (inv != null)
             {
-                if (flags.HasFlag(FlagSickleLv2) && inv.HasItem("item_moon_sickle", 1))
+                if (flags.HasFlag("flag_ch4_silver_sickle_forged")) {
+                    if (inv.HasItem("item_moon_sickle_lv2", 1)) {
+                        if (inv.HasItem("item_silver_moon_sickle", 1)) inv.RemoveItem("item_moon_sickle_lv2", inv.GetItemCount("item_moon_sickle_lv2"));
+                        else inv.ReplaceItemInPlace("item_moon_sickle_lv2", "item_silver_moon_sickle");
+                    }
+                    if (inv.HasItem("item_moon_sickle", 1)) {
+                        if (inv.HasItem("item_silver_moon_sickle", 1)) inv.RemoveItem("item_moon_sickle", inv.GetItemCount("item_moon_sickle"));
+                        else inv.ReplaceItemInPlace("item_moon_sickle", "item_silver_moon_sickle");
+                    }
+                }
+                else if (flags.HasFlag(FlagSickleLv2) && inv.HasItem("item_moon_sickle", 1))
                 {
                     if (inv.HasItem("item_moon_sickle_lv2", 1)) inv.RemoveItem("item_moon_sickle", inv.GetItemCount("item_moon_sickle"));
                     else inv.ReplaceItemInPlace("item_moon_sickle", "item_moon_sickle_lv2");

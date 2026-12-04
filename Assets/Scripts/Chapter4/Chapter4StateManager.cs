@@ -39,7 +39,7 @@ namespace MoonpetalValley.Chapter4
 
         public Chapter4Phase Phase { get; private set; } = Chapter4Phase.Locked;
         public bool IsFlashbackRunning { get; private set; }
-        public int[] MirrorRotations { get; private set; } = new int[4] { 0, 1, 2, 0 };
+        public int[] MirrorRotations { get; private set; } = new int[4] { 2, 0, 2, 1 };
 
         public event Action<Chapter4Phase> OnPhaseChanged;
         public event Action OnChapter4DataChanged;
@@ -65,7 +65,7 @@ namespace MoonpetalValley.Chapter4
         private class Chapter4SaveData
         {
             public int phase;
-            public int[] mirrorRotations = new int[4] { 0, 1, 2, 0 };
+            public int[] mirrorRotations = new int[4] { 2, 0, 2, 1 };
         }
 
         private void Awake()
@@ -148,7 +148,7 @@ namespace MoonpetalValley.Chapter4
         {
             if (MirrorRotations == null || MirrorRotations.Length < 4)
             {
-                MirrorRotations = new int[4] { 0, 1, 2, 0 };
+                MirrorRotations = new int[4] { 2, 0, 2, 1 };
             }
             if (index < 0 || index >= MirrorRotations.Length) return;
             MirrorRotations[index] = ((step % 4) + 4) % 4;
@@ -209,7 +209,7 @@ namespace MoonpetalValley.Chapter4
                 phase = (int)Phase,
                 mirrorRotations = MirrorRotations != null && MirrorRotations.Length == 4
                     ? (int[])MirrorRotations.Clone()
-                    : new int[4] { 0, 1, 2, 0 }
+                    : new int[4] { 2, 0, 2, 1 }
             };
             return JsonUtility.ToJson(data);
         }
@@ -241,7 +241,7 @@ namespace MoonpetalValley.Chapter4
         {
             Phase = Chapter4Phase.Locked;
             IsFlashbackRunning = false;
-            MirrorRotations = new int[4] { 0, 1, 2, 0 };
+            MirrorRotations = new int[4] { 2, 0, 2, 1 };
             OnPhaseChanged?.Invoke(Phase);
             OnChapter4DataChanged?.Invoke();
         }

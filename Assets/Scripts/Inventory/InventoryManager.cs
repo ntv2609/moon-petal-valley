@@ -25,6 +25,7 @@ namespace MoonpetalValley.Inventory
         public int CurrentMaxWaterCharges => (HasItem("item_watering_can_lv2", 1) || (GameRoot.Instance != null && GameRoot.Instance.Flags != null && GameRoot.Instance.Flags.HasFlag("flag_forge_watering_lv2"))) ? UpgradedMaxWaterCharges : MaxWaterCharges;
 
         [SerializeField] private ItemDatabaseSO itemDatabase;
+        public ItemDatabaseSO Database => itemDatabase;
 
         public event Action OnInventoryChanged;
         public event Action<int> OnSelectedSlotChanged;
@@ -32,6 +33,8 @@ namespace MoonpetalValley.Inventory
         private readonly InventorySlot[] _slots = new InventorySlot[TotalSlots];
         public int SelectedHotbarIndex { get; private set; }
         public int WateringCanCharges { get; private set; } = MaxWaterCharges;
+        private string _flashbackStashedInventoryJson;
+        public bool IsFlashbackInventoryStashed => !string.IsNullOrEmpty(_flashbackStashedInventoryJson);
 
         public string SaveKey => "inventory";
 
@@ -415,8 +418,33 @@ namespace MoonpetalValley.Inventory
             }
         }
 
+        public void StashForFlashback()
+        {
+            if (!string.IsNullOrEmpty(_flashbackStashedInventoryJson)) return;
+            _flashbackStashedInventoryJson = CaptureStateJson();
+            for (int i = 0; i < TotalSlots; i++)
+            {
+                _slots[i].item = null;
+                _slots[i].amount = 0;
+            }
+            SelectedHotbarIndex = 0;
+            OnSelectedSlotChanged?.Invoke(SelectedHotbarIndex);
+            OnInventoryChanged?.Invoke();
+        }
+
+        public void RestoreFromFlashback()
+        {
+            if (string.IsNullOrEmpty(_flashbackStashedInventoryJson)) return;
+            string savedJson = _flashbackStashedInventoryJson;
+            _flashbackStashedInventoryJson = null;
+            RestoreStateJson(savedJson);
+        }
+
         public string CaptureStateJson()
         {
+            if (!string.IsNullOrEmpty(_flashbackStashedInventoryJson))
+                return _flashbackStashedInventoryJson;
+
             var data = new InventorySaveData
             {
                 selectedIndex = SelectedHotbarIndex,
@@ -469,6 +497,7 @@ namespace MoonpetalValley.Inventory
     
         public void ResetForNewGame()
         {
+            _flashbackStashedInventoryJson = null;
             for (int i = 0; i < TotalSlots; i++)
             {
                 _slots[i].item = null;

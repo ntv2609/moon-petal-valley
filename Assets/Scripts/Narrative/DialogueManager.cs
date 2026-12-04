@@ -406,6 +406,34 @@ namespace MoonpetalValley.Narrative
                 portrait = null;
                 return;
             }
+            // Step60a root-cause fix: check extraPortraits (longest matching key first) BEFORE
+            // generic contains checks so "Bach Tre" / "bach_young" never gets shadowed by "bach".
+            if (extraPortraits != null)
+            {
+                int bestIdx = -1;
+                int bestLen = -1;
+                for (int i = 0; i < extraPortraits.Count; i++)
+                {
+                    var ep = extraPortraits[i];
+                    if (string.IsNullOrEmpty(ep.speakerKey)) continue;
+                    string epKey = ep.speakerKey.ToLowerInvariant();
+                    if (key.Contains(epKey) && epKey.Length > bestLen)
+                    {
+                        bestLen = epKey.Length;
+                        bestIdx = i;
+                    }
+                }
+                if (bestIdx >= 0)
+                {
+                    var ep = extraPortraits[bestIdx];
+                    alignLeft = ep.alignLeft;
+                    isFloating = ep.isFloating;
+                    voiceId = ep.speakerKey.ToLowerInvariant();
+                    if (portrait == null) portrait = ep.portrait;
+                    return;
+                }
+            }
+
             if (key.Contains("wen"))
             {
                 alignLeft = true; voiceId = "wen";
@@ -443,21 +471,7 @@ namespace MoonpetalValley.Narrative
                 return;
             }
 
-            if (extraPortraits != null)
-            {
-                for (int i = 0; i < extraPortraits.Count; i++)
-                {
-                    var ep = extraPortraits[i];
-                    if (!string.IsNullOrEmpty(ep.speakerKey) && key.Contains(ep.speakerKey.ToLowerInvariant()))
-                    {
-                        alignLeft = ep.alignLeft;
-                        isFloating = ep.isFloating;
-                        voiceId = ep.speakerKey.ToLowerInvariant();
-                        if (portrait == null) portrait = ep.portrait;
-                        return;
-                    }
-                }
-            }
+
 
             if (key.Contains("kael")) voiceId = "kael";
             else if (key.Contains("mara")) voiceId = "mara";

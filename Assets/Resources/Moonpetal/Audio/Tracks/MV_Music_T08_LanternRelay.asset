@@ -26,5 +26,5 @@ MonoBehaviour:
   ambientRestMinSeconds: 0
   ambientRestMaxSeconds: 0
   maxPlaySeconds: 0
-  isDormant: 0
+  isDormant: 1
   notes: Ch2 Lantern Relay

@@ -289,18 +289,18 @@ namespace MoonpetalValley.Narrative
             if (!f.HasFlag(Chapter4StateManager.FlagCh4SilverSickleForged))
             {
                 int shards = inv != null ? inv.GetItemCount("item_silver_mist_shard") : 0;
-                return "<b>CHƯƠNG 4 (3/6): Liềm Ánh Trăng Bạc</b>\n- Tìm 3 Mảnh Bạc Sương (" + shards + "/3) quanh Rừng Sương Cổ và rèn Liềm Bạc tại Lò Ông Bach [E]";
+                return "<b>CHƯƠNG 4 (3/6): Liềm Ánh Trăng Bạc</b>\n- Chém vỡ 5 Cụm Tinh Thể lấy Mảnh Bạc Sương (" + shards + "/5) ở Rừng Sương Cổ và rèn Liềm Bạc tại Lò Ông Bach [E]";
             }
 
             if (!f.HasFlag(Chapter4StateManager.FlagCh4MirrorCorridorSolved))
             {
-                int rCount = Chapter4StateManager.Instance != null ? Chapter4StateManager.Instance.ReadReliefCount : 0;
-                return "<b>CHƯƠNG 4 (4/6): Hành Lang Gương Đá</b>\n- Xoay Gương Đá [E] dẫn tia ánh trăng qua 3 Phù Điêu Cổ (" + Mathf.Min(rCount, 3) + "/3) để mở Cổng Đá";
+                bool readGrand = f.HasFlag(Chapter4StateManager.FlagCh4Relief1Read);
+                return "<b>CHƯƠNG 4 (4/6): Hành Lang Gương Đá</b>\n- " + (readGrand ? "Xoay Gương Đá [E] dẫn tia ánh trăng mở Cổng Đá phía Bắc" : "Đọc Phù Điêu Cổ ở đầu hành lang [E] và giải bí ẩn Gương Đá");
             }
 
             if (!f.HasFlag(Chapter4StateManager.FlagCh4FlashbackDone))
             {
-                return "<b>CHƯƠNG 4 (5/6): Cây Ánh Trăng Hóa Đá</b>\n- Tiến vào Bãi Trống phía Bắc và chạm Phù Điêu 4 dưới gốc Cây Ánh Trăng Hóa Đá [E]";
+                return "<b>CHƯƠNG 4 (5/6): Cây Ánh Trăng Hóa Đá</b>\n- Tiến vào Trảng Cây Hóa Đá phía Bắc và chạm Bia Đá Evelyn dưới gốc cây [E]";
             }
 
             return "<b>CHƯƠNG 4 (6/6): Thân Phận Của Lumi</b>\n- Trò chuyện cùng Lumi, Linh và Ông Bach trước gốc Cây Ánh Trăng Hóa Đá";

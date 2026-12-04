@@ -439,7 +439,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6124477840111435011}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -593,6 +593,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1689525933300989526}
   - component: {fileID: 5148536079296116521}
+  - component: {fileID: 1945410937994353486}
   m_Layer: 0
   m_Name: WaveRing
   m_TagString: Untagged
@@ -675,6 +676,35 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1945410937994353486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6932260660998549582}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 051fbba8faf22464b8a5fdbd41d3d120, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Lighting.RealisticObjectShadow
+  category: 7
+  ownerRenderer: {fileID: 5148536079296116521}
+  castShadowMaterial: {fileID: 2100000, guid: 3fcd2ab6203dfbb4e904251c8ca8b8af, type: 2}
+  footLocalY: -1.4375
+  baseWidth: 2.125
+  spriteHeight: 2.875
+  enableContactAO: 1
+  enableCastShadow: 1
+  contactWidthMultiplier: 1.15
+  contactHeightMultiplier: 0.44
+  contactAlphaMultiplier: 1.06
+  contactOffsetY: 0.01
+  castAlphaMultiplier: 0.94
+  castShearMultiplier: 0.92
+  isFloating: 0
+  floatingGroundOffsetY: -0.42
+  bobbingVisualTransform: {fileID: 0}
 --- !u!1 &6967005081908614384
 GameObject:
   m_ObjectHideFlags: 0

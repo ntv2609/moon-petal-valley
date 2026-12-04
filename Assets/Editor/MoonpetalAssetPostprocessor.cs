@@ -28,6 +28,9 @@ namespace MoonpetalValley.EditorTools
             bool isCh4Sprite = p.Contains("/Art/Sprites/Chapter4/");
             bool isCh4ItemOrEnemy = p.Contains("/Art/Sprites/Chapter4/Items/") ||
                                     p.Contains("/Art/Sprites/Chapter4/Enemies/");
+            bool isCh4Soil32 = p.Contains("/Art/Sprites/Chapter4/Flashback/fb_soil_");
+            bool isCh4HeroProp24 = p.Contains("/Art/Sprites/Chapter4/Props/ch4_bach_silver_forge") ||
+                                   p.EndsWith("ch4_mist_warden_silhouette.png");
             bool isCh4Char = p.Contains("/Art/Sprites/Chapter4/Characters/");
             bool isPortrait = p.Contains("/Art/Sprites/Portraits/");
             bool isCh2Char = p.Contains("/Art/Characters/");
@@ -56,14 +59,16 @@ namespace MoonpetalValley.EditorTools
             else if (isCh2Char)
             {
                 importer.filterMode = FilterMode.Point;
-                if (p.Contains("/enemy_")) importer.spritePixelsPerUnit = 32f;
+                if (p.Contains("/mist_warden/")) importer.spritePixelsPerUnit = 24f;
+                else if (p.Contains("/enemy_")) importer.spritePixelsPerUnit = 32f;
                 else if (p.Contains("/actor_")) importer.spritePixelsPerUnit = 24f;
                 else importer.spritePixelsPerUnit = 20f;
             }
             else if (isCh4Sprite)
             {
                 importer.filterMode = FilterMode.Point;
-                if (isCh4ItemOrEnemy) importer.spritePixelsPerUnit = 32f;
+                if (isCh4ItemOrEnemy || isCh4Soil32) importer.spritePixelsPerUnit = 32f;
+                else if (isCh4HeroProp24) importer.spritePixelsPerUnit = 24f;
                 else if (isCh4Char) importer.spritePixelsPerUnit = 20f;
                 else importer.spritePixelsPerUnit = 16f;
             }

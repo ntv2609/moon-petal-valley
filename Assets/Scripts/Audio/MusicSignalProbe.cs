@@ -16,6 +16,7 @@ namespace MoonpetalValley.Audio
         private const string OWNER_BASE = "probe_base";
         private const string OWNER_MIST = "probe_mist";
         private const string OWNER_COMBAT = "probe_combat";
+        private const string OWNER_CH4_BOSS = "probe_ch4_boss";
         private const string OWNER_RELAY = "probe_relay";
         private const string OWNER_MARKET = "probe_market";
         private const string OWNER_FLASHBACK = "probe_flashback";
@@ -30,9 +31,9 @@ namespace MoonpetalValley.Audio
         private ContactFilter2D _enemyFilter;
         private readonly Dictionary<string, int> _itemCounts = new Dictionary<string, int>();
 
-        private float _nextPollTime, _combatHoldUntil = -1f, _suppressStingersUntil = -1f;
+        private float _nextPollTime, _combatHoldUntil = -1f, _suppressStingersUntil = -1f, _suppressCombatUntil = -1f;
         private int _lastSeenDay = -1;
-        private bool _isCutsceneState, _isDialogueState;
+        private bool _isCutsceneState, _isDialogueState, _wasCh4BossOn;
 
         public string CurrentSceneName { get; private set; } = "";
         public bool IsInMist { get; private set; }
@@ -82,6 +83,8 @@ namespace MoonpetalValley.Audio
             _introCutscene = FindAnyObjectByType<IntroCutsceneManager>();
             _fogZones = FindObjectsByType<BlightFogZone>(FindObjectsInactive.Include);
             _combatHoldUntil = -1f;
+            _suppressCombatUntil = -1f;
+            _wasCh4BossOn = false;
             _nextPollTime = 0f;
             if (GameRoot.Instance != null && GameRoot.Instance.Time != null && _lastSeenDay < 0)
             {
@@ -106,9 +109,10 @@ namespace MoonpetalValley.Audio
 
             if (ContainsIgnoreCase(rules.titleSceneNames, CurrentSceneName))
             {
-                IsInMist = false; IsInCombat = false; IsCutsceneActive = false;
-                _manager.PopContext(OWNER_MIST); _manager.PopContext(OWNER_COMBAT); _manager.PopContext(OWNER_RELAY);
-                _manager.PopContext(OWNER_MARKET); _manager.PopContext(OWNER_FLASHBACK); _manager.PopContext(OWNER_CUTSCENE);
+                IsInMist = false; IsInCombat = false; IsCutsceneActive = false; _wasCh4BossOn = false;
+                _manager.PopContext(OWNER_MIST); _manager.PopContext(OWNER_COMBAT); _manager.PopContext(OWNER_CH4_BOSS);
+                _manager.PopContext(OWNER_RELAY); _manager.PopContext(OWNER_MARKET);
+                _manager.PopContext(OWNER_FLASHBACK); _manager.PopContext(OWNER_CUTSCENE);
                 _manager.ClearDucking("dialogue");
                 _manager.PushContext(OWNER_BASE, MusicContext.Title);
                 return;
@@ -137,7 +141,9 @@ namespace MoonpetalValley.Audio
                                 MoonpetalValley.Chapter4.Chapter4StateManager.Instance.IsFlashbackRunning);
 
             MusicContext baseCtx = isNight ? MusicContext.Safe_Night : MusicContext.Safe_Day;
-            if (isNorthForest && _manager.Library != null && _manager.Library.GetTrackForContext(MusicContext.Zone_NorthForest)?.clip != null)
+            MusicTrackSO northTrack = _manager.Library != null ? _manager.Library.GetTrackForContext(MusicContext.Zone_NorthForest) : null;
+            MusicTrackSO riverTrack = _manager.Library != null ? _manager.Library.GetTrackForContext(MusicContext.Zone_River_Day) : null;
+            if (isNorthForest && northTrack != null && northTrack.clip != null)
             {
                 baseCtx = MusicContext.Zone_NorthForest;
             }
@@ -145,29 +151,58 @@ namespace MoonpetalValley.Audio
             {
                 baseCtx = MusicContext.Safe_Night;
             }
-            else if (isRiver && !isNight && _manager.Library != null && _manager.Library.GetTrackForContext(MusicContext.Zone_River_Day)?.clip != null)
+            else if (isRiver && !isNight && riverTrack != null && riverTrack.clip != null)
             {
                 baseCtx = MusicContext.Zone_River_Day;
             }
             _manager.PushContext(OWNER_BASE, baseCtx);
 
-            if (isFlashback && _manager.Library != null && _manager.Library.GetTrackForContext(MusicContext.Flashback_Memory)?.clip != null)
+            MusicTrackSO fbTrack = _manager.Library != null ? _manager.Library.GetTrackForContext(MusicContext.Flashback_Memory) : null;
+            if (isFlashback && fbTrack != null && fbTrack.clip != null)
                 _manager.PushContext(OWNER_FLASHBACK, MusicContext.Flashback_Memory);
             else
                 _manager.PopContext(OWNER_FLASHBACK);
 
             bool relayOn = Chapter2StateManager.Instance != null && Chapter2StateManager.Instance.IsRelayEventActive;
-            if (relayOn && _manager.Library != null && _manager.Library.GetTrackForContext(MusicContext.Set_LanternRelay)?.clip != null)
+            MusicTrackSO relayTrack = _manager.Library != null ? _manager.Library.GetTrackForContext(MusicContext.Set_LanternRelay) : null;
+            if (relayOn && relayTrack != null && relayTrack.clip != null)
                 _manager.PushContext(OWNER_RELAY, MusicContext.Set_LanternRelay);
             else
                 _manager.PopContext(OWNER_RELAY);
 
             bool marketOn = MoonpetalValley.Chapter3.Chapter3StateManager.Instance != null &&
                             MoonpetalValley.Chapter3.Chapter3StateManager.Instance.IsNightMarketMusicActive;
-            if (marketOn && _manager.Library != null && _manager.Library.GetTrackForContext(MusicContext.Set_NightMarket)?.clip != null)
+            MusicTrackSO marketTrack = _manager.Library != null ? _manager.Library.GetTrackForContext(MusicContext.Set_NightMarket) : null;
+            if (marketOn && marketTrack != null && marketTrack.clip != null)
                 _manager.PushContext(OWNER_MARKET, MusicContext.Set_NightMarket);
             else
                 _manager.PopContext(OWNER_MARKET);
+
+            bool ch4BossOn = !isFlashback
+                && MoonpetalValley.Chapter4.Ch4MirrorFortressBossArena.Instance != null
+                && MoonpetalValley.Chapter4.Ch4MirrorFortressBossArena.Instance.IsBossMusicActive;
+
+            if (_wasCh4BossOn && !ch4BossOn)
+            {
+                _combatHoldUntil = -1f;
+                _suppressCombatUntil = Time.unscaledTime + 6.5f;
+                IsInCombat = false;
+                _manager.PopContext(OWNER_COMBAT);
+            }
+            _wasCh4BossOn = ch4BossOn;
+
+            MusicTrackSO ch4BossTrack = _manager.Library != null ? _manager.Library.GetTrackForContext(MusicContext.Boss_HollowEcho) : null;
+            if (ch4BossOn && ch4BossTrack != null && ch4BossTrack.clip != null)
+            {
+                _combatHoldUntil = -1f;
+                IsInCombat = false;
+                _manager.PopContext(OWNER_COMBAT);
+                _manager.PushContext(OWNER_CH4_BOSS, MusicContext.Boss_HollowEcho);
+            }
+            else
+            {
+                _manager.PopContext(OWNER_CH4_BOSS);
+            }
 
             if (_player == null) _player = FindAnyObjectByType<PlayerController2D>();
             if (_player == null || isFlashback)
@@ -181,6 +216,13 @@ namespace MoonpetalValley.Audio
             IsInMist = CheckMistZone(pos, rules);
             if (IsInMist) _manager.PushContext(OWNER_MIST, MusicContext.Mist_Zone);
             else _manager.PopContext(OWNER_MIST);
+
+            if (ch4BossOn || Time.unscaledTime < _suppressCombatUntil)
+            {
+                IsInCombat = false;
+                _manager.PopContext(OWNER_COMBAT);
+                return;
+            }
 
             bool enemyNear = CheckCombatNearby(pos, rules);
             if (enemyNear) _combatHoldUntil = Time.unscaledTime + rules.combatHoldSeconds;
@@ -224,6 +266,7 @@ namespace MoonpetalValley.Audio
                 ThornCrawlerController tc = col.GetComponentInParent<ThornCrawlerController>(); if (tc != null && tc.IsDefeated) continue;
                 BigGloomSlimeController bs = col.GetComponentInParent<BigGloomSlimeController>(); if (bs != null && bs.IsDefeated) continue;
                 LanternMothController lm = col.GetComponentInParent<LanternMothController>(); if (lm != null && lm.IsDefeated) continue;
+                Ch4HollowEchoController he = col.GetComponentInParent<Ch4HollowEchoController>(); if (he != null && he.IsDefeated) continue;
                 return true;
             }
             return false;

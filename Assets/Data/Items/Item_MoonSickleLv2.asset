@@ -24,3 +24,11 @@ MonoBehaviour:
   growDays: 0
   linkedCropData: {fileID: 0}
   isQuestProtected: 0
+  animatedIconFrames:
+  - {fileID: 21300000, guid: 929e4f43d0aa4f8449adcc800bfb5cae, type: 3}
+  - {fileID: 21300000, guid: e86f082856446ef4e987b6d460dde86a, type: 3}
+  - {fileID: 21300000, guid: a0167e75f1d915344b912c4a368fccd8, type: 3}
+  - {fileID: 21300000, guid: 9b84781b94ec6574c9f4fa898fff702a, type: 3}
+  - {fileID: 21300000, guid: 00d440b4c120c7843a766e0b7c0bfae1, type: 3}
+  - {fileID: 21300000, guid: e34eeea46b7948940a93a711593f206e, type: 3}
+  animatedIconFps: 8

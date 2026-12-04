@@ -16,58 +16,165 @@ namespace MoonpetalValley.Core
         private float _hitstopRemaining;
         private float _preHitstopTimeScale = 1f;
 
+        private bool _cinematicSlowMoActive;
+        private float _cinematicSlowMoScale = 0.06f;
+
+        private bool _restoringSlowMo;
+        private float _restoreStartScale = 1f;
+        private float _restoreElapsed;
+        private float _restoreDuration = 0.25f;
+
         public TMP_FontAsset VnFont => vnFont;
+        public bool IsCinematicSlowMoActive => _cinematicSlowMoActive;
 
         private void Awake()
         {
             Instance = this;
         }
 
+        private void OnEnable()
+        {
+            GameEventBus.OnGameStateChanged += HandleGameStateChanged;
+        }
+
         private void Update()
         {
+            if (_cinematicSlowMoActive)
+            {
+                if (Time.timeScale > 0.001f && !Mathf.Approximately(Time.timeScale, _cinematicSlowMoScale))
+                {
+                    Time.timeScale = _cinematicSlowMoScale;
+                }
+                return;
+            }
+
+            if (_restoringSlowMo)
+            {
+                _restoreElapsed += Time.unscaledDeltaTime;
+                float t = _restoreDuration > 0.001f ? Mathf.Clamp01(_restoreElapsed / _restoreDuration) : 1f;
+                float eased = Mathf.SmoothStep(0f, 1f, t);
+                if (Time.timeScale > 0.001f)
+                {
+                    Time.timeScale = Mathf.Lerp(_restoreStartScale, 1f, eased);
+                }
+                if (t >= 1f)
+                {
+                    _restoringSlowMo = false;
+                    if (Time.timeScale > 0.001f)
+                    {
+                        Time.timeScale = 1f;
+                    }
+                }
+                return;
+            }
+
             if (!_hitstopActive) return;
 
             bool gameplayActive = GameRoot.Instance == null || GameRoot.Instance.State == null || GameRoot.Instance.State.IsGameplayActive;
             if (!gameplayActive)
             {
-                // Nếu người chơi bấm Pause trong lúc Hitstop, không ghi đè Time.timeScale = 0 của Pause
-                _hitstopActive = false;
-                _hitstopRemaining = 0f;
+                EndHitstop();
                 return;
             }
 
             _hitstopRemaining -= Time.unscaledDeltaTime;
             if (_hitstopRemaining <= 0f)
             {
-                _hitstopActive = false;
-                Time.timeScale = _preHitstopTimeScale > 0.05f ? _preHitstopTimeScale : 1f;
+                EndHitstop();
             }
         }
 
         private void OnDisable()
         {
-            RestoreTimeScaleIfNeeded();
+            GameEventBus.OnGameStateChanged -= HandleGameStateChanged;
+            ForceResetAllTimeScaleEffects();
         }
 
         private void OnDestroy()
         {
-            RestoreTimeScaleIfNeeded();
+            GameEventBus.OnGameStateChanged -= HandleGameStateChanged;
+            ForceResetAllTimeScaleEffects();
         }
 
-        private void RestoreTimeScaleIfNeeded()
+        private void HandleGameStateChanged(GameState newState)
+        {
+            if (newState != GameState.Gameplay)
+            {
+                if (!_cinematicSlowMoActive)
+                {
+                    EndHitstop();
+                }
+            }
+            else if (_cinematicSlowMoActive)
+            {
+                // Luoi an toan: khi quay ve Gameplay sau thoai, luon tu dong hoi Time.timeScale ve 1f
+                EndCinematicSlowMo(0.25f);
+            }
+        }
+
+        public void BeginCinematicSlowMo(float scale = 0.06f)
+        {
+            _hitstopActive = false;
+            _hitstopRemaining = 0f;
+            _restoringSlowMo = false;
+
+            _cinematicSlowMoScale = Mathf.Clamp(scale, 0.02f, 0.5f);
+            _cinematicSlowMoActive = true;
+            Time.timeScale = _cinematicSlowMoScale;
+        }
+
+        public void EndCinematicSlowMo(float smoothRestoreDuration = 0.25f)
+        {
+            if (!_cinematicSlowMoActive && !_restoringSlowMo) return;
+
+            _cinematicSlowMoActive = false;
+            if (smoothRestoreDuration <= 0.001f)
+            {
+                _restoringSlowMo = false;
+                if (Time.timeScale > 0.001f)
+                {
+                    Time.timeScale = 1f;
+                }
+                return;
+            }
+
+            _restoringSlowMo = true;
+            _restoreStartScale = Time.timeScale > 0.001f ? Time.timeScale : _cinematicSlowMoScale;
+            _restoreElapsed = 0f;
+            _restoreDuration = Mathf.Clamp(smoothRestoreDuration, 0.05f, 1.5f);
+        }
+
+        private void EndHitstop()
         {
             if (!_hitstopActive) return;
             _hitstopActive = false;
-            bool gameplayActive = GameRoot.Instance == null || GameRoot.Instance.State == null || GameRoot.Instance.State.IsGameplayActive;
-            if (gameplayActive && Time.timeScale < 0.1f)
+            _hitstopRemaining = 0f;
+
+            if (Time.timeScale > 0.001f)
             {
                 Time.timeScale = _preHitstopTimeScale > 0.05f ? _preHitstopTimeScale : 1f;
+            }
+        }
+
+        private void ForceResetAllTimeScaleEffects()
+        {
+            bool hadEffect = _hitstopActive || _cinematicSlowMoActive || _restoringSlowMo;
+            _hitstopActive = false;
+            _hitstopRemaining = 0f;
+            _cinematicSlowMoActive = false;
+            _restoringSlowMo = false;
+
+            if (hadEffect && Time.timeScale > 0.001f)
+            {
+                Time.timeScale = 1f;
             }
         }
 
         public void TriggerHitstop(float duration = 0.032f)
         {
             if (duration <= 0.001f) return;
+            if (_cinematicSlowMoActive || _restoringSlowMo) return;
+
             bool gameplayActive = GameRoot.Instance == null || GameRoot.Instance.State == null || GameRoot.Instance.State.IsGameplayActive;
             if (!gameplayActive) return;
 

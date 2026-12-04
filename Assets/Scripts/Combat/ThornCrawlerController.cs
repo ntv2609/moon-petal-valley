@@ -373,6 +373,7 @@ namespace MoonpetalValley.Combat
             for (int i = 0; i < cols.Length; i++) cols[i].enabled = false;
 
             SpawnLoot();
+            InstantRecoveryOrb.TrySpawnRandomDrop(transform.position, 0.38f, false);
             GameEventBus.RaiseEnemyDefeated(enemyData != null ? enemyData.enemyID : "enemy_thorn_crawler");
             if (combatZone != null) combatZone.NotifyEnemyDefeated(gameObject);
         }

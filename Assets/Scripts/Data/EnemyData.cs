@@ -10,7 +10,8 @@ namespace MoonpetalValley.Data
         Burrow,
         BossBeam,
         LanternDrain,
-        BigSlimeWave
+        BigSlimeWave,
+        HollowEcho
     }
 
     [Serializable]

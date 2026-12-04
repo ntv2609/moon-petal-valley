@@ -1,10 +1,14 @@
+using System;
+using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
 using MoonpetalValley.Core;
+using MoonpetalValley.Data;
 using MoonpetalValley.Farming;
+using MoonpetalValley.Inventory;
 using MoonpetalValley.Player;
 using MoonpetalValley.Chapter2;
 
@@ -37,7 +41,21 @@ namespace MoonpetalValley.DebugTools
         private bool _isOpen;
         private float _refreshTimer;
         private GameObject _ch2ColumnRoot;
+        private GameObject _itemCheatColumnRoot;
         private const string TestFlagId = "flag_debug_step1_verified";
+
+        // Item Cheat Spawner state
+        private TMP_InputField _itemSearchInput;
+        private Transform _itemListContent;
+        private TMP_Text _itemCountSummaryText;
+        private int _cheatQty = 1;
+        private int _cheatCategoryFilter = 0; // 0=All, 1=Tool, 2=Seed/Crop, 3=Material, 4=Consumable, 5=Key/Quest
+        private string _cheatSearchQuery = "";
+        private readonly List<Button> _qtyButtons = new List<Button>();
+        private readonly List<Button> _catButtons = new List<Button>();
+        private readonly List<GameObject> _spawnedItemRows = new List<GameObject>();
+        private bool _lockedStateForTyping;
+        private GameState _stateBeforeTyping = GameState.Gameplay;
 
         private void Awake()
         {
@@ -59,6 +77,8 @@ namespace MoonpetalValley.DebugTools
                     GameRoot.Instance.Flags.ClearAllFlags();
                     StoryProgressionPresets.ClearAllChapter2State();
                     StoryProgressionPresets.ClearAllChapter3State();
+            StoryProgressionPresets.ClearAllChapter4State();
+                    StoryProgressionPresets.ClearAllChapter4State();
                     StoryProgressionPresets.RefreshActiveSceneWorldObjects();
                     RefreshStatusText();
                 }
@@ -81,29 +101,66 @@ namespace MoonpetalValley.DebugTools
             if (btnPrepClimax != null) btnPrepClimax.onClick.AddListener(OnClickPrepClimax);
 
             BuildChapter2SideColumn();
+            BuildItemCheatColumn();
         }
 
         private void OnEnable()
         {
             GameEventBus.OnStoryFlagChanged += OnAnyStateUpdated;
             GameEventBus.OnGameStateChanged += OnGameStateUpdated;
+            GameEventBus.OnItemChanged += OnItemChangedRefreshCheat;
         }
 
         private void OnDisable()
         {
             GameEventBus.OnStoryFlagChanged -= OnAnyStateUpdated;
             GameEventBus.OnGameStateChanged -= OnGameStateUpdated;
+            GameEventBus.OnItemChanged -= OnItemChangedRefreshCheat;
+            ReleaseTypingStateLock();
         }
 
         private void Update()
         {
             if (!Application.isEditor && !Debug.isDebugBuild) return;
-            if (WasF1PressedThisFrame()) TogglePanel();
+
+            bool isTypingSearch = _isOpen && _itemSearchInput != null && _itemSearchInput.isFocused;
+            SyncTypingStateLock(isTypingSearch);
+
+            if (!isTypingSearch && WasF1PressedThisFrame()) TogglePanel();
 
             if (_isOpen)
             {
                 _refreshTimer += Time.unscaledDeltaTime;
                 if (_refreshTimer >= 0.25f) { _refreshTimer = 0f; RefreshStatusText(); }
+            }
+        }
+
+        private void SyncTypingStateLock(bool isTyping)
+        {
+            if (GameRoot.Instance == null || GameRoot.Instance.State == null) return;
+            if (isTyping && !_lockedStateForTyping)
+            {
+                _stateBeforeTyping = GameRoot.Instance.State.CurrentState;
+                if (_stateBeforeTyping == GameState.Gameplay)
+                {
+                    GameRoot.Instance.State.SetState(GameState.DebugMenu);
+                    _lockedStateForTyping = true;
+                }
+            }
+            else if (!isTyping && _lockedStateForTyping)
+            {
+                ReleaseTypingStateLock();
+            }
+        }
+
+        private void ReleaseTypingStateLock()
+        {
+            if (!_lockedStateForTyping) return;
+            _lockedStateForTyping = false;
+            if (GameRoot.Instance != null && GameRoot.Instance.State != null &&
+                GameRoot.Instance.State.CurrentState == GameState.DebugMenu)
+            {
+                GameRoot.Instance.State.SetState(_stateBeforeTyping);
             }
         }
 
@@ -122,11 +179,553 @@ namespace MoonpetalValley.DebugTools
         public void TogglePanel()
         {
             _isOpen = !_isOpen;
+            if (!_isOpen) ReleaseTypingStateLock();
             if (panelRoot != null) panelRoot.SetActive(_isOpen);
             if (_ch2ColumnRoot != null) _ch2ColumnRoot.SetActive(_isOpen);
-            if (_isOpen) RefreshStatusText();
+            if (_itemCheatColumnRoot != null) _itemCheatColumnRoot.SetActive(_isOpen);
+            if (_isOpen)
+            {
+                RefreshStatusText();
+                RefreshCheatItemList();
+            }
         }
 
+        private void OnItemChangedRefreshCheat(string _, int __)
+        {
+            if (_isOpen) RefreshCheatItemList();
+        }
+
+        // =========================================================================
+        // COLUMN 4: UNIVERSAL ITEM CHEAT SPAWNER
+        // =========================================================================
+        private void BuildItemCheatColumn()
+        {
+            if (panelRoot == null) return;
+
+            Transform oldCol = panelRoot.transform.Find("DebugItemCheatColumn");
+            if (oldCol != null) Destroy(oldCol.gameObject);
+
+            GameObject colGo = new GameObject(
+                "DebugItemCheatColumn",
+                typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
+            colGo.transform.SetParent(panelRoot.transform, false);
+            _itemCheatColumnRoot = colGo;
+
+            colGo.GetComponent<LayoutElement>().ignoreLayout = true;
+
+            RectTransform colRect = colGo.GetComponent<RectTransform>();
+            colRect.anchorMin = new Vector2(1f, 1f);
+            colRect.anchorMax = new Vector2(1f, 1f);
+            colRect.pivot = new Vector2(0f, 1f);
+            // Sits cleanly to the right of DebugCh3SideColumn (x=384, w=340 -> 724 + 12px gap = 736)
+            colRect.anchoredPosition = new Vector2(736f, 0f);
+            colRect.sizeDelta = new Vector2(430f, 680f);
+
+            colGo.GetComponent<Image>().color = new Color(0.06f, 0.10f, 0.12f, 0.95f);
+
+            TMP_FontAsset font = statusText != null ? statusText.font : TMP_Settings.defaultFontAsset;
+
+            // 1. Header
+            CreateAnchoredLabel(
+                colGo.transform, "CheatHeader", "<b>CHEAT ITEM (LẤY BẤT KỲ VẬT PHẨM)</b>", font, 14.5f,
+                new Color(0.55f, 1.0f, 0.78f, 1f), TextAlignmentOptions.Left,
+                new Vector2(10f, -10f), new Vector2(410f, 24f));
+
+            // 2. Search Bar + Clear button
+            BuildSearchInputRow(colGo.transform, font, -38f);
+
+            // 3. Category Filter Row (6 compact buttons)
+            BuildCategoryFilterRow(colGo.transform, font, -74f);
+
+            // 4. Quantity Selector Row (x1, x5, x10, x50) + Refill Water
+            BuildQuantityRow(colGo.transform, font, -106f);
+
+            // 5. Count Summary Line
+            _itemCountSummaryText = CreateAnchoredLabel(
+                colGo.transform, "CountSummary", "Đang tải danh sách vật phẩm...", font, 12f,
+                new Color(0.75f, 0.86f, 0.90f, 0.92f), TextAlignmentOptions.Left,
+                new Vector2(10f, -138f), new Vector2(410f, 18f));
+
+            // 6. Scrollable Item List
+            BuildCheatScrollView(colGo.transform, -160f, 510f);
+
+            UpdateQuantityButtonVisuals();
+            UpdateCategoryButtonVisuals();
+            colGo.SetActive(_isOpen);
+        }
+
+        private void BuildSearchInputRow(Transform parent, TMP_FontAsset font, float yPos)
+        {
+            GameObject inputGo = new GameObject(
+                "SearchInput",
+                typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(TMP_InputField));
+            inputGo.transform.SetParent(parent, false);
+            RectTransform irt = inputGo.GetComponent<RectTransform>();
+            irt.anchorMin = new Vector2(0f, 1f);
+            irt.anchorMax = new Vector2(0f, 1f);
+            irt.pivot = new Vector2(0f, 1f);
+            irt.anchoredPosition = new Vector2(10f, yPos);
+            irt.sizeDelta = new Vector2(368f, 30f);
+
+            Image bg = inputGo.GetComponent<Image>();
+            bg.color = new Color(0.12f, 0.16f, 0.22f, 1f);
+
+            GameObject textArea = new GameObject("TextArea", typeof(RectTransform), typeof(RectMask2D));
+            textArea.transform.SetParent(inputGo.transform, false);
+            RectTransform tart = textArea.GetComponent<RectTransform>();
+            tart.anchorMin = Vector2.zero;
+            tart.anchorMax = Vector2.one;
+            tart.offsetMin = new Vector2(8f, 2f);
+            tart.offsetMax = new Vector2(-8f, -2f);
+
+            GameObject phGo = new GameObject("Placeholder", typeof(RectTransform), typeof(TextMeshProUGUI));
+            phGo.transform.SetParent(textArea.transform, false);
+            RectTransform phrt = phGo.GetComponent<RectTransform>();
+            phrt.anchorMin = Vector2.zero;
+            phrt.anchorMax = Vector2.one;
+            phrt.offsetMin = Vector2.zero;
+            phrt.offsetMax = Vector2.zero;
+            TextMeshProUGUI phTmp = phGo.GetComponent<TextMeshProUGUI>();
+            phTmp.font = font;
+            phTmp.fontSize = 13f;
+            phTmp.color = new Color(0.60f, 0.68f, 0.74f, 0.78f);
+            phTmp.text = "Tìm tên vật phẩm hoặc itemID...";
+            phTmp.alignment = TextAlignmentOptions.MidlineLeft;
+            phTmp.textWrappingMode = TextWrappingModes.NoWrap;
+
+            GameObject txtGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+            txtGo.transform.SetParent(textArea.transform, false);
+            RectTransform trt = txtGo.GetComponent<RectTransform>();
+            trt.anchorMin = Vector2.zero;
+            trt.anchorMax = Vector2.one;
+            trt.offsetMin = Vector2.zero;
+            trt.offsetMax = Vector2.zero;
+            TextMeshProUGUI txtTmp = txtGo.GetComponent<TextMeshProUGUI>();
+            txtTmp.font = font;
+            txtTmp.fontSize = 13.5f;
+            txtTmp.color = Color.white;
+            txtTmp.alignment = TextAlignmentOptions.MidlineLeft;
+            txtTmp.textWrappingMode = TextWrappingModes.NoWrap;
+
+            _itemSearchInput = inputGo.GetComponent<TMP_InputField>();
+            _itemSearchInput.textViewport = tart;
+            _itemSearchInput.textComponent = txtTmp;
+            _itemSearchInput.placeholder = phTmp;
+            _itemSearchInput.fontAsset = font;
+            _itemSearchInput.pointSize = 13.5f;
+            _itemSearchInput.onValueChanged.AddListener(val =>
+            {
+                _cheatSearchQuery = val != null ? val.Trim() : "";
+                RefreshCheatItemList();
+            });
+
+            // Clear 'X' Button
+            CreateSmallButton(parent, "BtnClearSearch", "X", font, 13f,
+                new Vector2(384f, yPos), new Vector2(36f, 30f),
+                new Color(0.46f, 0.22f, 0.24f, 1f), () =>
+                {
+                    if (_itemSearchInput != null) _itemSearchInput.text = "";
+                    _cheatSearchQuery = "";
+                    RefreshCheatItemList();
+                });
+        }
+
+        private void BuildCategoryFilterRow(Transform parent, TMP_FontAsset font, float yPos)
+        {
+            _catButtons.Clear();
+            string[] labels = { "Tất cả", "Công cụ", "Hạt/Cây", "N.Liệu", "Ăn/Hồi", "N.Vụ" };
+            float x = 10f;
+            float w = 65f;
+            for (int i = 0; i < labels.Length; i++)
+            {
+                int captured = i;
+                Button btn = CreateSmallButton(parent, "Cat_" + i, labels[i], font, 11.5f,
+                    new Vector2(x, yPos), new Vector2(w, 26f),
+                    new Color(0.16f, 0.24f, 0.30f, 1f), () =>
+                    {
+                        _cheatCategoryFilter = captured;
+                        UpdateCategoryButtonVisuals();
+                        RefreshCheatItemList();
+                    });
+                _catButtons.Add(btn);
+                x += w + 4f;
+            }
+        }
+
+        private void BuildQuantityRow(Transform parent, TMP_FontAsset font, float yPos)
+        {
+            _qtyButtons.Clear();
+            int[] qtys = { 1, 5, 10, 50 };
+            float x = 10f;
+            for (int i = 0; i < qtys.Length; i++)
+            {
+                int q = qtys[i];
+                Button btn = CreateSmallButton(parent, "Qty_" + q, "x" + q, font, 12.5f,
+                    new Vector2(x, yPos), new Vector2(56f, 26f),
+                    new Color(0.20f, 0.34f, 0.28f, 1f), () =>
+                    {
+                        _cheatQty = q;
+                        UpdateQuantityButtonVisuals();
+                    });
+                _qtyButtons.Add(btn);
+                x += 60f;
+            }
+
+            // Quick utility: Refill Watering Can
+            CreateSmallButton(parent, "BtnRefillWaterCheat", "Đầy Nước Bình", font, 12f,
+                new Vector2(x + 8f, yPos), new Vector2(162f, 26f),
+                new Color(0.16f, 0.38f, 0.56f, 1f), () =>
+                {
+                    if (GameRoot.Instance != null && GameRoot.Instance.Inventory != null)
+                    {
+                        GameRoot.Instance.Inventory.RefillWateringCan(true);
+                    }
+                });
+        }
+
+        private void BuildCheatScrollView(Transform parent, float yPos, float height)
+        {
+            GameObject scrollGo = new GameObject(
+                "ItemCheatScrollView",
+                typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(ScrollRect));
+            scrollGo.transform.SetParent(parent, false);
+            RectTransform srt = scrollGo.GetComponent<RectTransform>();
+            srt.anchorMin = new Vector2(0f, 1f);
+            srt.anchorMax = new Vector2(0f, 1f);
+            srt.pivot = new Vector2(0f, 1f);
+            srt.anchoredPosition = new Vector2(10f, yPos);
+            srt.sizeDelta = new Vector2(410f, height);
+
+            scrollGo.GetComponent<Image>().color = new Color(0.04f, 0.06f, 0.09f, 0.86f);
+
+            GameObject viewportGo = new GameObject("Viewport", typeof(RectTransform), typeof(RectMask2D));
+            viewportGo.transform.SetParent(scrollGo.transform, false);
+            RectTransform vprt = viewportGo.GetComponent<RectTransform>();
+            vprt.anchorMin = Vector2.zero;
+            vprt.anchorMax = Vector2.one;
+            vprt.offsetMin = new Vector2(4f, 4f);
+            vprt.offsetMax = new Vector2(-14f, -4f);
+
+            GameObject contentGo = new GameObject(
+                "Content",
+                typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
+            contentGo.transform.SetParent(viewportGo.transform, false);
+            RectTransform crt = contentGo.GetComponent<RectTransform>();
+            crt.anchorMin = new Vector2(0f, 1f);
+            crt.anchorMax = new Vector2(1f, 1f);
+            crt.pivot = new Vector2(0.5f, 1f);
+            crt.anchoredPosition = Vector2.zero;
+            crt.sizeDelta = new Vector2(0f, 0f);
+
+            VerticalLayoutGroup vlg = contentGo.GetComponent<VerticalLayoutGroup>();
+            vlg.padding = new RectOffset(2, 2, 2, 2);
+            vlg.spacing = 4f;
+            vlg.childControlWidth = true;
+            vlg.childControlHeight = false;
+            vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
+
+            ContentSizeFitter csf = contentGo.GetComponent<ContentSizeFitter>();
+            csf.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
+            csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            // Vertical Scrollbar
+            GameObject sbGo = new GameObject("Scrollbar", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Scrollbar));
+            sbGo.transform.SetParent(scrollGo.transform, false);
+            RectTransform sbrt = sbGo.GetComponent<RectTransform>();
+            sbrt.anchorMin = new Vector2(1f, 0f);
+            sbrt.anchorMax = new Vector2(1f, 1f);
+            sbrt.pivot = new Vector2(1f, 0.5f);
+            sbrt.sizeDelta = new Vector2(10f, -8f);
+            sbrt.anchoredPosition = new Vector2(-2f, 0f);
+            sbGo.GetComponent<Image>().color = new Color(0.14f, 0.18f, 0.24f, 0.9f);
+
+            GameObject handleGo = new GameObject("Handle", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            handleGo.transform.SetParent(sbGo.transform, false);
+            RectTransform hrt = handleGo.GetComponent<RectTransform>();
+            hrt.anchorMin = Vector2.zero;
+            hrt.anchorMax = Vector2.one;
+            hrt.offsetMin = Vector2.zero;
+            hrt.offsetMax = Vector2.zero;
+            Image hImg = handleGo.GetComponent<Image>();
+            hImg.color = new Color(0.45f, 0.75f, 0.65f, 0.95f);
+
+            Scrollbar sb = sbGo.GetComponent<Scrollbar>();
+            sb.handleRect = hrt;
+            sb.targetGraphic = hImg;
+            sb.direction = Scrollbar.Direction.BottomToTop;
+
+            ScrollRect sr = scrollGo.GetComponent<ScrollRect>();
+            sr.viewport = vprt;
+            sr.content = crt;
+            sr.horizontal = false;
+            sr.vertical = true;
+            sr.movementType = ScrollRect.MovementType.Clamped;
+            sr.scrollSensitivity = 36f;
+            sr.verticalScrollbar = sb;
+            sr.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHideAndExpandViewport;
+
+            _itemListContent = contentGo.transform;
+        }
+
+        private void UpdateQuantityButtonVisuals()
+        {
+            int[] qtys = { 1, 5, 10, 50 };
+            for (int i = 0; i < _qtyButtons.Count && i < qtys.Length; i++)
+            {
+                Image img = _qtyButtons[i].GetComponent<Image>();
+                if (img != null)
+                {
+                    img.color = qtys[i] == _cheatQty
+                        ? new Color(0.22f, 0.66f, 0.44f, 1f)
+                        : new Color(0.16f, 0.22f, 0.26f, 1f);
+                }
+            }
+        }
+
+        private void UpdateCategoryButtonVisuals()
+        {
+            for (int i = 0; i < _catButtons.Count; i++)
+            {
+                Image img = _catButtons[i].GetComponent<Image>();
+                if (img != null)
+                {
+                    img.color = i == _cheatCategoryFilter
+                        ? new Color(0.22f, 0.52f, 0.64f, 1f)
+                        : new Color(0.14f, 0.19f, 0.25f, 1f);
+                }
+            }
+        }
+
+        private void RefreshCheatItemList()
+        {
+            if (_itemListContent == null) return;
+
+            for (int i = 0; i < _spawnedItemRows.Count; i++)
+            {
+                if (_spawnedItemRows[i] != null) Destroy(_spawnedItemRows[i]);
+            }
+            _spawnedItemRows.Clear();
+
+            InventoryManager inv = GameRoot.Instance != null ? GameRoot.Instance.Inventory : null;
+            ItemDatabaseSO db = inv != null ? inv.Database : null;
+            if (inv == null || db == null || db.allItems == null)
+            {
+                if (_itemCountSummaryText != null) _itemCountSummaryText.text = "Chưa nạp ItemDatabase.";
+                return;
+            }
+
+            TMP_FontAsset font = statusText != null ? statusText.font : TMP_Settings.defaultFontAsset;
+            string qLower = string.IsNullOrEmpty(_cheatSearchQuery) ? "" : _cheatSearchQuery.ToLowerInvariant();
+            int totalValid = 0;
+            int shownCount = 0;
+
+            for (int i = 0; i < db.allItems.Count; i++)
+            {
+                ItemData item = db.allItems[i];
+                if (item == null || string.IsNullOrEmpty(item.itemID)) continue;
+                totalValid++;
+
+                if (!MatchesCategoryFilter(item.category, _cheatCategoryFilter)) continue;
+
+                string displayName = inv.GetLocalizedItemName(item);
+                if (string.IsNullOrEmpty(displayName) || displayName.StartsWith("["))
+                    displayName = item.itemID;
+
+                if (!string.IsNullOrEmpty(qLower))
+                {
+                    bool hitName = displayName.ToLowerInvariant().Contains(qLower);
+                    bool hitId = item.itemID.ToLowerInvariant().Contains(qLower);
+                    if (!hitName && !hitId) continue;
+                }
+
+                CreateCheatItemRow(item, displayName, inv.GetItemCount(item.itemID), font);
+                shownCount++;
+            }
+
+            if (_itemCountSummaryText != null)
+            {
+                _itemCountSummaryText.text = $"Hiển thị {shownCount}/{totalValid} vật phẩm | Bấm [+ Lấy] để thêm vào túi";
+            }
+        }
+
+        private static bool MatchesCategoryFilter(ItemCategory cat, int filterIdx)
+        {
+            if (filterIdx == 0) return true;
+            if (filterIdx == 1) return cat == ItemCategory.Tool;
+            if (filterIdx == 2) return cat == ItemCategory.Seed || cat == ItemCategory.Crop || cat == ItemCategory.SeedBag;
+            if (filterIdx == 3) return cat == ItemCategory.Material;
+            if (filterIdx == 4) return cat == ItemCategory.Consumable;
+            if (filterIdx == 5) return cat == ItemCategory.KeyItem || cat == ItemCategory.MoonpetalShard;
+            return true;
+        }
+
+        private void CreateCheatItemRow(ItemData item, string displayName, int ownedCount, TMP_FontAsset font)
+        {
+            GameObject row = new GameObject(
+                "CheatRow_" + item.itemID,
+                typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(LayoutElement));
+            row.transform.SetParent(_itemListContent, false);
+
+            LayoutElement le = row.GetComponent<LayoutElement>();
+            le.preferredHeight = 40f;
+            le.minHeight = 40f;
+            row.GetComponent<Image>().color = new Color(0.11f, 0.15f, 0.21f, 0.94f);
+
+            // Icon
+            GameObject icGo = new GameObject("Icon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            icGo.transform.SetParent(row.transform, false);
+            RectTransform icRt = icGo.GetComponent<RectTransform>();
+            icRt.anchorMin = new Vector2(0f, 0.5f);
+            icRt.anchorMax = new Vector2(0f, 0.5f);
+            icRt.pivot = new Vector2(0f, 0.5f);
+            icRt.anchoredPosition = new Vector2(6f, 0f);
+            icRt.sizeDelta = new Vector2(30f, 30f);
+            Image icImg = icGo.GetComponent<Image>();
+            icImg.sprite = item.icon;
+            icImg.preserveAspect = true;
+            icImg.color = item.icon != null ? Color.white : new Color(1f, 1f, 1f, 0.15f);
+
+            // Display Name + Owned count
+            GameObject nameGo = new GameObject("Name", typeof(RectTransform), typeof(TextMeshProUGUI));
+            nameGo.transform.SetParent(row.transform, false);
+            RectTransform nrt = nameGo.GetComponent<RectTransform>();
+            nrt.anchorMin = new Vector2(0f, 0.5f);
+            nrt.anchorMax = new Vector2(1f, 1f);
+            nrt.offsetMin = new Vector2(42f, 0f);
+            nrt.offsetMax = new Vector2(-78f, -2f);
+            TextMeshProUGUI nTmp = nameGo.GetComponent<TextMeshProUGUI>();
+            nTmp.font = font;
+            nTmp.fontSize = 13f;
+            nTmp.color = new Color(0.98f, 0.95f, 0.84f, 1f);
+            nTmp.alignment = TextAlignmentOptions.BottomLeft;
+            nTmp.textWrappingMode = TextWrappingModes.NoWrap;
+            nTmp.overflowMode = TextOverflowModes.Ellipsis;
+            nTmp.text = ownedCount > 0 ? $"{displayName} <color=#7BE8A6>(x{ownedCount})</color>" : displayName;
+
+            // Sub-label: itemID
+            GameObject idGo = new GameObject("Id", typeof(RectTransform), typeof(TextMeshProUGUI));
+            idGo.transform.SetParent(row.transform, false);
+            RectTransform idrt = idGo.GetComponent<RectTransform>();
+            idrt.anchorMin = new Vector2(0f, 0f);
+            idrt.anchorMax = new Vector2(1f, 0.5f);
+            idrt.offsetMin = new Vector2(42f, 2f);
+            idrt.offsetMax = new Vector2(-78f, 0f);
+            TextMeshProUGUI idTmp = idGo.GetComponent<TextMeshProUGUI>();
+            idTmp.font = font;
+            idTmp.fontSize = 10.5f;
+            idTmp.color = new Color(0.58f, 0.68f, 0.78f, 0.90f);
+            idTmp.alignment = TextAlignmentOptions.TopLeft;
+            idTmp.textWrappingMode = TextWrappingModes.NoWrap;
+            idTmp.overflowMode = TextOverflowModes.Ellipsis;
+            idTmp.text = item.itemID;
+
+            // [+ Lấy] Button
+            GameObject btnGo = new GameObject("BtnGive", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            btnGo.transform.SetParent(row.transform, false);
+            RectTransform brt = btnGo.GetComponent<RectTransform>();
+            brt.anchorMin = new Vector2(1f, 0.5f);
+            brt.anchorMax = new Vector2(1f, 0.5f);
+            brt.pivot = new Vector2(1f, 0.5f);
+            brt.anchoredPosition = new Vector2(-6f, 0f);
+            brt.sizeDelta = new Vector2(66f, 28f);
+            btnGo.GetComponent<Image>().color = new Color(0.20f, 0.56f, 0.36f, 1f);
+
+            ItemData capturedItem = item;
+            btnGo.GetComponent<Button>().onClick.AddListener(() => OnClickCheatGiveItem(capturedItem));
+
+            GameObject lblGo = new GameObject("Lbl", typeof(RectTransform), typeof(TextMeshProUGUI));
+            lblGo.transform.SetParent(btnGo.transform, false);
+            RectTransform lrt = lblGo.GetComponent<RectTransform>();
+            lrt.anchorMin = Vector2.zero;
+            lrt.anchorMax = Vector2.one;
+            lrt.offsetMin = Vector2.zero;
+            lrt.offsetMax = Vector2.zero;
+            TextMeshProUGUI lTmp = lblGo.GetComponent<TextMeshProUGUI>();
+            lTmp.font = font;
+            lTmp.fontSize = 12.5f;
+            lTmp.color = Color.white;
+            lTmp.alignment = TextAlignmentOptions.Center;
+            lTmp.text = "+ Lấy";
+
+            _spawnedItemRows.Add(row);
+        }
+
+        private void OnClickCheatGiveItem(ItemData item)
+        {
+            if (item == null || GameRoot.Instance == null || GameRoot.Instance.Inventory == null) return;
+            int qty = item.maxStack <= 1 ? 1 : Mathf.Max(1, _cheatQty);
+            bool added = GameRoot.Instance.Inventory.AddItem(item, qty, true);
+            if (!added)
+            {
+                GameEventBus.RaiseToastRequested("Túi đồ đã đầy, không thể thêm thêm vật phẩm!");
+            }
+            if (GameRoot.Instance.Audio != null) GameRoot.Instance.Audio.PlayUIClick();
+            RefreshCheatItemList();
+        }
+
+        private static TMP_Text CreateAnchoredLabel(
+            Transform parent, string name, string text, TMP_FontAsset font, float size,
+            Color color, TextAlignmentOptions align, Vector2 pos, Vector2 sizeDelta)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
+            go.transform.SetParent(parent, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0f, 1f);
+            rt.anchorMax = new Vector2(0f, 1f);
+            rt.pivot = new Vector2(0f, 1f);
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = sizeDelta;
+            TextMeshProUGUI tmp = go.GetComponent<TextMeshProUGUI>();
+            tmp.font = font;
+            tmp.fontSize = size;
+            tmp.color = color;
+            tmp.alignment = align;
+            tmp.text = text;
+            return tmp;
+        }
+
+        private static Button CreateSmallButton(
+            Transform parent, string name, string label, TMP_FontAsset font, float fontSize,
+            Vector2 pos, Vector2 sizeDelta, Color bgColor, UnityEngine.Events.UnityAction onClick)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            go.transform.SetParent(parent, false);
+            RectTransform rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0f, 1f);
+            rt.anchorMax = new Vector2(0f, 1f);
+            rt.pivot = new Vector2(0f, 1f);
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = sizeDelta;
+
+            Image img = go.GetComponent<Image>();
+            img.color = bgColor;
+
+            Button btn = go.GetComponent<Button>();
+            btn.targetGraphic = img;
+            btn.onClick.AddListener(onClick);
+
+            GameObject lblGo = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+            lblGo.transform.SetParent(go.transform, false);
+            RectTransform lrt = lblGo.GetComponent<RectTransform>();
+            lrt.anchorMin = Vector2.zero;
+            lrt.anchorMax = Vector2.one;
+            lrt.offsetMin = new Vector2(2f, 1f);
+            lrt.offsetMax = new Vector2(-2f, -1f);
+
+            TextMeshProUGUI tmp = lblGo.GetComponent<TextMeshProUGUI>();
+            tmp.font = font;
+            tmp.fontSize = fontSize;
+            tmp.color = Color.white;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.textWrappingMode = TextWrappingModes.NoWrap;
+            tmp.text = label;
+            return btn;
+        }
+
+        // =========================================================================
+        // COLUMN 2: CHAPTER 2 DEBUG (PRESERVED VERBATIM)
+        // =========================================================================
         private void BuildChapter2SideColumn()
         {
             if (panelRoot == null) return;
@@ -313,7 +912,6 @@ namespace MoonpetalValley.DebugTools
             RefreshStatusText();
         }
 
-        // stageCode: 0, 2, 3, 4, 50 (Swamp Combat), 51 (Swamp Echo 1), 6 (Echo 2), 7 (Relay), 8 (Completed)
         private void SyncCh2Stage(int stageCode)
         {
             if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
@@ -323,12 +921,10 @@ namespace MoonpetalValley.DebugTools
             int logicalStage = stageCode >= 50 ? 5 : stageCode;
             bool swampCleared = stageCode == 51 || logicalStage >= 6;
 
-            // Đồng bộ toàn bộ cờ Chương 1 + xóa sạch dữ liệu Chương 3 nếu nhảy lùi
             StoryProgressionPresets.ApplyChapter1Complete();
             StoryProgressionPresets.ClearAllChapter3State();
             f.SetFlag("flag_ch2_entered_riverbank", true);
 
-            // Đồng bộ toàn bộ 15 cờ tuyến tính Chương 2
             f.SetFlag(Chapter2StateManager.FlagSoloBridgeFailed, logicalStage >= 1);
             f.SetFlag(Chapter2StateManager.FlagMetKael, logicalStage >= 2);
             f.SetFlag(Chapter2StateManager.FlagClue1Done, logicalStage >= 3);
@@ -347,7 +943,6 @@ namespace MoonpetalValley.DebugTools
             f.SetFlag(Chapter2StateManager.FlagRelayDone, logicalStage >= 8);
             f.SetFlag(Chapter2StateManager.FlagCh2Completed, logicalStage >= 8);
 
-            // Đồng bộ 2 nửa Đèn Bão Cổ
             if (inv != null)
             {
                 if (logicalStage >= 4 && !inv.HasItem("item_storm_lantern_east", 1))
@@ -356,7 +951,6 @@ namespace MoonpetalValley.DebugTools
                     inv.AddItemById("item_storm_lantern_west", 1, false);
             }
 
-            // Đồng bộ trạng thái Cầu 3 trạng thái & mốc điều tra
             if (Chapter2StateManager.Instance != null)
             {
                 Chapter2StateManager.Instance.SetRelayEventActive(false);
@@ -367,7 +961,6 @@ namespace MoonpetalValley.DebugTools
                 else Chapter2StateManager.Instance.SetBridgeState(RiverBridgeState.Broken);
             }
 
-            // Đồng bộ giờ trong ngày phù hợp từng giai đoạn
             if (GameRoot.Instance.Time != null)
             {
                 if (stageCode == 0) GameRoot.Instance.Time.SetHour(10.0f);
@@ -377,7 +970,6 @@ namespace MoonpetalValley.DebugTools
                 else GameRoot.Instance.Time.SetHour(7.5f);
             }
 
-            // Xác định scene mục tiêu (Đầm Lầy Tây cho S5a/S5b, Bờ Sông cho các giai đoạn còn lại)
             bool wantsSwamp = stageCode == 50 || stageCode == 51;
             string targetScene = wantsSwamp ? Chapter2StateManager.WestSwampSceneName : Chapter2StateManager.Chapter2SceneName;
             string targetSpawn = GetTargetSpawnForStage(stageCode);
@@ -391,7 +983,6 @@ namespace MoonpetalValley.DebugTools
                 return;
             }
 
-            // Đang ở đúng scene -> ép đồng bộ ngay toàn bộ controller & world objects
             StoryProgressionPresets.RefreshActiveSceneWorldObjects();
 
             if (stageCode == 0)

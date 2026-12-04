@@ -132,7 +132,7 @@ namespace MoonpetalValley.EditorTools
             {
                 new EchoBeat
                 {
-                    speakerName = "Bà Nội (Thời Trẻ)", speakerId = "grandma_young",
+                    speakerName = "Bà Ngoại (Thời Trẻ)", speakerId = "grandma_young",
                     bodyText = "Hana à, mẻ bánh mật ong trăng non chín vàng rồi! Kẻo dân làng đợi ngoài cầu đó.",
                     durationSeconds = 4.2f, kaelPlaysAction = true, maraPlaysAction = false,
                     overlayTint = new Color(0.28f, 0.20f, 0.12f, 0.36f)
@@ -146,7 +146,7 @@ namespace MoonpetalValley.EditorTools
                 },
                 new EchoBeat
                 {
-                    speakerName = "Bà Nội (Thời Trẻ)", speakerId = "grandma_young",
+                    speakerName = "Bà Ngoại (Thời Trẻ)", speakerId = "grandma_young",
                     bodyText = "Chợ Đêm không cần giàu sang, chỉ cần lò còn ấm và mọi người còn nhớ đường về với nhau.",
                     durationSeconds = 4.5f, kaelPlaysAction = true, maraPlaysAction = false,
                     overlayTint = new Color(0.24f, 0.24f, 0.32f, 0.38f)
@@ -420,7 +420,7 @@ namespace MoonpetalValley.EditorTools
                         if (gmPortrait != null)
                         {
                             UpsertPortrait(listProp, "grandma_young", gmPortrait);
-                            UpsertPortrait(listProp, "Bà Nội (Thời Trẻ)", gmPortrait);
+                            UpsertPortrait(listProp, "Bà Ngoại (Thời Trẻ)", gmPortrait);
                         }
                         so.ApplyModifiedPropertiesWithoutUndo();
                     }

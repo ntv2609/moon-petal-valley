@@ -25297,6 +25297,9 @@ GameObject:
   - component: {fileID: 1373629287046266423}
   - component: {fileID: 3106420258398041037}
   - component: {fileID: 7778248255097300043}
+  - component: {fileID: 5216393342077604059}
+  - component: {fileID: 2899474262305058369}
+  - component: {fileID: 5448036626962710265}
   m_Layer: 0
   m_Name: GameRoot
   m_TagString: Untagged
@@ -25540,6 +25543,14 @@ MonoBehaviour:
     isFloating: 0
   - speakerKey: "b\xE0 n\u1ED9i"
     portrait: {fileID: 21300000, guid: a58187d5eb2be4c48abab3081a58da39, type: 3}
+    alignLeft: 0
+    isFloating: 0
+  - speakerKey: "b\xE0 n\u1ED9i"
+    portrait: {fileID: 21300000, guid: f71b8f37106edd448a5055baf35a06b9, type: 3}
+    alignLeft: 0
+    isFloating: 0
+  - speakerKey: bach_young
+    portrait: {fileID: 21300000, guid: f71b8f37106edd448a5055baf35a06b9, type: 3}
     alignLeft: 0
     isFloating: 0
 --- !u!114 &4266048460233427555
@@ -25912,6 +25923,49 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e987b43735faefe4a8899204af642981, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Chapter4.Chapter4StateManager
+--- !u!114 &5216393342077604059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7077557100079652462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 085f52c04a3e6284ab0cd4b50c094fbd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Lighting.MoonpetalLightingManager
+  ambientMultiplyMaterial: {fileID: 2100000, guid: de650c3c04bef5a459b4ad5f7da1910a, type: 2}
+  sunbeamMaterial: {fileID: 2100000, guid: 36323bd65f0683a4dad32e8177623cb9, type: 2}
+  blendSpeed: 3.5
+--- !u!114 &2899474262305058369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7077557100079652462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f246090a6bb168349a0d77f60c86874a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Chapter4.Ch4ClimaxAwakeningController
+  vnFont: {fileID: 11400000, guid: a09c98e549e36544691f46b8d74e00d7, type: 2}
+  panelWoodSprite: {fileID: 21300000, guid: 3d1a8118c1b5011429fa57fa39f96085, type: 3}
+  buttonWoodSprite: {fileID: 21300000, guid: ec36493ccaaea63488f607c570c17971, type: 3}
+  petalOfMemoryItem: {fileID: 11400000, guid: 24dc6384a4a8d7641a5901275e86b80f, type: 2}
+--- !u!114 &5448036626962710265
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7077557100079652462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ba1e124133ae75458df27aeb818b729, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.DebugTools.RuntimeDebugGodModeAddon
 --- !u!1 &7138649997319552689
 GameObject:
   m_ObjectHideFlags: 0

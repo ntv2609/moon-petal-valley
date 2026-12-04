@@ -23,5 +23,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/NorthForest_Chapter4.unity
     guid: 05b9ef0a26c84994da552fb00ad9be7c
+  - enabled: 1
+    path: Assets/Scenes/Flashback_TenNights.unity
+    guid: 1bc9720410d1cd4498e476a6483fccfe
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

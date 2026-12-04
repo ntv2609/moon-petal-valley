@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2684ab40cc266f746b8e9c76426ecc77, type: 3}
+  m_Name: Item_SilverMoonSickle
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Data.ItemData
+  itemID: item_silver_moon_sickle
+  displayNameKey: item_silver_moon_sickle_name
+  descriptionKey: item_silver_moon_sickle_desc
+  icon: {fileID: 21300000, guid: 62645c6abb37b304a887b2d8f237d077, type: 3}
+  category: 0
+  maxStack: 1
+  staminaRestore: 0
+  lightHPRestore: 0
+  clearsExhaustionPenalty: 0
+  growDays: 0
+  linkedCropData: {fileID: 0}
+  isQuestProtected: 1
+  animatedIconFrames:
+  - {fileID: 21300000, guid: a2a47f278857a0841bc5a4db567882bf, type: 3}
+  - {fileID: 21300000, guid: 71c8b9150c56b6b4098afacf56085604, type: 3}
+  - {fileID: 21300000, guid: 9e0f6db42bb07c64881ebec9c661a2d3, type: 3}
+  - {fileID: 21300000, guid: 5c35028a91008464bb544398c6b33e4e, type: 3}
+  - {fileID: 21300000, guid: afb310d32e768a64f83caa8816b71470, type: 3}
+  - {fileID: 21300000, guid: b5659ae1df89b9b41aeaecf330781deb, type: 3}
+  animatedIconFps: 8

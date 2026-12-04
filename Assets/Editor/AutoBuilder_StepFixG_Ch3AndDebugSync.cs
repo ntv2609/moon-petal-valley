@@ -53,7 +53,7 @@ namespace MoonpetalValley.EditorTools
             {
                 for (int i = 0; i < echo.beats.Count; i++)
                 {
-                    if (echo.beats[i].speakerName.Contains("Bà Nội") && echo.beats[i].speakerId != "grandma_young")
+                    if (echo.beats[i].speakerName.Contains("Bà Ngoại") && echo.beats[i].speakerId != "grandma_young")
                         errors.Add("Echo_Ch3_HanaOven beat " + i + " van dung speakerId=" + echo.beats[i].speakerId);
                 }
             }
@@ -125,7 +125,7 @@ namespace MoonpetalValley.EditorTools
             {
                 for (int i = 0; i < echo.beats.Count; i++)
                 {
-                    if (echo.beats[i].speakerName != null && echo.beats[i].speakerName.Contains("Bà Nội"))
+                    if (echo.beats[i].speakerName != null && echo.beats[i].speakerName.Contains("Bà Ngoại"))
                     {
                         echo.beats[i].speakerId = "grandma_young";
                     }

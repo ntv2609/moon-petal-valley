@@ -90,6 +90,27 @@ namespace MoonpetalValley.UI
             }
         }
 
+        private void LateUpdate()
+        {
+            if (GameRoot.Instance == null || GameRoot.Instance.Inventory == null) return;
+            if (slotIcons == null) return;
+            var inv = GameRoot.Instance.Inventory;
+            float t = Time.unscaledTime;
+            for (int i = 0; i < InventoryManager.HotbarSize && i < slotIcons.Length; i++)
+            {
+                if (slotIcons[i] == null) continue;
+                var slot = inv.GetSlot(i);
+                if (slot != null && !slot.IsEmpty && slot.item != null && slot.item.HasAnimatedIcon)
+                {
+                    Sprite frame = slot.item.GetDisplayIcon(t);
+                    if (frame != null && slotIcons[i].sprite != frame)
+                    {
+                        slotIcons[i].sprite = frame;
+                    }
+                }
+            }
+        }
+
         private float ReadMouseScroll()
         {
 #if ENABLE_INPUT_SYSTEM
@@ -131,7 +152,7 @@ namespace MoonpetalValley.UI
                 {
                     if (slot != null && !slot.IsEmpty && slot.item.icon != null)
                     {
-                        slotIcons[i].sprite = slot.item.icon;
+                        slotIcons[i].sprite = slot.item.GetDisplayIcon(Time.unscaledTime);
                         slotIcons[i].color = Color.white;
                     }
                     else

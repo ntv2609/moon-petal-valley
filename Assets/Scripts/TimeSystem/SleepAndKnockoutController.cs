@@ -6,6 +6,7 @@ using TMPro;
 using MoonpetalValley.Core;
 using MoonpetalValley.Player;
 using MoonpetalValley.Chapter2;
+using MoonpetalValley.Chapter4;
 
 namespace MoonpetalValley.TimeSystem
 {
@@ -42,6 +43,7 @@ namespace MoonpetalValley.TimeSystem
 
         private void HandleLateNightPassOut()
         {
+            if (SceneManager.GetActiveScene().name == Chapter4StateManager.FlashbackSceneName) return;
             TriggerKnockout("Đã 02:00 đêm! Bạn thiếp đi vì quá mệt mỏi...\nSáng hôm sau trần Thể lực giảm còn 50% (ăn Bánh Mì Nắng Ấm để hồi phục).");
         }
 
@@ -55,10 +57,13 @@ namespace MoonpetalValley.TimeSystem
             if (_isTransitioning) return;
             string active = SceneManager.GetActiveScene().name;
             bool inCh2 = active == Chapter2StateManager.Chapter2SceneName || active == Chapter2StateManager.WestSwampSceneName;
-            string title = inCh2 ? "NGHỈ NGƠI TẠI LỀU TẠM BỜ ĐÔNG" : "NGHỈ NGƠI TRONG NHÀ KÍNH";
-            string msg = inCh2
-                ? "Bạn nghỉ ngơi yên bình bên tiếng sông rì rào...\nThể lực hồi đầy 100%, đang đón ánh bình minh ngày mới."
-                : "Bạn nghỉ ngơi yên bình dưới ánh trăng...\nĐang đón ánh bình minh ngày mới.";
+            bool inCh4 = active == Chapter4StateManager.NorthForestSceneName;
+            string title = inCh4 ? "NGHỈ NGƠI TẠI TRẠI BÌA RỪNG BẮC" : (inCh2 ? "NGHỈ NGƠI TẠI LỀU TẠM BỜ ĐÔNG" : "NGHỈ NGƠI TRONG NHÀ KÍNH");
+            string msg = inCh4
+                ? "Bạn nghỉ ngơi bên bếp lửa ấm của Ông Bach và Linh...\nThể lực hồi đầy 100%, sẵn sàng tiếp tục tiến vào Rừng Sương Cổ."
+                : (inCh2
+                    ? "Bạn nghỉ ngơi yên bình bên tiếng sông rì rào...\nThể lực hồi đầy 100%, đang đón ánh bình minh ngày mới."
+                    : "Bạn nghỉ ngơi yên bình dưới ánh trăng...\nĐang đón ánh bình minh ngày mới.");
             StartCoroutine(DayTransitionRoutine(false, title, msg, false));
         }
 
@@ -85,6 +90,10 @@ namespace MoonpetalValley.TimeSystem
             else if (activeScene == Chapter2StateManager.Chapter2SceneName)
             {
                 finalMsg = "Ông Kael và Bác Otis tìm thấy bạn ngoài Bờ Sông và đưa về Lều Tạm Bờ Đông nghỉ ngơi...\nSáng hôm sau trần Thể lực giảm còn 50% (vật phẩm nhiệm vụ an toàn 100%).";
+            }
+            else if (activeScene == Chapter4StateManager.NorthForestSceneName)
+            {
+                finalMsg = "Linh và Ông Bach kịp kéo bạn khỏi màn sương Rừng Bắc về bếp lửa trại an toàn...\nSáng hôm sau trần Thể lực giảm còn 50% (vật phẩm nhiệm vụ an toàn 100%).";
             }
             StartCoroutine(DayTransitionRoutine(true, "BẠN ĐÃ KIỆT SỨC...", finalMsg, false));
         }
@@ -140,6 +149,11 @@ namespace MoonpetalValley.TimeSystem
             {
                 if (WorldSpawnRegistry.Instance != null)
                     WorldSpawnRegistry.Instance.TeleportPlayerTo("Spawn_EastCamp");
+            }
+            else if (currentScene == Chapter4StateManager.NorthForestSceneName)
+            {
+                if (WorldSpawnRegistry.Instance != null)
+                    WorldSpawnRegistry.Instance.TeleportPlayerTo("Spawn_ForestEntrance");
             }
             else if (WorldSpawnRegistry.Instance != null)
             {

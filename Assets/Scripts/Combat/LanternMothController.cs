@@ -2,6 +2,7 @@ using UnityEngine;
 using MoonpetalValley.Core;
 using MoonpetalValley.Data;
 using MoonpetalValley.Chapter2;
+using MoonpetalValley.Player;
 
 namespace MoonpetalValley.Combat
 {
@@ -34,10 +35,36 @@ namespace MoonpetalValley.Combat
         private LineRenderer _drainBeam;
         private bool _isDefeated;
         private bool _isAlphaMoth;
+        private bool _isCh4SpeedDrainMoth;
+        private bool _hasArenaClamp;
+        private Vector2 _arenaMin;
+        private Vector2 _arenaMax;
+        private float _orbitSign = 1f;
+        private PlayerController2D _targetPlayer;
+        private float _playerAttackCooldown;
 
         public bool IsDefeated => _isDefeated;
         public bool IsStunned => _state == MothState.Stunned;
         public bool IsAlphaMoth => _isAlphaMoth;
+        public bool IsCh4SpeedDrainMoth => _isCh4SpeedDrainMoth;
+
+        public void ConfigureAsCh4SpeedDrainMoth(Vector2 arenaMin, Vector2 arenaMax)
+        {
+            _isCh4SpeedDrainMoth = true;
+            _hasArenaClamp = true;
+            _arenaMin = arenaMin;
+            _arenaMax = arenaMax;
+            _orbitSign = Random.value < 0.5f ? -1f : 1f;
+            _maxHP = 36;
+            _currentHP = _maxHP;
+            EnsureDrainBeam();
+            if (_drainBeam != null)
+            {
+                _drainBeam.startColor = new Color(0.32f, 0.86f, 1.0f, 0.90f);
+                _drainBeam.endColor = new Color(0.68f, 0.42f, 1.0f, 0.78f);
+            }
+            ApplyStateTint();
+        }
 
         public void Initialize(LanternRelayManager manager) { _relayManager = manager; }
 
@@ -136,7 +163,51 @@ namespace MoonpetalValley.Combat
                     }
                     else if (_state != MothState.Seeking) EnterState(MothState.Seeking, 0f);
                 }
-                else if (_state != MothState.Seeking) EnterState(MothState.Seeking, 0f);
+                else
+                {
+                    // Fallback Chương 4 (không có LanternRelayManager): tự bay săn Wen & hút ánh sáng
+                    if (_targetPlayer == null)
+                        _targetPlayer = UnityEngine.Object.FindAnyObjectByType<PlayerController2D>();
+
+                    if (_playerAttackCooldown > 0f) _playerAttackCooldown -= Time.deltaTime;
+
+                    if (_targetPlayer != null)
+                    {
+                        float distToPlayer = Vector2.Distance(transform.position, _targetPlayer.transform.position);
+                        if (_isCh4SpeedDrainMoth)
+                        {
+                            if (distToPlayer <= 3.35f)
+                            {
+                                if (_state != MothState.Draining) EnterState(MothState.Draining, 0f);
+                                _targetPlayer.ApplySlow(0.55f);
+                            }
+                            else if (_state != MothState.Seeking)
+                            {
+                                EnterState(MothState.Seeking, 0f);
+                            }
+                        }
+                        else if (distToPlayer <= 1.05f)
+                        {
+                            if (_state != MothState.Draining) EnterState(MothState.Draining, 0f);
+                            if (_playerAttackCooldown <= 0f)
+                            {
+                                _playerAttackCooldown = enemyData != null && enemyData.attackInterval > 0.2f ? enemyData.attackInterval : 1.15f;
+                                int dmg = enemyData != null && enemyData.contactDamage > 0 ? enemyData.contactDamage : 8;
+                                if (_isAlphaMoth) dmg = Mathf.RoundToInt(dmg * 1.4f);
+                                if (GameRoot.Instance != null && GameRoot.Instance.Stats != null)
+                                    GameRoot.Instance.Stats.TakeLightDamage(dmg, false);
+                            }
+                        }
+                        else if (_state != MothState.Seeking)
+                        {
+                            EnterState(MothState.Seeking, 0f);
+                        }
+                    }
+                    else if (_state != MothState.Seeking)
+                    {
+                        EnterState(MothState.Seeking, 0f);
+                    }
+                }
             }
 
             UpdateDrainBeam();
@@ -148,7 +219,9 @@ namespace MoonpetalValley.Combat
         private void UpdateDrainBeam()
         {
             if (_drainBeam == null) return;
-            bool draining = _state == MothState.Draining && _targetLantern != null && _targetLantern.IsLit;
+            bool drainingLantern = _state == MothState.Draining && _targetLantern != null && _targetLantern.IsLit;
+            bool drainingPlayer = _state == MothState.Draining && _targetLantern == null && _targetPlayer != null;
+            bool draining = drainingLantern || drainingPlayer;
             _drainBeam.enabled = draining;
             if (draining)
             {
@@ -157,7 +230,10 @@ namespace MoonpetalValley.Combat
                 _drainBeam.startWidth = w;
                 _drainBeam.endWidth = w * 1.6f;
                 _drainBeam.SetPosition(0, transform.position + new Vector3(0f, 0.35f, 0f));
-                _drainBeam.SetPosition(1, _targetLantern.transform.position + new Vector3(0f, 0.55f, 0f));
+                Vector3 endPos = drainingLantern
+                    ? _targetLantern.transform.position + new Vector3(0f, 0.55f, 0f)
+                    : _targetPlayer.transform.position + new Vector3(0f, 0.35f, 0f);
+                _drainBeam.SetPosition(1, endPos);
             }
         }
 
@@ -181,6 +257,33 @@ namespace MoonpetalValley.Combat
                 rb.linearVelocity = dir * speed;
                 if (spriteRenderer != null && Mathf.Abs(dir.x) > 0.05f) spriteRenderer.flipX = dir.x < 0f;
             }
+            else if (_isCh4SpeedDrainMoth && _targetPlayer != null && (_state == MothState.Seeking || _state == MothState.Draining))
+            {
+                float speed = 3.15f;
+                Vector2 toP = (Vector2)_targetPlayer.transform.position - (Vector2)transform.position;
+                float dist = toP.magnitude;
+                Vector2 dir = dist > 0.01f ? toP / dist : Vector2.right;
+                Vector2 tangent = new Vector2(-dir.y, dir.x) * _orbitSign;
+                Vector2 moveDir = dist > 2.8f ? (dir * 0.85f + tangent * 0.35f).normalized
+                    : (dist < 1.85f ? (-dir * 0.6f + tangent * 0.8f).normalized : tangent);
+                rb.linearVelocity = moveDir * (dist > 2.8f ? speed : speed * 0.68f);
+                if (spriteRenderer != null && Mathf.Abs(dir.x) > 0.05f) spriteRenderer.flipX = dir.x < 0f;
+                if (_hasArenaClamp)
+                {
+                    Vector3 clamped = transform.position;
+                    clamped.x = Mathf.Clamp(clamped.x, _arenaMin.x, _arenaMax.x);
+                    clamped.y = Mathf.Clamp(clamped.y, _arenaMin.y, _arenaMax.y);
+                    transform.position = clamped;
+                }
+            }
+            else if (_state == MothState.Seeking && _targetPlayer != null)
+            {
+                float speed = enemyData != null ? enemyData.moveSpeed : 2.95f;
+                if (_isAlphaMoth) speed *= 0.92f;
+                Vector2 dir = ((Vector2)_targetPlayer.transform.position - (Vector2)transform.position).normalized;
+                rb.linearVelocity = dir * speed;
+                if (spriteRenderer != null && Mathf.Abs(dir.x) > 0.05f) spriteRenderer.flipX = dir.x < 0f;
+            }
             else rb.linearVelocity = Vector2.zero;
         }
 
@@ -196,6 +299,7 @@ namespace MoonpetalValley.Combat
         {
             if (spriteRenderer == null) return;
             if (_isAlphaMoth) spriteRenderer.color = new Color(1.0f, 0.55f, 0.92f, 1f);
+            else if (_isCh4SpeedDrainMoth) spriteRenderer.color = _state == MothState.Draining ? new Color(0.55f, 0.92f, 1.0f, 1f) : new Color(0.76f, 0.88f, 1.0f, 1f);
             else if (_state == MothState.Draining) spriteRenderer.color = new Color(0.92f, 0.65f, 1.0f, 1f);
             else if (_state == MothState.Stunned) spriteRenderer.color = new Color(1.0f, 0.96f, 0.55f, 1f);
             else spriteRenderer.color = Color.white;

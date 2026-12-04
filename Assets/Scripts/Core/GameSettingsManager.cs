@@ -35,7 +35,7 @@ namespace MoonpetalValley.Core
 
         public static float BgmVolume
         {
-            get => PlayerPrefs.GetFloat(KEY_BGM, 0.75f);
+            get => PlayerPrefs.GetFloat(KEY_BGM, 0.70f);
             set
             {
                 PlayerPrefs.SetFloat(KEY_BGM, Mathf.Clamp01(value));
@@ -45,7 +45,7 @@ namespace MoonpetalValley.Core
 
         public static float SfxVolume
         {
-            get => PlayerPrefs.GetFloat(KEY_SFX, 0.85f);
+            get => PlayerPrefs.GetFloat(KEY_SFX, 1.00f);
             set
             {
                 PlayerPrefs.SetFloat(KEY_SFX, Mathf.Clamp01(value));

@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using MoonpetalValley.Core;
 using MoonpetalValley.Data;
+using MoonpetalValley.Lighting;
 using MoonpetalValley.Player;
 
 namespace MoonpetalValley.TimeSystem
@@ -49,12 +50,25 @@ namespace MoonpetalValley.TimeSystem
         {
             if (ambientTintImage != null)
             {
+                if (MoonpetalLightingManager.Instance != null)
+                {
+                    if (ambientTintImage.color.a > 0.001f)
+                        ambientTintImage.color = new Color(0f, 0f, 0f, 0f);
+                    return;
+                }
+
                 ambientTintImage.color = Color.Lerp(ambientTintImage.color, _targetTint, Time.unscaledDeltaTime * 4.0f);
             }
         }
 
         private void HandleTimeChanged(int day, float hour)
         {
+            if (MoonpetalLightingManager.Instance != null)
+            {
+                _targetTint = new Color(0f, 0f, 0f, 0f);
+                return;
+            }
+
             string activeScene = SceneManager.GetActiveScene().name;
             bool inWestSwamp = activeScene == "WestSwamp_Chapter2";
 
@@ -63,8 +77,6 @@ namespace MoonpetalValley.TimeSystem
 
             if (inWestSwamp)
             {
-                // Tach biet anh sang Dam Lay khoi lop phu ngay/dem ngoai troi -> khong bi toi mu luc chang vang/dem
-                // Giao toan quyen dieu tiet khong khi am thap cho SwampAtmosphereController
                 float nightBlend = hour >= dusk ? Mathf.InverseLerp(dusk, night, hour) : 0f;
                 _targetTint = Color.Lerp(
                     new Color(0.06f, 0.14f, 0.16f, 0.02f),
@@ -76,7 +88,6 @@ namespace MoonpetalValley.TimeSystem
                 return;
             }
 
-            // Cozy Stardew-inspired sunlit warmth & clearer luminous moonlit night
             Color morningTint = new Color(1.0f, 0.94f, 0.76f, 0.09f);
             Color noonTint    = new Color(1.0f, 0.98f, 0.90f, 0.03f);
             Color duskTint    = new Color(0.92f, 0.48f, 0.22f, 0.22f);

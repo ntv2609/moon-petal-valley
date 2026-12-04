@@ -7,7 +7,7 @@ namespace MoonpetalValley.Chapter4
     public class NorthForestAtmosphereController : MonoBehaviour
     {
         [SerializeField] private Color canopyTint = new Color(0.05f, 0.11f, 0.15f, 1f);
-        [SerializeField] private float edgeDarknessAlpha = 0.36f;
+        [SerializeField] private float edgeDarknessAlpha = 0.16f;
         [SerializeField] private float centerDarknessAlpha = 0.00f;
         [SerializeField] private float overlayScale = 36f;
         [SerializeField] private int silverMoteCount = 24;
@@ -73,7 +73,7 @@ namespace MoonpetalValley.Chapter4
                     float dy = (y - half) / half;
                     float dist = Mathf.Sqrt(dx * dx + dy * dy);
                     float t = Mathf.SmoothStep(0.34f, 0.96f, dist);
-                    float a = Mathf.Lerp(centerDarknessAlpha, edgeDarknessAlpha, t);
+                    float a = Mathf.Lerp(centerDarknessAlpha, Mathf.Min(edgeDarknessAlpha, 0.18f), t);
                     pixels[y * size + x] = new Color(canopyTint.r, canopyTint.g, canopyTint.b, a);
                 }
             }
@@ -84,7 +84,7 @@ namespace MoonpetalValley.Chapter4
             _overlaySr.sprite = spr;
             _overlaySr.color = Color.white;
             _overlaySr.sortingLayerName = "FogOverlay";
-            _overlaySr.sortingOrder = 25;
+            _overlaySr.sortingOrder = -30;
         }
 
         private void BuildSilverMotes()
@@ -150,7 +150,7 @@ namespace MoonpetalValley.Chapter4
                 float driftX = Mathf.Sin(t * m.speed + m.phase) * 0.65f;
                 float driftY = Mathf.Cos(t * (m.speed * 0.8f) + m.phase) * 0.45f;
                 m.tr.position = center + m.offset + new Vector3(driftX, driftY, 0f);
-                float alpha = 0.16f + 0.24f * (0.5f + 0.5f * Mathf.Sin(t * 1.4f + m.phase));
+                float alpha = 0.22f + 0.30f * (0.5f + 0.5f * Mathf.Sin(t * 1.4f + m.phase));
                 m.sr.color = new Color(0.74f, 0.91f, 0.96f, alpha);
             }
         }

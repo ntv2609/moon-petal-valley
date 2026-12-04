@@ -12,10 +12,12 @@ namespace MoonpetalValley.Player
 
         public static event Action<string> OnPlayerKnockedOut;
         public static event Action<bool> OnExhaustionStateChanged;
+        public static event Action<bool> OnGodModeChanged;
 
         public int CurrentStamina { get; private set; } = 100;
         public int CurrentLightHP { get; private set; } = 100;
         public bool IsExhaustedPenalty { get; private set; }
+        public bool IsGodMode { get; private set; }
 
         public int BaseMaxStamina => statsConfig != null ? statsConfig.maxStamina : 100;
         public int MaxLightHP => statsConfig != null ? statsConfig.maxLightHP : 100;
@@ -46,9 +48,35 @@ namespace MoonpetalValley.Player
             BroadcastAll();
         }
 
+        public void SetGodMode(bool enabled)
+        {
+            if (IsGodMode == enabled) return;
+            IsGodMode = enabled;
+            if (IsGodMode)
+            {
+                RestoreStats(BaseMaxStamina, MaxLightHP, true);
+            }
+            OnGodModeChanged?.Invoke(IsGodMode);
+        }
+
+        public bool ToggleGodMode()
+        {
+            SetGodMode(!IsGodMode);
+            return IsGodMode;
+        }
+
         public bool ConsumeStamina(int amount, bool bypassTutorialFloor = false)
         {
             if (amount <= 0) return true;
+            if (IsGodMode)
+            {
+                if (CurrentStamina < EffectiveMaxStamina)
+                {
+                    CurrentStamina = EffectiveMaxStamina;
+                    GameEventBus.RaiseStaminaChanged(CurrentStamina, EffectiveMaxStamina);
+                }
+                return true;
+            }
 
             bool inTutorial = GameRoot.Instance != null && GameRoot.Instance.Flags != null &&
                               !GameRoot.Instance.Flags.HasFlag("flag_tutorial_done");
@@ -72,7 +100,7 @@ namespace MoonpetalValley.Player
 
         public void TakeLightDamage(int amount, bool ignoreInvulnerability = false)
         {
-            if (amount <= 0) return;
+            if (amount <= 0 || IsGodMode) return;
 
             var player = UnityEngine.Object.FindAnyObjectByType<PlayerController2D>();
             if (!ignoreInvulnerability && player != null && player.IsInvulnerable)

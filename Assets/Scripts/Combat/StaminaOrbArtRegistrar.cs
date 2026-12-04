@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 namespace MoonpetalValley.Combat
 {
@@ -6,10 +7,15 @@ namespace MoonpetalValley.Combat
     {
         [SerializeField] private Sprite staminaOrbSprite;
         [SerializeField] private Sprite staminaSurgeSprite;
+        [SerializeField] private TMP_FontAsset popupFont;
 
         private void Awake()
         {
             InstantRecoveryOrb.SetCustomOrbSprites(staminaOrbSprite, staminaSurgeSprite);
+            if (popupFont != null)
+            {
+                InstantRecoveryOrb.SetSharedAssets(null, popupFont);
+            }
         }
     }
 }

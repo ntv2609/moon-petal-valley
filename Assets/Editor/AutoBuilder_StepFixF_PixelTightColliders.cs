@@ -321,7 +321,7 @@ namespace MoonpetalValley.EditorTools
             Chapter2NPCSchedule sched = go.GetComponent<Chapter2NPCSchedule>();
             if (sched == null) return;
             SerializedObject so = new SerializedObject(sched);
-            SerializedProperty ep = so.FindProperty("eveningPos");
+            SerializedProperty ep = so.FindProperty("nightPosition");
             if (ep != null) ep.vector2Value = eveningPos;
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(sched);

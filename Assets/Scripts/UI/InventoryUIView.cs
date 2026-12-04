@@ -105,6 +105,39 @@ namespace MoonpetalValley.UI
             }
         }
 
+        private void LateUpdate()
+        {
+            if (!_isOpen || GameRoot.Instance == null || GameRoot.Instance.Inventory == null) return;
+            if (slotIcons == null) return;
+            var inv = GameRoot.Instance.Inventory;
+            float t = Time.unscaledTime;
+            for (int i = 0; i < InventoryManager.TotalSlots && i < slotIcons.Length; i++)
+            {
+                if (slotIcons[i] == null) continue;
+                var slot = inv.GetSlot(i);
+                if (slot != null && !slot.IsEmpty && slot.item != null && slot.item.HasAnimatedIcon)
+                {
+                    Sprite frame = slot.item.GetDisplayIcon(t);
+                    if (frame != null && slotIcons[i].sprite != frame)
+                    {
+                        slotIcons[i].sprite = frame;
+                    }
+                }
+            }
+            if (_draggingSlotIndex >= 0 && _dragGhostImage != null && _dragGhostImage.gameObject.activeSelf)
+            {
+                var dSlot = inv.GetSlot(_draggingSlotIndex);
+                if (dSlot != null && !dSlot.IsEmpty && dSlot.item != null && dSlot.item.HasAnimatedIcon)
+                {
+                    Sprite frame = dSlot.item.GetDisplayIcon(t);
+                    if (frame != null && _dragGhostImage.sprite != frame)
+                    {
+                        _dragGhostImage.sprite = frame;
+                    }
+                }
+            }
+        }
+
         private bool WasDropHotkeyPressed()
         {
 #if ENABLE_INPUT_SYSTEM
@@ -246,7 +279,7 @@ namespace MoonpetalValley.UI
 
             if (_dragGhostImage != null)
             {
-                _dragGhostImage.sprite = slot.item.icon;
+                _dragGhostImage.sprite = slot.item.GetDisplayIcon(Time.unscaledTime);
                 _dragGhostImage.color = new Color(1f, 1f, 1f, 0.92f);
                 _dragGhostImage.gameObject.SetActive(true);
                 _dragGhostImage.transform.SetAsLastSibling();
@@ -331,7 +364,7 @@ namespace MoonpetalValley.UI
                 {
                     if (slot != null && !slot.IsEmpty && slot.item.icon != null)
                     {
-                        slotIcons[i].sprite = slot.item.icon;
+                        slotIcons[i].sprite = slot.item.GetDisplayIcon(Time.unscaledTime);
                         slotIcons[i].color = (i == _draggingSlotIndex) ? new Color(1f, 1f, 1f, 0.35f) : Color.white;
                     }
                     else

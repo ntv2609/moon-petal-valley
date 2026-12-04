@@ -36,5 +36,23 @@ namespace MoonpetalValley.Data
 
         [Header("Bảo vệ nhiệm vụ")]
         public bool isQuestProtected;
+
+        [Header("Hiệu ứng Icon động (Tùy chọn)")]
+        public Sprite[] animatedIconFrames;
+        public float animatedIconFps = 8f;
+
+        public bool HasAnimatedIcon => animatedIconFrames != null && animatedIconFrames.Length > 1;
+
+        public Sprite GetDisplayIcon(float unscaledTime)
+        {
+            if (HasAnimatedIcon)
+            {
+                float fps = animatedIconFps > 0.1f ? animatedIconFps : 8f;
+                int idx = Mathf.FloorToInt(unscaledTime * fps) % animatedIconFrames.Length;
+                if (idx < 0) idx += animatedIconFrames.Length;
+                if (animatedIconFrames[idx] != null) return animatedIconFrames[idx];
+            }
+            return icon;
+        }
     }
 }

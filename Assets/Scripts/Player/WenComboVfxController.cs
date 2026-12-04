@@ -45,41 +45,27 @@ namespace MoonpetalValley.Player
                 legacySlashRenderer.enabled = false;
             }
 
-            // 1. Âm thanh chém tăng dần cao độ theo nhịp combo
-            if (_cachedAudio == null) _cachedAudio = UnityEngine.Object.FindAnyObjectByType<AudioManager>();
-            if (_cachedAudio != null)
-            {
-                _cachedAudio.PlayComboSlashSFX(comboStep, isDashStrike);
-            }
+            PlayComboSlashAudio(comboStep, isDashStrike);
 
-            // 2. VFX vệt chém đa khung hình trên layer WeatherVFX
-            Vector2 dir = facingDir.sqrMagnitude > 0.001f ? facingDir.normalized : Vector2.down;
-            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            SpriteRenderer srcSr = spriteAnimator != null ? spriteAnimator.SpriteRendererRef : null;
+            Color afterimageTint = isDashStrike
+                ? new Color(0.55f, 0.96f, 1f, 0.65f)
+                : new Color(1f, 0.88f, 0.55f, 0.65f);
 
-            if (isDashStrike && HasFrames(dashStrikeFrames))
-            {
-                SpawnSpriteAnim(dashStrikeFrames, playerPos + dir * 0.55f, angle, 1.05f, slashVfxFps, Color.white, 33);
-                StartCoroutine(SpawnAfterimageBurst(3, 0.035f, new Color(0.55f, 0.96f, 1f, 0.65f)));
-            }
-            else if (comboStep == 3 && HasFrames(combo3Frames))
-            {
-                SpawnSpriteAnim(combo3Frames, playerPos, 0f, 1.15f, finisherVfxFps, Color.white, 34);
-                StartCoroutine(SpawnAfterimageBurst(3, 0.04f, new Color(1f, 0.88f, 0.55f, 0.65f)));
-                SpawnPetalBurst(playerPos, 9);
-            }
-            else if (comboStep == 2 && HasFrames(combo2Frames))
-            {
-                SpawnSpriteAnim(combo2Frames, playerPos + dir * 0.45f, angle, 1.02f, slashVfxFps, Color.white, 33);
-            }
-            else if (HasFrames(combo1Frames))
-            {
-                SpawnSpriteAnim(combo1Frames, playerPos + dir * 0.42f, angle, 1.0f, slashVfxFps, Color.white, 32);
-            }
+            SpawnComboSwingInternal(
+                comboStep,
+                isDashStrike,
+                playerPos,
+                facingDir,
+                srcSr,
+                Color.white,
+                afterimageTint,
+                Color.white,
+                new Color(1f, 0.94f, 0.72f, 1f));
         }
 
         private void HandleComboHit(int comboStep, bool isDashStrike, Vector2 hitPos, int damage)
         {
-            // 1. Tia sáng trúng đòn (Hit-Spark)
             if (HasFrames(hitSparkFrames))
             {
                 float rot = Random.Range(0f, 360f);
@@ -88,7 +74,6 @@ namespace MoonpetalValley.Player
                 SpawnSpriteAnim(hitSparkFrames, hitPos, rot, scale, hitSparkFps, tint, 36);
             }
 
-            // 2. Hitstop + Camera Shake theo sức nặng của đòn
             if (JuiceEffectsManager.Instance != null)
             {
                 if (comboStep == 3)
@@ -114,6 +99,118 @@ namespace MoonpetalValley.Player
             }
         }
 
+        /// <summary>
+        /// Tái sử dụng 100% VFX vệt chém, cánh hoa bay, afterimage và âm thanh của Wen thật
+        /// cho Bóng Vọng (HollowEcho) với bảng màu phủ riêng.
+        /// </summary>
+        public void PlayExternalComboSwing(
+            int comboStep,
+            bool isDashStrike,
+            Vector2 originPos,
+            Vector2 facingDir,
+            SpriteRenderer sourceRenderer,
+            Color vfxTint,
+            Color afterimageTint,
+            bool playSfx = true)
+        {
+            if (playSfx)
+            {
+                PlayComboSlashAudio(comboStep, isDashStrike);
+            }
+
+            Color petalPrimary = new Color(
+                Mathf.Clamp01(vfxTint.r * 0.95f),
+                Mathf.Clamp01(vfxTint.g * 0.95f),
+                1f,
+                0.95f);
+            Color petalAccent = new Color(0.84f, 0.72f, 1f, 0.98f);
+
+            SpawnComboSwingInternal(
+                comboStep,
+                isDashStrike,
+                originPos,
+                facingDir,
+                sourceRenderer,
+                vfxTint,
+                afterimageTint,
+                petalPrimary,
+                petalAccent);
+        }
+
+        public void PlayExternalComboHit(int comboStep, bool isDashStrike, Vector2 hitPos, Color sparkTint)
+        {
+            if (!HasFrames(hitSparkFrames)) return;
+            float rot = Random.Range(0f, 360f);
+            float scale = (comboStep == 3) ? 1.35f : (isDashStrike ? 1.15f : 1.0f);
+            SpawnSpriteAnim(hitSparkFrames, hitPos, rot, scale, hitSparkFps, sparkTint, 36);
+        }
+
+        public void PlayExternalDashBurst(SpriteRenderer sourceRenderer, Color afterimageTint, int count = 3, float interval = 0.038f)
+        {
+            if (sourceRenderer == null || !isActiveAndEnabled) return;
+            StartCoroutine(SpawnAfterimageBurstFrom(sourceRenderer, count, interval, afterimageTint));
+        }
+
+        private void PlayComboSlashAudio(int comboStep, bool isDashStrike)
+        {
+            if (_cachedAudio == null)
+            {
+                if (GameRoot.Instance != null && GameRoot.Instance.Audio != null)
+                {
+                    _cachedAudio = GameRoot.Instance.Audio;
+                }
+                else
+                {
+                    _cachedAudio = UnityEngine.Object.FindAnyObjectByType<AudioManager>();
+                }
+            }
+            if (_cachedAudio != null)
+            {
+                _cachedAudio.PlayComboSlashSFX(comboStep, isDashStrike);
+            }
+        }
+
+        private void SpawnComboSwingInternal(
+            int comboStep,
+            bool isDashStrike,
+            Vector2 originPos,
+            Vector2 facingDir,
+            SpriteRenderer sourceRenderer,
+            Color vfxTint,
+            Color afterimageTint,
+            Color petalPrimary,
+            Color petalAccent)
+        {
+            Vector2 dir = facingDir.sqrMagnitude > 0.001f ? facingDir.normalized : Vector2.down;
+            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+
+            if (isDashStrike && HasFrames(dashStrikeFrames))
+            {
+                SpawnSpriteAnim(dashStrikeFrames, originPos + dir * 0.55f, angle, 1.05f, slashVfxFps, vfxTint, 33);
+                if (sourceRenderer != null && isActiveAndEnabled)
+                {
+                    StartCoroutine(SpawnAfterimageBurstFrom(sourceRenderer, 3, 0.035f, afterimageTint));
+                }
+            }
+            else if (comboStep == 3 && HasFrames(combo3Frames))
+            {
+                SpawnSpriteAnim(combo3Frames, originPos, 0f, 1.15f, finisherVfxFps, vfxTint, 34);
+                if (sourceRenderer != null && isActiveAndEnabled)
+                {
+                    StartCoroutine(SpawnAfterimageBurstFrom(sourceRenderer, 3, 0.04f, afterimageTint));
+                }
+                SpawnPetalBurst(originPos, 9, petalPrimary, petalAccent);
+            }
+            else if (comboStep == 2 && HasFrames(combo2Frames))
+            {
+                SpawnSpriteAnim(combo2Frames, originPos + dir * 0.45f, angle, 1.02f, slashVfxFps, vfxTint, 33);
+            }
+            else if (HasFrames(combo1Frames))
+            {
+                SpawnSpriteAnim(combo1Frames, originPos + dir * 0.42f, angle, 1.0f, slashVfxFps, vfxTint, 32);
+            }
+        }
+
         private bool HasFrames(Sprite[] arr)
         {
             return arr != null && arr.Length > 0 && arr[0] != null;
@@ -135,21 +232,21 @@ namespace MoonpetalValley.Player
             player.Play(sr, frames, fps);
         }
 
-        private IEnumerator SpawnAfterimageBurst(int count, float interval, Color tint)
+        private IEnumerator SpawnAfterimageBurstFrom(SpriteRenderer srcSr, int count, float interval, Color tint)
         {
             for (int i = 0; i < count; i++)
             {
-                SpawnSingleAfterimage(tint);
+                if (srcSr == null) yield break;
+                SpawnSingleAfterimageFrom(srcSr, tint);
                 yield return new WaitForSeconds(interval);
             }
         }
 
-        private void SpawnSingleAfterimage(Color tint)
+        private void SpawnSingleAfterimageFrom(SpriteRenderer srcSr, Color tint)
         {
-            if (spriteAnimator == null) return;
-            Sprite spr = spriteAnimator.GetCurrentSprite();
-            SpriteRenderer srcSr = spriteAnimator.SpriteRendererRef;
-            if (spr == null || srcSr == null) return;
+            if (srcSr == null) return;
+            Sprite spr = srcSr.sprite;
+            if (spr == null) return;
 
             GameObject go = new GameObject("WenAfterimage");
             go.transform.position = srcSr.transform.position;
@@ -166,7 +263,7 @@ namespace MoonpetalValley.Player
             fade.Initialize(sr, 0.19f);
         }
 
-        private void SpawnPetalBurst(Vector2 center, int count)
+        private void SpawnPetalBurst(Vector2 center, int count, Color primaryColor, Color accentColor)
         {
             if (petalSprite == null) return;
             for (int i = 0; i < count; i++)
@@ -184,7 +281,7 @@ namespace MoonpetalValley.Player
                 sr.sprite = petalSprite;
                 sr.sortingLayerName = "WeatherVFX";
                 sr.sortingOrder = 35;
-                sr.color = (i % 3 == 0) ? new Color(1f, 0.94f, 0.72f, 1f) : Color.white;
+                sr.color = (i % 3 == 0) ? accentColor : primaryColor;
 
                 PetalDrift drift = go.AddComponent<PetalDrift>();
                 drift.Initialize(sr, vel, Random.Range(0.36f, 0.52f), Random.Range(-320f, 320f));

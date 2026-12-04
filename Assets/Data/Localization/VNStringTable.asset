@@ -529,3 +529,37 @@ MonoBehaviour:
     vietnameseText: "Gi\xE0y Gi\xF3 \u0110\xEAm"
   - key: item.nightwind_boots.desc
     vietnameseText: "T\u0103ng v\u0129nh vi\u1EC5n +20% t\u1ED1c \u0111\u1ED9 di chuy\u1EC3n tr\xEAn m\u1ECDi b\u1EA3n \u0111\u1ED3."
+  - key: item_silver_mist_shard_name
+    vietnameseText: "M\u1EA3nh B\u1EA1c S\u01B0\u01A1ng"
+  - key: item_silver_mist_shard_desc
+    vietnameseText: "Tinh th\u1EC3 b\u1EA1c \u0111\u1ECDng \xE1nh tr\u0103ng m\u1ECDc trong R\u1EEBng S\u01B0\u01A1ng C\u1ED5. D\xF9ng \u0111\u1EC3 r\xE8n Li\u1EC1m \xC1nh Tr\u0103ng B\u1EA1c."
+  - key: item_silver_moon_sickle_name
+    vietnameseText: "Li\u1EC1m \xC1nh Tr\u0103ng B\u1EA1c"
+  - key: item_silver_moon_sickle_desc
+    vietnameseText: "\u0110\u01B0\u1EE3c \xD4ng Bach t\xF4i t\u1EEB M\u1EA3nh B\u1EA1c S\u01B0\u01A1ng (+55% s\xE1t th\u01B0\u01A1ng, ch\u1EB7t \u0111\u1EE9t \u0111\u01B0\u1EE3c R\u1EC5 S\u01B0\u01A1ng R\u1EEBng B\u1EAFc)."
+  - key: enemy_hollow_echo_name
+    vietnameseText: "B\xF3ng V\u1ECDng"
+  - key: ch4_mist_root_name
+    vietnameseText: "R\u1EC5 S\u01B0\u01A1ng C\u1ED5"
+  - key: ch4_mist_root_locked_hint
+    vietnameseText: "R\u1EC5 S\u01B0\u01A1ng qu\xE1 dai! H\xE3y d\xF9ng Li\u1EC1m \xC1nh Tr\u0103ng B\u1EA1c c\u1EE7a \xD4ng Bach \u0111\u1EC3 ch\u1EB7t \u0111\u1EE9t."
+  - key: ch4_mirror_corridor_name
+    vietnameseText: "H\xE0nh Lang G\u01B0\u01A1ng \u0110\xE1"
+  - key: ch4_relief_1_title
+    vietnameseText: "Ph\xF9 \u0110i\xEAu C\u1ED5 I: Lu\u1EADt C\u1EE7a S\u01B0\u01A1ng"
+  - key: ch4_relief_2_title
+    vietnameseText: "Ph\xF9 \u0110i\xEAu C\u1ED5 II: Lu\u1EADt C\u1EE7a \xC1nh S\xE1ng"
+  - key: ch4_relief_3_title
+    vietnameseText: "Ph\xF9 \u0110i\xEAu C\u1ED5 III: Lu\u1EADt C\u1EE7a H\u1EA1t Gi\u1ED1ng"
+  - key: ch4_relief_4_title
+    vietnameseText: "Ph\xF9 \u0110i\xEAu C\u1ED5 IV: C\xF4 G\xE1i C\u1EA7m H\u1ED9p G\u1ED7"
+  - key: ch4_flashback_title
+    vietnameseText: "H\u1ED3i T\u01B0\u1EDFng: M\u01B0\u1EDDi \u0110\xEAm \u0110\u1EA7u Ti\xEAn"
+  - key: npc_bach_young_name
+    vietnameseText: "Bach Tr\u1EBB"
+  - key: npc_evelyn_young_name
+    vietnameseText: "Evelyn Tr\u1EBB"
+  - key: item_petal_of_memory_name
+    vietnameseText: "C\xE1nh Hoa K\xFD \u1EE8c"
+  - key: item_petal_of_memory_desc
+    vietnameseText: "C\xE1nh hoa th\u1EE9 ba \u0111\u1ECDng l\u1EA1i t\u1EEB nh\u1EEFng l\u1EDDi th\xEC th\u1EA7m c\u1EE7a B\xE0 Ngo\u1EA1i Evelyn v\xE0 k\xFD \u1EE9c th\u1EE9c t\u1EC9nh c\u1EE7a Lumi."

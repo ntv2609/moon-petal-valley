@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 156009071054301776}
   - component: {fileID: 4599850848154455159}
   - component: {fileID: 6987222922873503966}
+  - component: {fileID: 1380596581250644960}
   m_Layer: 0
   m_Name: Echo_GrandmaYoung
   m_TagString: Untagged
@@ -137,3 +138,32 @@ MonoBehaviour:
   idleFps: 4
   actionFps: 7
   ghostTint: {r: 1, g: 0.88, b: 0.62, a: 0.82}
+--- !u!114 &1380596581250644960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2195731342433065001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 051fbba8faf22464b8a5fdbd41d3d120, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Lighting.RealisticObjectShadow
+  category: 5
+  ownerRenderer: {fileID: 156009071054301776}
+  castShadowMaterial: {fileID: 2100000, guid: 3fcd2ab6203dfbb4e904251c8ca8b8af, type: 2}
+  footLocalY: -0.7
+  baseWidth: 0.6
+  spriteHeight: 1.3
+  enableContactAO: 1
+  enableCastShadow: 1
+  contactWidthMultiplier: 1.18
+  contactHeightMultiplier: 0.46
+  contactAlphaMultiplier: 1.05
+  contactOffsetY: 0.01
+  castAlphaMultiplier: 0.96
+  castShearMultiplier: 0.95
+  isFloating: 0
+  floatingGroundOffsetY: -0.42
+  bobbingVisualTransform: {fileID: 0}

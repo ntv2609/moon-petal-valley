@@ -122,10 +122,115 @@ namespace MoonpetalValley.Player
         private bool _cutsceneOverride;
         private int _frameIndex;
         private float _frameTimer;
+        private PlayableCharacterSkinSO _skinOverride;
 
-        public bool HasValidSprites => idleSouth != null && idleSouth.Length > 0 && idleSouth[0] != null;
+        public bool HasValidSprites => (_skinOverride != null && _skinOverride.HasValidSprites) || (idleSouth != null && idleSouth.Length > 0 && idleSouth[0] != null);
+        public bool HasSkinOverride => _skinOverride != null;
         public bool IsCutsceneOverride => _cutsceneOverride;
         public SpriteRenderer SpriteRendererRef => spriteRenderer;
+
+        public void ApplySkinOverride(PlayableCharacterSkinSO skin)
+        {
+            _skinOverride = skin;
+            _frameIndex = 0;
+            _frameTimer = 0f;
+            ApplyCurrentFrame();
+        }
+
+        public void ClearSkinOverride()
+        {
+            _skinOverride = null;
+            _frameIndex = 0;
+            _frameTimer = 0f;
+            ApplyCurrentFrame();
+        }
+
+        /// <summary>
+        /// Sao chép toàn bộ bộ sprite 4 hướng và thông số FPS gốc của Wen sang một WenSpriteAnimator độc lập
+        /// (ví dụ Bóng Vọng Chương 4) để tự diễn hoạt trọn vẹn Idle/Walk/Dash/Combo1/Combo2/Combo3/DashStrike.
+        /// </summary>
+        public void CopyAnimationSetTo(WenSpriteAnimator target, SpriteRenderer targetRenderer)
+        {
+            if (target == null) return;
+
+            target.spriteRenderer = targetRenderer;
+            target._skinOverride = null;
+
+            target.idleSouth = idleSouth;
+            target.idleNorth = idleNorth;
+            target.idleEast = idleEast;
+            target.idleWest = idleWest;
+
+            target.walkSouth = walkSouth;
+            target.walkNorth = walkNorth;
+            target.walkEast = walkEast;
+            target.walkWest = walkWest;
+
+            target.dashSouth = dashSouth;
+            target.dashNorth = dashNorth;
+            target.dashEast = dashEast;
+            target.dashWest = dashWest;
+
+            target.toolSouth = toolSouth;
+            target.toolNorth = toolNorth;
+            target.toolEast = toolEast;
+            target.toolWest = toolWest;
+
+            target.hoeSouth = hoeSouth;
+            target.hoeNorth = hoeNorth;
+            target.hoeEast = hoeEast;
+            target.hoeWest = hoeWest;
+
+            target.waterSouth = waterSouth;
+            target.waterNorth = waterNorth;
+            target.waterEast = waterEast;
+            target.waterWest = waterWest;
+
+            target.hatchetSouth = hatchetSouth;
+            target.hatchetNorth = hatchetNorth;
+            target.hatchetEast = hatchetEast;
+            target.hatchetWest = hatchetWest;
+
+            target.slashSouth = slashSouth;
+            target.slashNorth = slashNorth;
+            target.slashEast = slashEast;
+            target.slashWest = slashWest;
+
+            target.combo2South = combo2South;
+            target.combo2North = combo2North;
+            target.combo2East = combo2East;
+            target.combo2West = combo2West;
+
+            target.combo3South = combo3South;
+            target.combo3North = combo3North;
+            target.combo3East = combo3East;
+            target.combo3West = combo3West;
+
+            target.dashStrikeSouth = dashStrikeSouth;
+            target.dashStrikeNorth = dashStrikeNorth;
+            target.dashStrikeEast = dashStrikeEast;
+            target.dashStrikeWest = dashStrikeWest;
+
+            target.idleFps = idleFps;
+            target.walkFps = walkFps;
+            target.dashFps = dashFps;
+            target.toolFps = toolFps;
+            target.hoeFps = hoeFps;
+            target.waterFps = waterFps;
+            target.hatchetFps = hatchetFps;
+            target.slashFps = slashFps;
+            target.combo2Fps = combo2Fps;
+            target.combo3Fps = combo3Fps;
+            target.dashStrikeFps = dashStrikeFps;
+
+            target._currentAction = AnimAction.Idle;
+            target._isOneShotLocked = false;
+            target._cutsceneOverride = false;
+            target._frameIndex = 0;
+            target._frameTimer = 0f;
+            if (targetRenderer != null) targetRenderer.flipX = false;
+            target.ApplyCurrentFrame();
+        }
 
         public Sprite GetCurrentSprite()
         {
@@ -404,6 +509,18 @@ namespace MoonpetalValley.Player
 
         private Sprite[] GetFrames(AnimAction action, Facing4 dir)
         {
+            if (_skinOverride != null && _skinOverride.HasValidSprites)
+            {
+                int dirIdx = dir switch
+                {
+                    Facing4.North => 1,
+                    Facing4.East => 2,
+                    Facing4.West => 3,
+                    _ => 0
+                };
+                return _skinOverride.GetFrames((int)action, dirIdx);
+            }
+
             return action switch
             {
                 AnimAction.Walk => PickDir(dir, walkSouth, walkNorth, walkEast, walkWest),

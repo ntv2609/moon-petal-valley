@@ -138,10 +138,11 @@ namespace MoonpetalValley.Chapter3
             bool dlg1Done = false;
             var act1Lines = new (string speaker, string body)[]
             {
-                ("Lumi", "Wen ơi! Không khí lạnh buốt quá... Sương mù từ Rừng Phía Bắc đang dâng xuống phía cây cầu!"),
-                ("Linh", "Mình vừa từ đồi Bắc về, màn sương này dày chưa từng thấy suốt nhiều năm nay!"),
-                ("Bà Hana", "Đừng hoảng sợ các cháu! Hãy giữ chặt những ngọn đèn trên tay mình!"),
-                ("Wen", "Lumi, cả bảy món kỷ vật trong túi cháu đang ấm nóng lên... Mọi người ơi, cùng nâng đèn lên nào!")
+                ("Lumi", "Wen ơi... không khí lạnh quá... Đèn ngoài rìa cầu đang tắt dần! Trong rừng phía Bắc... có tiếng ai đang khóc..."),
+                ("Wen", "Lumi?! Cậu vừa ngã quỵ xuống mặt cầu rồi! Ánh sáng trên người cậu đang yếu đi!"),
+                ("Ông Kael", "Không phải quái vật đâu... cả làng đều nghe thấy tiếng khóc vọng ra từ Rừng Phía Bắc rồi!"),
+                ("Bà Hana", "Đừng ai chạy vào nhà trốn nữa! Mọi người mau đứng thành vòng tròn quanh Lumi và nâng đèn lên giữ ấm cho em ấy!"),
+                ("Wen", "Cảm ơn mọi người... Lumi, cố lên nhé, cả làng đang ở ngay cạnh cậu đây!")
             };
             PlayDialogueOrSkip(act1Lines, () => dlg1Done = true);
             while (!dlg1Done) yield return null;
@@ -167,9 +168,9 @@ namespace MoonpetalValley.Chapter3
                 ("Ông Kael", "Nhìn kìa! Hơi ấm từ bảy gian hàng và chiếc Đèn Bão Cổ vừa đẩy lùi cả bức tường sương!"),
                 ("Bà Mara", "Bà Ngoại cháu từng nói: một ngọn đèn soi được bước chân, nhưng mười đôi tay chung lửa thì mở được cả con đường."),
                 ("Ông Bach", "Đêm Chợ Đêm đầu tiên thành công rực rỡ rồi, Wen. Thung lũng này thực sự đã sống lại!"),
-                ("Cậu Bé Toby", "Chị Wen ơi! Phía chân trời Rừng Phía Bắc vừa hé ra một lối mòn phát sáng xanh kìa!"),
-                ("Linh", "Đó là Lối Vào Rừng Phía Bắc... nơi khởi nguồn của sương mù. Khi nào chị Wen sẵn sàng, em sẽ dẫn đường tới Chương 4!"),
-                ("Wen", "Cảm ơn tất cả mọi người! Cuốn Sổ Kỷ Vật này sẽ theo cháu tới tận Rừng Phía Bắc.")
+                ("Lumi", "Ưm... em đỡ rồi... Hơi ấm từ vòng tròn của mọi người đã giữ em lại."),
+                ("Linh", "Chị Wen nhìn kìa! Chấm sáng trong Rừng Phía Bắc sắp tắt hẳn rồi... em sẽ dẫn đường, ngày mai chúng ta tiến vào đó ngay!"),
+                ("Wen", "Cảm ơn tất cả mọi người! Cuốn Sổ Kỷ Vật này sẽ theo cháu và Lumi tới tận Rừng Phía Bắc.")
             };
             PlayDialogueOrSkip(act2Lines, () => dlg2Done = true);
             while (!dlg2Done) yield return null;

@@ -123,7 +123,14 @@ namespace MoonpetalValley.Player
         {
             if (GameRoot.Instance == null || GameRoot.Instance.Inventory == null) return false;
             var slot = GameRoot.Instance.Inventory.GetSelectedSlot();
-            return slot != null && !slot.IsEmpty && (slot.item.itemID == "item_moon_sickle" || slot.item.itemID == "item_moon_sickle_lv2");
+            return slot != null && !slot.IsEmpty && (slot.item.itemID == "item_moon_sickle" || slot.item.itemID == "item_moon_sickle_lv2" || slot.item.itemID == "item_silver_moon_sickle");
+        }
+
+        public bool IsHoldingSilverMoonSickle()
+        {
+            if (GameRoot.Instance == null || GameRoot.Instance.Inventory == null) return false;
+            var slot = GameRoot.Instance.Inventory.GetSelectedSlot();
+            return slot != null && !slot.IsEmpty && slot.item.itemID == "item_silver_moon_sickle";
         }
 
         private void ExecuteNextComboAction()

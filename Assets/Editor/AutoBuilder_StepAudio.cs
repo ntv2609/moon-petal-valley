@@ -41,11 +41,12 @@ namespace MoonpetalValley.EditorTools
             new ManifestRow { id="T07", fileStem="MV_Music_T07_RiverDay", folder="Assets/Audio/Music/Ch2", context=MusicContext.Zone_River_Day, priority=20, playMode=TrackPlayMode.CrossfadeSelf, restMin=8f, restMax=16f, dormant=true, notes="Ch2 Riverbank day" },
             new ManifestRow { id="T08", fileStem="MV_Music_T08_LanternRelay", folder="Assets/Audio/Music/Ch2", context=MusicContext.Set_LanternRelay, priority=100, playMode=TrackPlayMode.CrossfadeSelf, dormant=true, notes="Ch2 Lantern Relay" },
             new ManifestRow { id="T09", fileStem="MV_Music_T09_NightMarket", folder="Assets/Audio/Music/Ch3", context=MusicContext.Set_NightMarket, priority=100, playMode=TrackPlayMode.CrossfadeSelf, dormant=true, notes="Ch3 Night Market" },
-            new ManifestRow { id="T10", fileStem="MV_Music_T10_NorthForest", folder="Assets/Audio/Music/Ch4", context=MusicContext.Zone_NorthForest, priority=30, playMode=TrackPlayMode.CrossfadeSelf, restMin=10f, restMax=18f, dormant=true, notes="Ch4 North Forest" },
-            new ManifestRow { id="T11", fileStem="MV_Music_T11_Flashback", folder="Assets/Audio/Music/Ch4", context=MusicContext.Flashback_Memory, priority=100, playMode=TrackPlayMode.CrossfadeSelf, dormant=true, notes="Ch4 Flashback" },
+            new ManifestRow { id="T10", fileStem="MV_Music_T10_NorthForest", folder="Assets/Audio/Music/Ch4", context=MusicContext.Zone_NorthForest, priority=30, playMode=TrackPlayMode.CrossfadeSelf, restMin=10f, restMax=18f, dormant=false, notes="Ch4 North Forest" },
+            new ManifestRow { id="T11", fileStem="MV_Music_T11_Flashback", folder="Assets/Audio/Music/Ch4", context=MusicContext.Flashback_Memory, priority=100, playMode=TrackPlayMode.CrossfadeSelf, dormant=false, notes="Ch4 Flashback" },
             new ManifestRow { id="T12", fileStem="MV_Music_T12_BossMistWarden", folder="Assets/Audio/Music/Ch5", context=MusicContext.Boss_MistWarden, priority=100, playMode=TrackPlayMode.CrossfadeSelf, dormant=true, notes="Ch5 Boss" },
             new ManifestRow { id="T13", fileStem="MV_Music_T13_TheChair", folder="Assets/Audio/Music/Ch5", context=MusicContext.Scene_TheChair, priority=100, playMode=TrackPlayMode.Once, dormant=true, notes="Ch5 The Chair" },
-            new ManifestRow { id="T14", fileStem="MV_Music_T14_Ending", folder="Assets/Audio/Music/Ch5", context=MusicContext.Ending, priority=100, playMode=TrackPlayMode.Once, dormant=true, notes="Ch5 Ending" }
+            new ManifestRow { id="T14", fileStem="MV_Music_T14_Ending", folder="Assets/Audio/Music/Ch5", context=MusicContext.Ending, priority=100, playMode=TrackPlayMode.Once, dormant=true, notes="Ch5 Ending" },
+            new ManifestRow { id="T15", fileStem="MV_Music_T15_BossHollowEcho", folder="Assets/Audio/Music/Ch4", context=MusicContext.Boss_HollowEcho, priority=95, playMode=TrackPlayMode.CrossfadeSelf, dormant=false, notes="Ch4 Boss Hollow Echo Wen (Mirror Fortress)" }
         };
 
         [MenuItem("Moonpetal/Audio/Run All", false, 10)]

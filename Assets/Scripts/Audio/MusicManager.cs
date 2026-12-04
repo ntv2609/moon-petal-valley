@@ -8,6 +8,7 @@ namespace MoonpetalValley.Audio
     public class MusicManager : MonoBehaviour
     {
         private const string RES_ROOT = "Moonpetal/Audio/";
+        private const float BGM_HEADROOM_SCALE = 0.48f;
 
         private struct ContextEntry
         {
@@ -32,11 +33,21 @@ namespace MoonpetalValley.Audio
         private int _nextSeq = 1;
         private MusicContext _activeContext = MusicContext.None;
         private MusicTrackSO _activeTrack;
-        private float _deckAWeight, _deckBWeight, _deckATargetWeight, _deckBTargetWeight;
-        private float _fadeSpeed = 1f, _currentDuck = 1f;
-        private bool _isResting, _selfXfadeScheduled, _stingerActive;
-        private float _restEndTime, _selfXfadeDuration, _stingerElapsed;
-        private double _selfXfadeDspStart;
+
+        private MusicTrackSO _pendingTrack;
+        private MusicContext _pendingContext = MusicContext.None;
+        private bool _hasPendingSwitch;
+
+        private float _activeWeight;
+        private float _targetWeight;
+        private float _fadeSpeed = 2.0f;
+        private float _currentDuck = 1f;
+
+        private bool _isResting;
+        private float _restEndTime;
+
+        private bool _stingerActive;
+        private float _stingerElapsed;
         private MusicTrackSO _activeStingerTrack;
         private float _stingerFadeStart = -1f, _stingerFadeDur = 0.5f, _lastStingerUnscaledTime = -99f;
 
@@ -105,6 +116,21 @@ namespace MoonpetalValley.Audio
             _deckA = CreateAudioSource("BGM_DeckA");
             _deckB = CreateAudioSource("BGM_DeckB");
             _stingerSource = CreateAudioSource("Stinger_Channel");
+            SilenceAnyLegacyBgmSources();
+        }
+
+        private void SilenceAnyLegacyBgmSources()
+        {
+            if (GameRoot.Instance == null || GameRoot.Instance.Audio == null) return;
+            AudioSource[] sources = GameRoot.Instance.Audio.GetComponentsInChildren<AudioSource>(true);
+            for (int i = 0; i < sources.Length; i++)
+            {
+                AudioSource s = sources[i];
+                if (s != null && s.loop && s.isPlaying)
+                {
+                    s.Stop();
+                }
+            }
         }
 
         private AudioSource CreateAudioSource(string childName)
@@ -179,7 +205,7 @@ namespace MoonpetalValley.Audio
             _stingerElapsed = 0f;
             _stingerFadeStart = -1f;
             _stingerFadeDur = Mathf.Max(0.15f, track.fadeOutSeconds);
-            SetDucking("stinger", _rules != null ? _rules.stingerDuckFactor : 0.30f);
+            SetDucking("stinger", 0.15f);
 
             _stingerSource.Stop();
             _stingerSource.clip = track.clip;
@@ -214,34 +240,90 @@ namespace MoonpetalValley.Audio
             if (bestContext == MusicContext.None) { FadeOutAll(); return; }
             MusicTrackSO target = _library.GetTrackForContext(bestContext);
             if (target == null || target.clip == null) { WarnMissingOnce("Context_" + bestContext); return; }
-            if (_activeTrack == target && GetActiveDeck().isPlaying && !_isResting) return;
-            SwitchToTrack(target, bestContext);
+
+            if (_stingerActive && (bestContext == MusicContext.Boss_HollowEcho
+                || bestContext == MusicContext.Boss_MistWarden
+                || bestContext == MusicContext.Cutscene_Opening
+                || bestContext == MusicContext.Title))
+            {
+                if (_stingerSource != null && _stingerSource.isPlaying) _stingerSource.Stop();
+                FinishStinger();
+            }
+
+            if (_activeTrack == target && !_hasPendingSwitch && GetActiveDeck().isPlaying && !_isResting) return;
+            RequestTrackSwitch(target, bestContext);
         }
 
         private void FadeOutAll()
         {
-            _activeTrack = null; _isResting = false; _selfXfadeScheduled = false;
-            _deckATargetWeight = 0f; _deckBTargetWeight = 0f;
-            _fadeSpeed = 1f / Mathf.Max(0.1f, _rules != null ? _rules.defaultCrossfadeSeconds : 1.5f);
+            _hasPendingSwitch = false;
+            _pendingTrack = null;
+            _pendingContext = MusicContext.None;
+            _isResting = false;
+            _targetWeight = 0f;
+            _fadeSpeed = 1f / 0.45f;
+            StopInactiveDeckImmediately();
         }
 
-        private void SwitchToTrack(MusicTrackSO track, MusicContext ctx)
+        private void RequestTrackSwitch(MusicTrackSO track, MusicContext ctx)
         {
-            _activeTrack = track; _isResting = false; _selfXfadeScheduled = false;
-            _usingDeckA = !_usingDeckA;
-            AudioSource incoming = GetActiveDeck();
-            incoming.Stop();
-            incoming.clip = track.clip;
-            incoming.time = 0f;
-            incoming.loop = (ctx == MusicContext.Title) || (track.playMode == TrackPlayMode.Loop);
-            incoming.Play();
+            StopInactiveDeckImmediately();
+            _isResting = false;
 
-            if (_usingDeckA) { _deckAWeight = 0f; _deckATargetWeight = 1f; _deckBTargetWeight = 0f; }
-            else { _deckBWeight = 0f; _deckBTargetWeight = 1f; _deckATargetWeight = 0f; }
+            AudioSource cur = GetActiveDeck();
+            bool curAudible = cur != null && cur.isPlaying && _activeWeight > 0.02f;
+            if (curAudible && _activeTrack != track)
+            {
+                _pendingTrack = track;
+                _pendingContext = ctx;
+                _hasPendingSwitch = true;
+                _targetWeight = 0f;
+                _fadeSpeed = 1f / 0.40f;
+                return;
+            }
 
-            float dur = track.fadeInSeconds > 0.05f ? track.fadeInSeconds : (_rules != null ? _rules.defaultCrossfadeSeconds : 1.5f);
-            _fadeSpeed = 1f / Mathf.Max(0.1f, dur);
+            StartTrackImmediately(track, ctx);
+        }
+
+        private void StartTrackImmediately(MusicTrackSO track, MusicContext ctx)
+        {
+            _hasPendingSwitch = false;
+            _pendingTrack = null;
+            _pendingContext = MusicContext.None;
+            _activeTrack = track;
+            _isResting = false;
+
+            if (_deckA != null && _deckA.isPlaying) _deckA.Stop();
+            if (_deckB != null && _deckB.isPlaying) _deckB.Stop();
+
+            AudioSource active = GetActiveDeck();
+            bool hasAmbientRest = track.playMode == TrackPlayMode.CrossfadeSelf && track.ambientRestMaxSeconds > 0.05f;
+            bool shouldLoop = (ctx == MusicContext.Title)
+                || (track.playMode == TrackPlayMode.Loop)
+                || (track.playMode == TrackPlayMode.CrossfadeSelf && !hasAmbientRest);
+
+            active.clip = track.clip;
+            active.time = 0f;
+            active.loop = shouldLoop;
+            active.volume = 0f;
+            active.Play();
+
+            _activeWeight = 0f;
+            _targetWeight = 1f;
+            float fadeIn = Mathf.Clamp(track.fadeInSeconds > 0.05f ? track.fadeInSeconds : 0.65f, 0.25f, 1.2f);
+            _fadeSpeed = 1f / fadeIn;
+
             if (_settings != null && _settings.verboseLogging) Debug.Log("[MV][Audio] Track -> " + track.trackId + " (" + ctx + ")");
+        }
+
+        private void StopInactiveDeckImmediately()
+        {
+            AudioSource inactive = GetInactiveDeck();
+            if (inactive != null)
+            {
+                if (inactive.isPlaying) inactive.Stop();
+                inactive.volume = 0f;
+            }
         }
 
         private AudioSource GetActiveDeck() => _usingDeckA ? _deckA : _deckB;
@@ -253,11 +335,12 @@ namespace MoonpetalValley.Audio
             float dt = Time.unscaledDeltaTime;
             bool audioMgrMuted = GameRoot.Instance != null && GameRoot.Instance.Audio != null && GameRoot.Instance.Audio.IsMuted;
             EffectiveMuted = GameSettingsManager.IsMuted || audioMgrMuted;
-            EffectiveMasterScale = Mathf.Max(0f, _settings.masterVolume) * Mathf.Clamp01(GameSettingsManager.BgmVolume);
+            EffectiveMasterScale = Mathf.Max(0f, _settings.masterVolume) * Mathf.Clamp01(GameSettingsManager.BgmVolume) * BGM_HEADROOM_SCALE;
 
+            SilenceAnyLegacyBgmSources();
             UpdateDucking(dt);
-            UpdateCrossfadeWeights(dt);
-            UpdateSelfCrossfadeOrRest();
+            UpdateSingleTrackFade(dt);
+            UpdateAmbientRest();
             UpdateStinger(dt);
             ApplyVolumesToSources();
         }
@@ -273,71 +356,54 @@ namespace MoonpetalValley.Audio
             _currentDuck = Mathf.MoveTowards(_currentDuck, targetDuck, (1f / Mathf.Max(0.05f, trans)) * dt);
         }
 
-        private void UpdateCrossfadeWeights(float dt)
+        private void UpdateSingleTrackFade(float dt)
         {
-            if (_selfXfadeScheduled)
+            StopInactiveDeckImmediately();
+            _activeWeight = Mathf.MoveTowards(_activeWeight, _targetWeight, _fadeSpeed * dt);
+
+            if (_activeWeight <= 0.001f && _targetWeight <= 0f)
             {
-                double now = AudioSettings.dspTime;
-                if (now >= _selfXfadeDspStart)
+                AudioSource cur = GetActiveDeck();
+                if (cur != null && cur.isPlaying) cur.Stop();
+
+                if (_hasPendingSwitch && _pendingTrack != null)
                 {
-                    float t = Mathf.Clamp01((float)((now - _selfXfadeDspStart) / Mathf.Max(0.1f, _selfXfadeDuration)));
-                    _deckAWeight = _usingDeckA ? t : (1f - t);
-                    _deckBWeight = _usingDeckA ? (1f - t) : t;
-                    if (t >= 1f)
-                    {
-                        _selfXfadeScheduled = false;
-                        _deckATargetWeight = _usingDeckA ? 1f : 0f;
-                        _deckBTargetWeight = _usingDeckA ? 0f : 1f;
-                        AudioSource oldDeck = GetInactiveDeck();
-                        if (oldDeck != null && oldDeck.isPlaying) oldDeck.Stop();
-                    }
+                    StartTrackImmediately(_pendingTrack, _pendingContext);
+                }
+                else if (_activeContext == MusicContext.None)
+                {
+                    _activeTrack = null;
+                }
+            }
+        }
+
+        private void UpdateAmbientRest()
+        {
+            if (_hasPendingSwitch || _activeTrack == null || _activeTrack.clip == null) return;
+            if (_activeTrack.playMode != TrackPlayMode.CrossfadeSelf || _activeTrack.ambientRestMaxSeconds <= 0.05f) return;
+
+            if (_isResting)
+            {
+                if (Time.unscaledTime >= _restEndTime)
+                {
+                    _isResting = false;
+                    StartTrackImmediately(_activeTrack, _activeContext);
                 }
                 return;
             }
-            _deckAWeight = Mathf.MoveTowards(_deckAWeight, _deckATargetWeight, _fadeSpeed * dt);
-            _deckBWeight = Mathf.MoveTowards(_deckBWeight, _deckBTargetWeight, _fadeSpeed * dt);
-            if (_deckAWeight <= 0.001f && _deckATargetWeight <= 0f && _deckA != null && _deckA.isPlaying) _deckA.Stop();
-            if (_deckBWeight <= 0.001f && _deckBTargetWeight <= 0f && _deckB != null && _deckB.isPlaying) _deckB.Stop();
-        }
-
-        private void UpdateSelfCrossfadeOrRest()
-        {
-            if (_activeTrack == null || _activeTrack.clip == null || _activeTrack.playMode != TrackPlayMode.CrossfadeSelf) return;
-            if (_isResting)
-            {
-                if (Time.unscaledTime >= _restEndTime) { _isResting = false; SwitchToTrack(_activeTrack, _activeContext); }
-                return;
-            }
-            if (_selfXfadeScheduled) return;
 
             AudioSource cur = GetActiveDeck();
             if (cur == null || !cur.isPlaying || cur.clip == null) return;
             float rem = cur.clip.length - cur.time;
-
-            if (_activeTrack.ambientRestMaxSeconds > 0.05f)
+            float fadeOut = Mathf.Clamp(_activeTrack.fadeOutSeconds, 0.5f, 2.0f);
+            if (rem <= fadeOut)
             {
-                float fadeOut = Mathf.Max(0.5f, _activeTrack.fadeOutSeconds);
-                if (rem <= fadeOut)
-                {
-                    _isResting = true;
-                    float minR = Mathf.Max(0f, _activeTrack.ambientRestMinSeconds);
-                    float maxR = Mathf.Max(minR, _activeTrack.ambientRestMaxSeconds);
-                    _restEndTime = Time.unscaledTime + fadeOut + UnityEngine.Random.Range(minR, maxR);
-                    _deckATargetWeight = 0f; _deckBTargetWeight = 0f; _fadeSpeed = 1f / fadeOut;
-                }
-            }
-            else
-            {
-                float xfade = Mathf.Clamp(_activeTrack.selfCrossfadeSeconds, 0.5f, Mathf.Max(0.5f, cur.clip.length * 0.4f));
-                if (rem <= xfade + 0.15f)
-                {
-                    double startDsp = AudioSettings.dspTime + Math.Max(0.05, rem - xfade);
-                    _usingDeckA = !_usingDeckA;
-                    AudioSource nextDeck = GetActiveDeck();
-                    nextDeck.Stop(); nextDeck.clip = _activeTrack.clip; nextDeck.time = 0f; nextDeck.loop = false; nextDeck.volume = 0f;
-                    nextDeck.PlayScheduled(startDsp);
-                    _selfXfadeScheduled = true; _selfXfadeDspStart = startDsp; _selfXfadeDuration = xfade;
-                }
+                _isResting = true;
+                float minR = Mathf.Max(0f, _activeTrack.ambientRestMinSeconds);
+                float maxR = Mathf.Max(minR, _activeTrack.ambientRestMaxSeconds);
+                _restEndTime = Time.unscaledTime + fadeOut + UnityEngine.Random.Range(minR, maxR);
+                _targetWeight = 0f;
+                _fadeSpeed = 1f / fadeOut;
             }
         }
 
@@ -366,14 +432,17 @@ namespace MoonpetalValley.Audio
         {
             float baseVol = _activeTrack != null ? _activeTrack.baseVolume : 0.85f;
             float bgmScale = baseVol * EffectiveMasterScale * _currentDuck;
-            if (_deckA != null) { _deckA.mute = EffectiveMuted; _deckA.volume = Mathf.Clamp01(bgmScale * _deckAWeight); }
-            if (_deckB != null) { _deckB.mute = EffectiveMuted; _deckB.volume = Mathf.Clamp01(bgmScale * _deckBWeight); }
+            AudioSource active = GetActiveDeck();
+            AudioSource inactive = GetInactiveDeck();
+            if (active != null) { active.mute = EffectiveMuted; active.volume = Mathf.Clamp01(bgmScale * _activeWeight); }
+            if (inactive != null) { inactive.mute = EffectiveMuted; inactive.volume = 0f; }
+
             if (_stingerSource != null)
             {
                 _stingerSource.mute = EffectiveMuted;
                 float stBase = _activeStingerTrack != null ? _activeStingerTrack.baseVolume : 0.9f;
                 float fadeF = _stingerFadeStart >= 0f ? 1f - Mathf.Clamp01((_stingerElapsed - _stingerFadeStart) / Mathf.Max(0.1f, _stingerFadeDur)) : 1f;
-                _stingerSource.volume = Mathf.Clamp01(stBase * EffectiveMasterScale * fadeF);
+                _stingerSource.volume = Mathf.Clamp01(stBase * Mathf.Clamp01(GameSettingsManager.SfxVolume) * 0.72f * fadeF);
             }
         }
 

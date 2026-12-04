@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 2491345527684397601}
   - component: {fileID: 572211919597940396}
   - component: {fileID: 3532116402165436116}
+  - component: {fileID: 6389077451041414537}
+  - component: {fileID: 7421341156969773573}
   m_Layer: 11
   m_Name: Actor_StormLantern
   m_TagString: Interactable
@@ -185,3 +187,63 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b0c0c468e538bb24da8ccd13e1215aff, type: 3}
   brokenFps: 3
   litFps: 6
+--- !u!114 &6389077451041414537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7426126886302625993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 051fbba8faf22464b8a5fdbd41d3d120, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Lighting.RealisticObjectShadow
+  category: 11
+  ownerRenderer: {fileID: 9000345513081232419}
+  castShadowMaterial: {fileID: 2100000, guid: 3fcd2ab6203dfbb4e904251c8ca8b8af, type: 2}
+  footLocalY: -0.5833333
+  baseWidth: 0.6666667
+  spriteHeight: 1.125
+  enableContactAO: 1
+  enableCastShadow: 1
+  contactWidthMultiplier: 1.35
+  contactHeightMultiplier: 0.55
+  contactAlphaMultiplier: 1
+  contactOffsetY: 0.01
+  castAlphaMultiplier: 0.92
+  castShearMultiplier: 1
+  isFloating: 0
+  floatingGroundOffsetY: -0.42
+  bobbingVisualTransform: {fileID: 0}
+--- !u!114 &7421341156969773573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7426126886302625993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b448da156fe846d46be6c87da2dc2a32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Lighting.MoonpetalPointLight2D
+  preset: 10
+  activationMode: 1
+  localOffset: {x: 0, y: 0.25}
+  outerColor: {r: 0.56, g: 0.88, b: 0.98, a: 1}
+  coreColor: {r: 0.86, g: 0.96, b: 1, a: 1}
+  radius: 4
+  dayIntensity: 0.12
+  nightIntensity: 0.48
+  falloffPower: 2.6
+  coreBoost: 0.22
+  enableGroundPool: 1
+  groundPoolOffset: {x: 0, y: -0.6}
+  groundPoolScale: {x: 3.4, y: 1.7}
+  groundPoolStrength: 0.4
+  flickerSpeed: 2.4
+  flickerAmount: 0.06
+  radiusPulseAmount: 0.03
+  visibilityOwner: {fileID: 9000345513081232419}
+  sharedLightMaterial: {fileID: 2100000, guid: 3183b26324f0d53438611c2511381370, type: 2}

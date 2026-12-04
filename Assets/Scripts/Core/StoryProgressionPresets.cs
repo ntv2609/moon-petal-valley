@@ -3,6 +3,7 @@ using MoonpetalValley.Combat;
 using MoonpetalValley.Farming;
 using MoonpetalValley.Chapter2;
 using MoonpetalValley.Chapter3;
+using MoonpetalValley.Chapter4;
 
 namespace MoonpetalValley.Core
 {
@@ -77,6 +78,8 @@ namespace MoonpetalValley.Core
             f.SetFlag("flag_nv1_completed", false);
             ClearAllChapter2State();
             ClearAllChapter3State();
+            ClearAllChapter4State();
+            ClearAllChapter4State();
         }
 
         public static void ApplyChapter1PreClimax()
@@ -165,6 +168,49 @@ namespace MoonpetalValley.Core
             {
                 Chapter3StateManager.Instance.DebugResetRuntimeState(prepStartDay, craftedCount, 0f, true);
                 Chapter3StateManager.Instance.SyncFromFlagsAndDay();
+            }
+        }
+
+
+        private static readonly string[] Chapter4ProgressionFlags =
+        {
+            Chapter4StateManager.FlagCh4Started,
+            Chapter4StateManager.FlagCh4MetLinhForest,
+            Chapter4StateManager.FlagCh4SilverSickleForged,
+            Chapter4StateManager.FlagCh4Relief1Read,
+            Chapter4StateManager.FlagCh4Relief2Read,
+            Chapter4StateManager.FlagCh4Relief3Read,
+            Chapter4StateManager.FlagCh4MirrorCorridorSolved,
+            Chapter4StateManager.FlagCh4Relief4Read,
+            Chapter4StateManager.FlagCh4FlashbackDone,
+            Chapter4StateManager.FlagCh4LumiAwakened,
+            Chapter4StateManager.FlagCh4Completed,
+            "flag_ch4_thorn_nest_cleared",
+            "flag_ch4_mist_root_center_cut",
+            "flag_ch4_mist_roots_cleared",
+            "flag_ch4_hollow_echo_tip_shown",
+            "flag_ch4_shard_node_0",
+            "flag_ch4_shard_node_1",
+            "flag_ch4_shard_node_2",
+            "flag_ch4_shard_node_3",
+            "flag_ch4_shard_node_4",
+            "flag_ch4_zone_1_cleared",
+            "flag_ch4_zone_2_cleared",
+            "flag_ch4_zone_3_cleared",
+            "flag_ch4_zone_4_cleared"
+        };
+
+        public static void ClearAllChapter4State()
+        {
+            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
+            StoryFlagManager f = GameRoot.Instance.Flags;
+            for (int i = 0; i < Chapter4ProgressionFlags.Length; i++)
+                f.SetFlag(Chapter4ProgressionFlags[i], false);
+
+            if (Chapter4StateManager.Instance != null)
+            {
+                Chapter4StateManager.Instance.ResetForNewGame();
+                Chapter4StateManager.Instance.SyncFromFlags();
             }
         }
 
