@@ -16,15 +16,15 @@ MonoBehaviour:
   isStinger: 0
   context: 14
   stingerType: 0
-  clip: {fileID: 0}
-  priority: 100
-  playMode: 0
-  baseVolume: 0.85
+  clip: {fileID: 8300000, guid: 2cc0354b148f66d4a9c9fc4e583506c4, type: 3}
+  priority: 115
+  playMode: 2
+  baseVolume: 0.88
   fadeInSeconds: 1.5
   fadeOutSeconds: 1.5
   selfCrossfadeSeconds: 3
   ambientRestMinSeconds: 0
   ambientRestMaxSeconds: 0
   maxPlaySeconds: 0
-  isDormant: 1
+  isDormant: 0
   notes: Ch5 The Chair

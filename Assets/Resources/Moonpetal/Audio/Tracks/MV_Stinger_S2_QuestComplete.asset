@@ -20,11 +20,11 @@ MonoBehaviour:
   priority: 0
   playMode: 0
   baseVolume: 0.85
-  fadeInSeconds: 1.5
-  fadeOutSeconds: 1.2
+  fadeInSeconds: 0.02
+  fadeOutSeconds: 0.4
   selfCrossfadeSeconds: 3
   ambientRestMinSeconds: 0
   ambientRestMaxSeconds: 0
-  maxPlaySeconds: 6
+  maxPlaySeconds: 0
   isDormant: 0
-  notes: Milestone quest flags
+  notes: Crisp warm brass & bell quest resolution

@@ -59,7 +59,8 @@ namespace MoonpetalValley.Core
             return sceneName == "MoonpetalValley_MVP" ||
                    sceneName == "Riverbank_Chapter2" ||
                    sceneName == "WestSwamp_Chapter2" ||
-                   sceneName == "NorthForest_Chapter4";
+                   sceneName == "NorthForest_Chapter4" ||
+                   sceneName == "MistPeak_Chapter5";
         }
 
         public string GetSavedSceneName()

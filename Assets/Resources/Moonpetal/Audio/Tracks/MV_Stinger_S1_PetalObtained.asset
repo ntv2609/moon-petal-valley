@@ -19,12 +19,12 @@ MonoBehaviour:
   clip: {fileID: 8300000, guid: 8d4da613e3d188b4baa7134670f08374, type: 3}
   priority: 0
   playMode: 0
-  baseVolume: 0.85
-  fadeInSeconds: 1.5
-  fadeOutSeconds: 1.2
+  baseVolume: 0.88
+  fadeInSeconds: 0.02
+  fadeOutSeconds: 0.45
   selfCrossfadeSeconds: 3
   ambientRestMinSeconds: 0
   ambientRestMaxSeconds: 0
-  maxPlaySeconds: 6
+  maxPlaySeconds: 0
   isDormant: 0
-  notes: Petal flag or item gain
+  notes: Ethereal moon-harp & crystal celesta Lydian arpeggio

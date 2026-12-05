@@ -191422,6 +191422,9 @@ MonoBehaviour:
   - id: Spawn_PetrifiedClearing
     displayName: Bai Trong Cay Anh Trang Hoa Da
     position: {x: 0, y: 16.5}
+  - id: Spawn_Ch5MistPeakReturn
+    displayName: Cong Dinh Suong Mu (Rung Bac)
+    position: {x: 3.6, y: 18.4}
 --- !u!4 &1519380891
 Transform:
   m_ObjectHideFlags: 0

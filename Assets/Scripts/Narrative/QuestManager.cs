@@ -45,13 +45,15 @@ namespace MoonpetalValley.Narrative
             StoryFlagManager f = GameRoot.Instance.Flags;
             InventoryManager inv = GameRoot.Instance.Inventory;
 
-            string text = f.HasFlag("flag_ch3_completed")
+            string text = f.HasFlag("flag_ch4_completed")
+                ? ComputeChapter5Objective(f, inv)
+                : (f.HasFlag("flag_ch3_completed")
                 ? ComputeChapter4Objective(f, inv)
                 : (f.HasFlag("flag_ch2_completed")
                     ? ComputeChapter3Objective(f, inv)
                     : (f.HasFlag("flag_nv1_completed")
                         ? ComputeChapter2Objective(f, inv)
-                        : ComputeChapter1Objective(f, inv)));
+                        : ComputeChapter1Objective(f, inv))));
 
             CurrentObjectiveSummary = text;
             OnObjectiveTextChanged?.Invoke(CurrentObjectiveSummary);
@@ -310,5 +312,43 @@ namespace MoonpetalValley.Narrative
         {
             RecomputeObjective();
         }
-    }
+    
+        private static string ComputeChapter5Objective(StoryFlagManager f, InventoryManager inv)
+        {
+            if (f.HasFlag("flag_ch5_completed"))
+            {
+                return "<b>HOÀN THÀNH: Lễ Trao Hạt Mùa Xuân Mới</b>\n- Cây Ánh Trăng đã hồi sinh! Tự do dạo quanh Thung Lũng hoặc chọn người ngồi cạnh mới";
+            }
+            if (f.HasFlag("flag_ch5_petal_shared"))
+            {
+                return "<b>KẾT THÚC: Lễ Trao Hạt Mùa Xuân Mới</b>\n- Đặt 4 Cánh Hoa vào hốc Cây Ánh Trăng [E]";
+            }
+            if (f.HasFlag("flag_ch5_chair_seated"))
+            {
+                return "<b>CHƯƠNG 5: Mười Đôi Tay</b>\n- Tiến tới Bồn Hoa Cội Nguồn [E] để gieo hạt đánh thức Cánh Hoa Sẻ Chia";
+            }
+            if (f.HasFlag("flag_ch5_boss_phase2_cleared"))
+            {
+                return "<b>CHƯƠNG 5: Chiếc Ghế Đá Hai Chỗ</b>\n- Giữ [Q] để cất Liềm Ánh Trăng, sau đó ngồi xuống ghế đá [E]";
+            }
+            if (f.HasFlag("flag_ch5_boss_phase1_cleared"))
+            {
+                return "<b>CHƯƠNG 5: Pha II - Vỡ Giáp</b>\n- Xoa dịu 3 mảnh Dư Âm cô độc [E] và đánh tan lớp sương của Mist Warden";
+            }
+            if (f.HasFlag("flag_ch5_allies_arrived"))
+            {
+                return "<b>CHƯƠNG 5: Pha I - Đồng Minh Giữ Gương</b>\n- Lái đủ 3 tia ánh trăng từ 3 Gương Đá [E] để phá Giáp Rễ";
+            }
+            if (f.HasFlag("flag_ch5_solo_intro_done"))
+            {
+                return "<b>CHƯƠNG 5: Gốc Rễ</b>\n- Tiến vào Tàn Tích Rừng Bắc đối đầu Mist Warden & thử xoay 3 Gương Đá [E]";
+            }
+            if (f.HasFlag("flag_ch5_started"))
+            {
+                return "<b>CHƯƠNG 5: Đỉnh Sương Mù</b>\n- Lắng nghe Lumi và tiến lên phía Bắc Tàn Tích Gốc Rễ";
+            }
+            return "<b>CHƯƠNG 5: Đỉnh Sương Mù</b>\n- Qua Cổng Bắc Rừng Thì Thầm để lên Đỉnh Sương Mù";
+        }
+
+}
 }

@@ -108,10 +108,13 @@ namespace MoonpetalValley.Player
                 return;
             }
 
-            // 0b. An/uong truc tiep Consumable dang cam tren Hotbar
-            if (item.category == ItemCategory.Consumable && PlayerCombatBuffController.Instance != null)
+            // 0b. An/uong truc tiep Consumable dang cam tren Hotbar (diem xu ly duy nhat)
+            if (item.category == ItemCategory.Consumable)
             {
-                if (PlayerCombatBuffController.Instance.ConsumeItemById(item.itemID))
+                bool used = PlayerCombatBuffController.Instance != null
+                    ? PlayerCombatBuffController.Instance.ConsumeItemById(item.itemID)
+                    : GameRoot.Instance.Inventory.UseSelectedConsumable();
+                if (used)
                     _cooldownTimer = 0.35f;
                 return;
             }

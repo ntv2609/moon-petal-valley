@@ -20,6 +20,10 @@ namespace MoonpetalValley.Player
         private float _dashCooldownTimer;
         private float _sinceDashEndedTimer = 99f;
         private int _dashSequenceId;
+        private float _rootBindTimer;
+        private float _knockbackTimer;
+        private float _knockbackDuration;
+        private Vector2 _knockbackVelocity;
         private float _invulnerableTimer;
         private float _slowTimer;
         private float _walkBobPhase;
@@ -34,6 +38,7 @@ namespace MoonpetalValley.Player
         public bool IsLunging => _lungeTimer > 0f;
         public bool IsInvulnerable => _invulnerableTimer > 0f;
         public int DashSequenceId => _dashSequenceId;
+        public bool IsRootBound => _rootBindTimer > 0f;
         public string SaveKey => "player_position";
 
         public bool IsInDashStrikeWindow(float graceWindow)
@@ -62,6 +67,8 @@ namespace MoonpetalValley.Player
             if (_dashCooldownTimer > 0f) _dashCooldownTimer -= Time.deltaTime;
             if (_invulnerableTimer > 0f) _invulnerableTimer -= Time.deltaTime;
             if (_slowTimer > 0f) _slowTimer -= Time.deltaTime;
+            if (_rootBindTimer > 0f) _rootBindTimer -= Time.deltaTime;
+            if (_knockbackTimer > 0f) _knockbackTimer -= Time.deltaTime;
             if (_lungeTimer > 0f) _lungeTimer -= Time.deltaTime;
 
             bool gameplayActive = GameRoot.Instance == null || GameRoot.Instance.State == null || GameRoot.Instance.State.IsGameplayActive;
@@ -111,7 +118,16 @@ namespace MoonpetalValley.Player
             float dashSpeed = statsConfig != null ? statsConfig.dashSpeed : 11.5f;
             float slowMult = statsConfig != null ? statsConfig.slowedSpeedMultiplier : 0.55f;
 
-            if (_dashTimer > 0f)
+            if (_knockbackTimer > 0f && _knockbackDuration > 0.001f)
+            {
+                float ratio = Mathf.Clamp01(_knockbackTimer / _knockbackDuration);
+                rb.linearVelocity = _knockbackVelocity * ratio;
+            }
+            else if (_rootBindTimer > 0f)
+            {
+                rb.linearVelocity = Vector2.zero;
+            }
+            else if (_dashTimer > 0f)
             {
                 rb.linearVelocity = _dashDirection * dashSpeed;
             }
@@ -131,7 +147,7 @@ namespace MoonpetalValley.Player
 
         private bool CanDash()
         {
-            return _dashTimer <= 0f && _dashCooldownTimer <= 0f;
+            return _dashTimer <= 0f && _dashCooldownTimer <= 0f && _rootBindTimer <= 0f;
         }
 
         private void StartDash(Vector2 direction)
@@ -171,6 +187,7 @@ namespace MoonpetalValley.Player
             {
                 _dashTimer = 0f;
             }
+            if (_rootBindTimer > 0f) return;
             if (speed <= 0.01f || duration <= 0.001f) return;
 
             _lungeDirection = direction.sqrMagnitude > 0.001f ? direction.normalized : _facingDirection;
@@ -187,6 +204,32 @@ namespace MoonpetalValley.Player
         public void ClearSlow()
         {
             _slowTimer = 0f;
+        }
+
+        public void ApplyRootBind(float duration)
+        {
+            if (duration <= 0f) return;
+            _rootBindTimer = Mathf.Max(_rootBindTimer, duration);
+            _dashTimer = 0f;
+            _lungeTimer = 0f;
+            if (rb != null) rb.linearVelocity = Vector2.zero;
+        }
+
+        public void ClearRootBind()
+        {
+            _rootBindTimer = 0f;
+        }
+
+        public void ApplyExternalKnockback(Vector2 direction, float speed, float duration)
+        {
+            if (speed <= 0.01f || duration <= 0.01f) return;
+            if (_rootBindTimer > 0f) return;
+            _dashTimer = 0f;
+            _lungeTimer = 0f;
+            Vector2 dir = direction.sqrMagnitude > 0.0001f ? direction.normalized : -_facingDirection;
+            _knockbackVelocity = dir * speed;
+            _knockbackDuration = duration;
+            _knockbackTimer = duration;
         }
 
         public void GrantInvulnerability(float duration)

@@ -11,7 +11,7 @@ namespace MoonpetalValley.Audio
         Boss_HollowEcho = 16
     }
 
-    public enum StingerType { None = 0, PetalObtained = 1, QuestComplete = 2, KnockedOut = 3, NewDay = 4 }
+    public enum StingerType { None = 0, PetalObtained = 1, QuestComplete = 2, KnockedOut = 3, NewDay = 4, BossPhaseBreak = 5, BossDefeated = 6 }
     public enum TrackPlayMode { Once = 0, Loop = 1, CrossfadeSelf = 2 }
 
     [CreateAssetMenu(fileName = "MusicTrack", menuName = "Moonpetal/Audio/Music Track")]

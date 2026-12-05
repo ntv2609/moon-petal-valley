@@ -25300,6 +25300,7 @@ GameObject:
   - component: {fileID: 5216393342077604059}
   - component: {fileID: 2899474262305058369}
   - component: {fileID: 5448036626962710265}
+  - component: {fileID: 7979963150467962541}
   m_Layer: 0
   m_Name: GameRoot
   m_TagString: Untagged
@@ -25966,6 +25967,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ba1e124133ae75458df27aeb818b729, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.DebugTools.RuntimeDebugGodModeAddon
+--- !u!114 &7979963150467962541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7077557100079652462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 531b277f63a5195469b34c88b487b557, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Chapter5.Chapter5StateManager
 --- !u!1 &7138649997319552689
 GameObject:
   m_ObjectHideFlags: 0

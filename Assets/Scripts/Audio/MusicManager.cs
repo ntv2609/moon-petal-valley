@@ -205,7 +205,12 @@ namespace MoonpetalValley.Audio
             _stingerElapsed = 0f;
             _stingerFadeStart = -1f;
             _stingerFadeDur = Mathf.Max(0.15f, track.fadeOutSeconds);
-            SetDucking("stinger", 0.15f);
+            float duck = _rules != null ? _rules.stingerDuckFactor : 0.30f;
+            if (stingerType == StingerType.BossPhaseBreak)
+                duck = _rules != null ? _rules.bossStingerDuckFactor : 0.68f;
+            else if (stingerType == StingerType.BossDefeated)
+                duck = 0.25f;
+            SetDucking("stinger", duck);
 
             _stingerSource.Stop();
             _stingerSource.clip = track.clip;

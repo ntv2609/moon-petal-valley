@@ -7,6 +7,7 @@ using MoonpetalValley.Core;
 using MoonpetalValley.Player;
 using MoonpetalValley.Chapter2;
 using MoonpetalValley.Chapter4;
+using MoonpetalValley.Chapter5;
 
 namespace MoonpetalValley.TimeSystem
 {
@@ -93,7 +94,16 @@ namespace MoonpetalValley.TimeSystem
             }
             else if (activeScene == Chapter4StateManager.NorthForestSceneName)
             {
-                finalMsg = "Linh và Ông Bach kịp kéo bạn khỏi màn sương Rừng Bắc về bếp lửa trại an toàn...\nSáng hôm sau trần Thể lực giảm còn 50% (vật phẩm nhiệm vụ an toàn 100%).";
+                finalMsg = "Linh và Ông Bach kịp kéo bạn khỏi màn sương Rừng Bắc về bếp lửa trại an toàn...\nPhòng đấu trường đã trở về trạng thái ban đầu (vật phẩm nhiệm vụ an toàn 100%).";
+            }
+            else if (activeScene == Chapter5StateManager.MistPeakSceneName)
+            {
+                bool alliesArrived = GameRoot.Instance != null
+                    && GameRoot.Instance.Flags != null
+                    && GameRoot.Instance.Flags.HasFlag(Chapter5StateManager.FlagCh5AlliesArrived);
+                finalMsg = alliesArrived
+                    ? "Ông Bach, Ông Kael và Bà Mara kịp đỡ bạn rút lui an toàn ra ngoài Cổng Đá Đỉnh Sương...\nMọi người đã đứng sẵn sau lưng bạn để cùng tiến vào phòng boss lần nữa!"
+                    : "Lumi dùng tia ánh trăng cuối cùng kéo bạn rút lui an toàn ra ngoài Cổng Đá Đỉnh Sương...\nPhòng boss đã được đặt lại hoàn toàn để bạn thử lại.";
             }
             StartCoroutine(DayTransitionRoutine(true, "BẠN ĐÃ KIỆT SỨC...", finalMsg, false));
         }
@@ -154,6 +164,25 @@ namespace MoonpetalValley.TimeSystem
             {
                 if (WorldSpawnRegistry.Instance != null)
                     WorldSpawnRegistry.Instance.TeleportPlayerTo("Spawn_ForestEntrance");
+                if (Ch4MirrorFortressBossArena.Instance != null)
+                    Ch4MirrorFortressBossArena.Instance.ResetEncounterToFreshState();
+            }
+            else if (currentScene == Chapter5StateManager.MistPeakSceneName)
+            {
+                Vector2 outsidePos = new Vector2(0f, -11.5f);
+                PlayerController2D player = UnityEngine.Object.FindAnyObjectByType<PlayerController2D>();
+                if (player != null)
+                {
+                    player.TeleportTo(outsidePos);
+                }
+                else if (WorldSpawnRegistry.Instance != null)
+                {
+                    WorldSpawnRegistry.Instance.TeleportPlayerTo("Spawn_MistPeakSouth");
+                }
+                if (Ch5MistWardenController.Instance != null)
+                {
+                    Ch5MistWardenController.Instance.ResetBossRoomOnDefeat(outsidePos);
+                }
             }
             else if (WorldSpawnRegistry.Instance != null)
             {

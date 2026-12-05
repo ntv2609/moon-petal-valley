@@ -406,6 +406,14 @@ namespace MoonpetalValley.Narrative
                 portrait = null;
                 return;
             }
+            // Hotfix: uu tien Lumi truoc extraPortraits vi "Tinh Linh Lumi" chua chuoi con "linh"
+            if (key.Contains("lumi"))
+            {
+                alignLeft = true; isFloating = true; voiceId = "lumi";
+                if (portrait == null) portrait = portraitLumi;
+                return;
+            }
+
             // Step60a root-cause fix: check extraPortraits (longest matching key first) BEFORE
             // generic contains checks so "Bach Tre" / "bach_young" never gets shadowed by "bach".
             if (extraPortraits != null)
@@ -417,6 +425,8 @@ namespace MoonpetalValley.Narrative
                     var ep = extraPortraits[i];
                     if (string.IsNullOrEmpty(ep.speakerKey)) continue;
                     string epKey = ep.speakerKey.ToLowerInvariant();
+                    // Chan false-positive "linh" khop voi cum "tinh linh"
+                    if (epKey == "linh" && key.Contains("tinh linh")) continue;
                     if (key.Contains(epKey) && epKey.Length > bestLen)
                     {
                         bestLen = epKey.Length;
@@ -438,12 +448,6 @@ namespace MoonpetalValley.Narrative
             {
                 alignLeft = true; voiceId = "wen";
                 if (portrait == null) portrait = portraitWen;
-                return;
-            }
-            if (key.Contains("lumi"))
-            {
-                alignLeft = true; isFloating = true; voiceId = "lumi";
-                if (portrait == null) portrait = portraitLumi;
                 return;
             }
             if (key.Contains("bach") || key.Contains("bách"))

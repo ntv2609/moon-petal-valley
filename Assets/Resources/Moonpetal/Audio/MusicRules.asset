@@ -24,6 +24,7 @@ MonoBehaviour:
   defaultCrossfadeSeconds: 1.6
   dialogueDuckFactor: 0.45
   stingerDuckFactor: 0.3
+  bossStingerDuckFactor: 0.68
   duckTransitionSeconds: 0.35
   saveLoadSuppressSeconds: 2.5
   stingerCooldownSeconds: 1.5
@@ -37,14 +38,19 @@ MonoBehaviour:
   - WestSwamp_Chapter2
   northForestSceneNames:
   - NorthForest_Chapter4
+  - MistPeak_Chapter5
   flashbackSceneNames:
   - Flashback_TenNights
+  mistPeakSceneNames:
+  - MistPeak_Chapter5
   petalFlagIds:
   - flag_nv1_completed
   - flag_ch2_completed
   - flag_ch3_completed
   - flag_ch4_flashback_done
   - flag_ch4_completed
+  - flag_ch5_petal_shared
+  - flag_ch5_completed
   petalItemKeywords:
   - petal
   questCompleteFlagIds:
@@ -63,3 +69,11 @@ MonoBehaviour:
   - flag_ch4_silver_sickle_forged
   - flag_ch4_mirror_corridor_solved
   - flag_ch4_lumi_awakened
+  - flag_ch5_chair_seated
+  - flag_ch5_ten_hands_planted
+  bossPhaseBreakFlagIds:
+  - flag_ch5_boss_phase1_cleared
+  bossDefeatedFlagIds:
+  - flag_ch4_boss_hollow_echo_defeated
+  - flag_ch4_mirror_fortress_cleared
+  - flag_ch5_boss_phase2_cleared

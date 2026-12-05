@@ -5,6 +5,7 @@ using UnityEngine.SceneManagement;
 using MoonpetalValley.Combat;
 using MoonpetalValley.Core;
 using MoonpetalValley.Chapter2;
+using MoonpetalValley.Chapter5;
 using MoonpetalValley.Narrative;
 using MoonpetalValley.Player;
 using MoonpetalValley.TimeSystem;
@@ -17,6 +18,8 @@ namespace MoonpetalValley.Audio
         private const string OWNER_MIST = "probe_mist";
         private const string OWNER_COMBAT = "probe_combat";
         private const string OWNER_CH4_BOSS = "probe_ch4_boss";
+        private const string OWNER_CH5_BOSS = "probe_ch5_boss";
+        private const string OWNER_CH5_CHAIR = "probe_ch5_chair";
         private const string OWNER_RELAY = "probe_relay";
         private const string OWNER_MARKET = "probe_market";
         private const string OWNER_FLASHBACK = "probe_flashback";
@@ -33,7 +36,7 @@ namespace MoonpetalValley.Audio
 
         private float _nextPollTime, _combatHoldUntil = -1f, _suppressStingersUntil = -1f, _suppressCombatUntil = -1f;
         private int _lastSeenDay = -1;
-        private bool _isCutsceneState, _isDialogueState, _wasCh4BossOn;
+        private bool _isCutsceneState, _isDialogueState, _wasCh4BossOn, _wasCh5BossOn;
 
         public string CurrentSceneName { get; private set; } = "";
         public bool IsInMist { get; private set; }
@@ -85,6 +88,7 @@ namespace MoonpetalValley.Audio
             _combatHoldUntil = -1f;
             _suppressCombatUntil = -1f;
             _wasCh4BossOn = false;
+            _wasCh5BossOn = false;
             _nextPollTime = 0f;
             if (GameRoot.Instance != null && GameRoot.Instance.Time != null && _lastSeenDay < 0)
             {
@@ -109,8 +113,11 @@ namespace MoonpetalValley.Audio
 
             if (ContainsIgnoreCase(rules.titleSceneNames, CurrentSceneName))
             {
-                IsInMist = false; IsInCombat = false; IsCutsceneActive = false; _wasCh4BossOn = false;
-                _manager.PopContext(OWNER_MIST); _manager.PopContext(OWNER_COMBAT); _manager.PopContext(OWNER_CH4_BOSS);
+                IsInMist = false; IsInCombat = false; IsCutsceneActive = false;
+                _wasCh4BossOn = false; _wasCh5BossOn = false;
+                _manager.PopContext(OWNER_MIST); _manager.PopContext(OWNER_COMBAT);
+                _manager.PopContext(OWNER_CH4_BOSS); _manager.PopContext(OWNER_CH5_BOSS);
+                _manager.PopContext(OWNER_CH5_CHAIR);
                 _manager.PopContext(OWNER_RELAY); _manager.PopContext(OWNER_MARKET);
                 _manager.PopContext(OWNER_FLASHBACK); _manager.PopContext(OWNER_CUTSCENE);
                 _manager.ClearDucking("dialogue");
@@ -135,6 +142,8 @@ namespace MoonpetalValley.Audio
             bool isRiver = ContainsIgnoreCase(rules.riverSceneNames, CurrentSceneName);
             bool isNorthForest = ContainsIgnoreCase(rules.northForestSceneNames, CurrentSceneName) ||
                                  string.Equals(CurrentSceneName, "NorthForest_Chapter4", StringComparison.OrdinalIgnoreCase);
+            bool isMistPeak = ContainsIgnoreCase(rules.mistPeakSceneNames, CurrentSceneName) ||
+                              string.Equals(CurrentSceneName, Chapter5StateManager.MistPeakSceneName, StringComparison.OrdinalIgnoreCase);
             bool isFlashback = ContainsIgnoreCase(rules.flashbackSceneNames, CurrentSceneName) ||
                                string.Equals(CurrentSceneName, "Flashback_TenNights", StringComparison.OrdinalIgnoreCase) ||
                                (MoonpetalValley.Chapter4.Chapter4StateManager.Instance != null &&
@@ -143,11 +152,11 @@ namespace MoonpetalValley.Audio
             MusicContext baseCtx = isNight ? MusicContext.Safe_Night : MusicContext.Safe_Day;
             MusicTrackSO northTrack = _manager.Library != null ? _manager.Library.GetTrackForContext(MusicContext.Zone_NorthForest) : null;
             MusicTrackSO riverTrack = _manager.Library != null ? _manager.Library.GetTrackForContext(MusicContext.Zone_River_Day) : null;
-            if (isNorthForest && northTrack != null && northTrack.clip != null)
+            if ((isNorthForest || isMistPeak) && northTrack != null && northTrack.clip != null)
             {
                 baseCtx = MusicContext.Zone_NorthForest;
             }
-            else if (isNorthForest)
+            else if (isNorthForest || isMistPeak)
             {
                 baseCtx = MusicContext.Safe_Night;
             }
@@ -204,6 +213,50 @@ namespace MoonpetalValley.Audio
                 _manager.PopContext(OWNER_CH4_BOSS);
             }
 
+            // Chapter 5: Mist Warden Boss (T12) and The Chair / Spring Ending (T13)
+            Chapter5StateManager ch5 = Chapter5StateManager.Instance;
+            bool ch5ChairOn = isMistPeak && ch5 != null &&
+                              (ch5.Phase == Chapter5Phase.Phase3_TheChair ||
+                               ch5.Phase == Chapter5Phase.TenHandsPlanting ||
+                               ch5.Phase == Chapter5Phase.SpringFestivalEnding);
+            bool ch5BossOn = isMistPeak && !ch5ChairOn && ch5 != null && ch5.IsBossEncounterActive;
+
+            if (_wasCh5BossOn && !ch5BossOn)
+            {
+                _combatHoldUntil = -1f;
+                _suppressCombatUntil = Time.unscaledTime + 6.5f;
+                IsInCombat = false;
+                _manager.PopContext(OWNER_COMBAT);
+            }
+            _wasCh5BossOn = ch5BossOn;
+
+            MusicTrackSO ch5ChairTrack = _manager.Library != null ? _manager.Library.GetTrackForContext(MusicContext.Scene_TheChair) : null;
+            if (ch5ChairOn && ch5ChairTrack != null && ch5ChairTrack.clip != null)
+            {
+                _combatHoldUntil = -1f;
+                IsInCombat = false;
+                _manager.PopContext(OWNER_COMBAT);
+                _manager.PopContext(OWNER_CH5_BOSS);
+                _manager.PushContext(OWNER_CH5_CHAIR, MusicContext.Scene_TheChair);
+            }
+            else
+            {
+                _manager.PopContext(OWNER_CH5_CHAIR);
+            }
+
+            MusicTrackSO ch5BossTrack = _manager.Library != null ? _manager.Library.GetTrackForContext(MusicContext.Boss_MistWarden) : null;
+            if (ch5BossOn && ch5BossTrack != null && ch5BossTrack.clip != null)
+            {
+                _combatHoldUntil = -1f;
+                IsInCombat = false;
+                _manager.PopContext(OWNER_COMBAT);
+                _manager.PushContext(OWNER_CH5_BOSS, MusicContext.Boss_MistWarden);
+            }
+            else
+            {
+                _manager.PopContext(OWNER_CH5_BOSS);
+            }
+
             if (_player == null) _player = FindAnyObjectByType<PlayerController2D>();
             if (_player == null || isFlashback)
             {
@@ -217,7 +270,7 @@ namespace MoonpetalValley.Audio
             if (IsInMist) _manager.PushContext(OWNER_MIST, MusicContext.Mist_Zone);
             else _manager.PopContext(OWNER_MIST);
 
-            if (ch4BossOn || Time.unscaledTime < _suppressCombatUntil)
+            if (ch4BossOn || ch5BossOn || ch5ChairOn || Time.unscaledTime < _suppressCombatUntil)
             {
                 IsInCombat = false;
                 _manager.PopContext(OWNER_COMBAT);
@@ -267,6 +320,8 @@ namespace MoonpetalValley.Audio
                 BigGloomSlimeController bs = col.GetComponentInParent<BigGloomSlimeController>(); if (bs != null && bs.IsDefeated) continue;
                 LanternMothController lm = col.GetComponentInParent<LanternMothController>(); if (lm != null && lm.IsDefeated) continue;
                 Ch4HollowEchoController he = col.GetComponentInParent<Ch4HollowEchoController>(); if (he != null && he.IsDefeated) continue;
+                IDamageable dmg = col.GetComponentInParent<IDamageable>();
+                if (dmg != null && dmg.IsDefeated) continue;
                 return true;
             }
             return false;
@@ -291,8 +346,18 @@ namespace MoonpetalValley.Audio
         private void HandleStoryFlagChanged(string flagId, bool value)
         {
             if (!value || IsStingerSuppressed() || _manager == null || _manager.Rules == null || string.IsNullOrEmpty(flagId)) return;
+            if (ContainsIgnoreCase(_manager.Rules.bossPhaseBreakFlagIds, flagId)) { _manager.PlayStinger(StingerType.BossPhaseBreak); return; }
+            if (ContainsIgnoreCase(_manager.Rules.bossDefeatedFlagIds, flagId)) { _manager.PlayStinger(StingerType.BossDefeated); return; }
             if (ContainsIgnoreCase(_manager.Rules.petalFlagIds, flagId)) { _manager.PlayStinger(StingerType.PetalObtained); return; }
+            if (IsBossCombatActiveNow()) return;
             if (ContainsIgnoreCase(_manager.Rules.questCompleteFlagIds, flagId)) _manager.PlayStinger(StingerType.QuestComplete);
+        }
+
+        private bool IsBossCombatActiveNow()
+        {
+            if (_manager == null) return false;
+            return _manager.ActiveContext == MusicContext.Boss_MistWarden
+                || _manager.ActiveContext == MusicContext.Boss_HollowEcho;
         }
 
         private void HandleItemChanged(string itemId, int newTotal)
@@ -315,6 +380,7 @@ namespace MoonpetalValley.Audio
 
         private void HandleQuestUpdated(string questId)
         {
+            if (IsBossCombatActiveNow()) return;
             if (!IsStingerSuppressed() && _manager != null && !string.IsNullOrEmpty(questId) &&
                 questId.IndexOf("complete", StringComparison.OrdinalIgnoreCase) >= 0)
             {

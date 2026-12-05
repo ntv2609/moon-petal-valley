@@ -4,6 +4,7 @@ using MoonpetalValley.Farming;
 using MoonpetalValley.Chapter2;
 using MoonpetalValley.Chapter3;
 using MoonpetalValley.Chapter4;
+using MoonpetalValley.Chapter5;
 
 namespace MoonpetalValley.Core
 {
@@ -79,7 +80,7 @@ namespace MoonpetalValley.Core
             ClearAllChapter2State();
             ClearAllChapter3State();
             ClearAllChapter4State();
-            ClearAllChapter4State();
+            ClearAllChapter5State();
         }
 
         public static void ApplyChapter1PreClimax()
@@ -211,6 +212,34 @@ namespace MoonpetalValley.Core
             {
                 Chapter4StateManager.Instance.ResetForNewGame();
                 Chapter4StateManager.Instance.SyncFromFlags();
+            }
+        }
+
+
+        public static readonly string[] Chapter5ProgressionFlags =
+        {
+            Chapter5StateManager.FlagCh5Started,
+            Chapter5StateManager.FlagCh5SoloIntroDone,
+            Chapter5StateManager.FlagCh5AlliesArrived,
+            Chapter5StateManager.FlagCh5BossPhase1Cleared,
+            Chapter5StateManager.FlagCh5BossPhase2Cleared,
+            Chapter5StateManager.FlagCh5ChairSeated,
+            Chapter5StateManager.FlagCh5TenHandsPlanted,
+            Chapter5StateManager.FlagCh5PetalShared,
+            Chapter5StateManager.FlagCh5Completed
+        };
+
+        public static void ClearAllChapter5State()
+        {
+            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
+            StoryFlagManager f = GameRoot.Instance.Flags;
+            for (int i = 0; i < Chapter5ProgressionFlags.Length; i++)
+                f.SetFlag(Chapter5ProgressionFlags[i], false);
+
+            if (Chapter5StateManager.Instance != null)
+            {
+                Chapter5StateManager.Instance.ResetForNewGame();
+                Chapter5StateManager.Instance.SyncFromFlags();
             }
         }
 

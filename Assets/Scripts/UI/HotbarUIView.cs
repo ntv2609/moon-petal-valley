@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.EventSystems;
 using TMPro;
 using MoonpetalValley.Core;
 using MoonpetalValley.Data;
@@ -65,19 +64,8 @@ namespace MoonpetalValley.UI
                 {
                     GameRoot.Instance.Inventory.SelectHotbarSlot(_input.HotbarSlotPressed);
                 }
-
-                if (_input.ActionPressed)
-                {
-                    bool pointerOverUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
-                    if (!pointerOverUI)
-                    {
-                        var sel = GameRoot.Instance.Inventory.GetSelectedSlot();
-                        if (sel != null && !sel.IsEmpty && sel.item.category == ItemCategory.Consumable)
-                        {
-                            GameRoot.Instance.Inventory.UseSelectedConsumable();
-                        }
-                    }
-                }
+                // Hotfix: an/uong Consumable tu Hotbar duoc xu ly duy nhat tai PlayerToolController.TryUseActiveTool()
+                // de tranh an dup 2 mon trong 1 click va dam bao kich hoat day du buff/VFX/SFX.
             }
 
             // Chi dung con lan chuot doi Hotbar khi khong dang chon giua >= 2 muc tieu tuong tac

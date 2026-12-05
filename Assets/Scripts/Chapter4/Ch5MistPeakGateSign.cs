@@ -1,5 +1,7 @@
 using UnityEngine;
 using MoonpetalValley.Core;
+using MoonpetalValley.Chapter2;
+using MoonpetalValley.Chapter5;
 
 namespace MoonpetalValley.Chapter4
 {
@@ -67,7 +69,7 @@ namespace MoonpetalValley.Chapter4
         public float InteractRadius => interactRadius;
         public Vector2 InteractionWorldPosition => transform.position;
         public Vector3 PointerAnchorPosition => transform.position + new Vector3(0f, 1.15f, 0f);
-        public string InteractionPromptLabel => IsUnlocked() ? "Lối Lên Đỉnh Sương Mù (Chương 5)" : "Biển Đá Cổ Rừng Bắc";
+        public string InteractionPromptLabel => IsUnlocked() ? "Lên Đỉnh Sương Mù (Chương 5)" : "Biển Đá Cổ Rừng Bắc";
 
         public void Interact()
         {
@@ -83,13 +85,40 @@ namespace MoonpetalValley.Chapter4
                 return;
             }
 
-            var unlockedLines = new (string speaker, string body)[]
+            bool alreadyStarted = GameRoot.Instance.Flags != null &&
+                                  GameRoot.Instance.Flags.HasFlag(Chapter5StateManager.FlagCh5Started);
+
+            if (!alreadyStarted)
             {
-                ("Biển Đá Cổ", "Ấn sương phía Bắc đã tan. Con đường dốc dẫn lên Tàn Tích Rừng Bắc và Đỉnh Sương Mù hiện rõ dưới ánh trăng bạc."),
-                ("Lumi", "Mist Warden đang chờ chúng ta ở tận gốc rễ khu rừng phía trên..."),
-                ("Wen", "Lần này mình đã mang đủ ba Cánh Hoa và bảy Kỷ Vật của cả làng. Chương 5: Gốc Rễ sẽ sớm bắt đầu!")
-            };
-            GameRoot.Instance.Dialogue.StartQuickLines(unlockedLines, null);
+                var departureLines = new (string speaker, string body)[]
+                {
+                    ("Biển Đá Cổ", "Ấn sương phía Bắc đã tan. Con đường đá cổ dẫn lên Đỉnh Sương Mù hiện rõ dưới ánh trăng bạc."),
+                    ("Wen", "Mình đi một mình thôi Lumi. Mọi người ở làng đã vất vả quá nhiều rồi..."),
+                    ("Lumi", "Mist Warden đang ở ngay trên đỉnh kia. Mình cẩn thận nhé Wen!")
+                };
+                GameRoot.Instance.Dialogue.StartQuickLines(departureLines, EnterMistPeak);
+            }
+            else
+            {
+                EnterMistPeak();
+            }
+        }
+
+        private void EnterMistPeak()
+        {
+            if (GameRoot.Instance != null && GameRoot.Instance.Flags != null)
+            {
+                GameRoot.Instance.Flags.SetFlag(Chapter5StateManager.FlagCh5Started, true);
+            }
+            if (Chapter2StateManager.Instance != null)
+            {
+                Chapter2StateManager.Instance.PendingSceneSpawnId = "Spawn_MistPeakSouth";
+            }
+            if (GameRoot.Instance != null && GameRoot.Instance.Audio != null)
+            {
+                GameRoot.Instance.Audio.PlayUIClick();
+            }
+            SceneRoadFadeOverlay.TransitionToScene(Chapter5StateManager.MistPeakSceneName);
         }
 
         public void HideLegacyPrompt() { }

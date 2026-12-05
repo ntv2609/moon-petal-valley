@@ -181,7 +181,7 @@ namespace MoonpetalValley.EditorTools
                 bool dirty = false;
                 if (ti.textureType != TextureImporterType.Sprite) { ti.textureType = TextureImporterType.Sprite; dirty = true; }
                 if (ti.spriteImportMode != SpriteImportMode.Single) { ti.spriteImportMode = SpriteImportMode.Single; dirty = true; }
-                if (Mathf.Abs(ti.spritePixelsToUnits - 16f) > 0.01f) { ti.spritePixelsToUnits = 16f; dirty = true; }
+                if (Mathf.Abs(ti.spritePixelsPerUnit - 16f) > 0.01f) { ti.spritePixelsPerUnit = 16f; dirty = true; }
                 if (ti.filterMode != FilterMode.Point) { ti.filterMode = FilterMode.Point; dirty = true; }
                 if (ti.textureCompression != TextureImporterCompression.Uncompressed) { ti.textureCompression = TextureImporterCompression.Uncompressed; dirty = true; }
                 if (dirty) ti.SaveAndReimport();
