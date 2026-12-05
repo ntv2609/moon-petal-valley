@@ -256,7 +256,7 @@ GameObject:
   - component: {fileID: 27175809}
   - component: {fileID: 27175808}
   - component: {fileID: 27175807}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Intact_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -341,7 +341,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: 0.03125, y: -1.59375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -351,7 +351,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2, y: 0.71875}
   m_EdgeRadius: 0
 --- !u!114 &27175809
 MonoBehaviour:
@@ -365,10 +365,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 27175810}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &27175810
 SpriteRenderer:
@@ -417,7 +417,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 1816
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 718139c160f16c34a845989c15016a5b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -444,7 +444,7 @@ GameObject:
   - component: {fileID: 32146835}
   - component: {fileID: 32146834}
   - component: {fileID: 32146833}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinBrazier_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -560,7 +560,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.85}
+  m_Offset: {x: 0.03125, y: -0.90625}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -570,7 +570,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 0.5}
+  m_Size: {x: 0.9375, y: 0.46875}
   m_EdgeRadius: 0
 --- !u!114 &32146836
 MonoBehaviour:
@@ -584,10 +584,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 32146837}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &32146837
 SpriteRenderer:
@@ -636,7 +636,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -1465
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e4fbb3f3389098c4cb4456a64b31927b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -662,7 +662,7 @@ GameObject:
   - component: {fileID: 46022357}
   - component: {fileID: 46022356}
   - component: {fileID: 46022355}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Broken_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -747,7 +747,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: 0, y: -1.6875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -757,7 +757,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2.3125, y: 0.53125}
   m_EdgeRadius: 0
 --- !u!114 &46022357
 MonoBehaviour:
@@ -771,10 +771,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 46022358}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &46022358
 SpriteRenderer:
@@ -823,7 +823,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 1216
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 97a3c47ea7292d2439a1157cb4f061cc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -849,7 +849,7 @@ GameObject:
   - component: {fileID: 97597198}
   - component: {fileID: 97597197}
   - component: {fileID: 97597196}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinWall_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -934,7 +934,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.82}
+  m_Offset: {x: 0, y: -0.875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -944,7 +944,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.6, y: 0.85}
+  m_Size: {x: 3.5625, y: 0.78125}
   m_EdgeRadius: 0
 --- !u!114 &97597198
 MonoBehaviour:
@@ -958,10 +958,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 97597199}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &97597199
 SpriteRenderer:
@@ -1010,7 +1010,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 807
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 9ef3da415fe08fc4faee48594eaa2a84, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1891,7 +1891,7 @@ GameObject:
   - component: {fileID: 231408204}
   - component: {fileID: 231408203}
   - component: {fileID: 231408202}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinBrazier_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2007,7 +2007,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.85}
+  m_Offset: {x: 0.03125, y: -0.90625}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -2017,7 +2017,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 0.5}
+  m_Size: {x: 0.9375, y: 0.46875}
   m_EdgeRadius: 0
 --- !u!114 &231408205
 MonoBehaviour:
@@ -2031,10 +2031,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 231408206}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &231408206
 SpriteRenderer:
@@ -2083,7 +2083,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 895
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e4fbb3f3389098c4cb4456a64b31927b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2140,7 +2140,7 @@ GameObject:
   - component: {fileID: 305641977}
   - component: {fileID: 305641976}
   - component: {fileID: 305641975}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Intact_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2225,7 +2225,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: 0.03125, y: -1.59375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -2235,7 +2235,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2, y: 0.71875}
   m_EdgeRadius: 0
 --- !u!114 &305641977
 MonoBehaviour:
@@ -2249,10 +2249,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 305641978}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &305641978
 SpriteRenderer:
@@ -2301,7 +2301,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -1284
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 718139c160f16c34a845989c15016a5b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2481,10 +2481,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 326169310}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &326169310
 SpriteRenderer:
@@ -2533,7 +2533,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 31
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: fa3e3e236b9be2048b85212e13524dc1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2713,7 +2713,7 @@ GameObject:
   - component: {fileID: 374985305}
   - component: {fileID: 374985304}
   - component: {fileID: 374985303}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Broken_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2798,7 +2798,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: -0.03125, y: -1.65625}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -2808,7 +2808,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2.125, y: 0.59375}
   m_EdgeRadius: 0
 --- !u!114 &374985305
 MonoBehaviour:
@@ -2822,10 +2822,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 374985306}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &374985306
 SpriteRenderer:
@@ -2874,7 +2874,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 1216
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 35adcffd1b32b0549b91eacdf5ac92f6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2897,7 +2897,7 @@ GameObject:
   m_Component:
   - component: {fileID: 429644241}
   - component: {fileID: 429644242}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Wall_West
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3132,10 +3132,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 457533798}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &457533798
 SpriteRenderer:
@@ -3184,7 +3184,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 51
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 8161fe9748b3d4541867435d098bcf92, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3429,7 +3429,7 @@ GameObject:
   - component: {fileID: 517233106}
   - component: {fileID: 517233105}
   - component: {fileID: 517233104}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinBrazier_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3545,7 +3545,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.85}
+  m_Offset: {x: 0.03125, y: -0.90625}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -3555,7 +3555,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 0.5}
+  m_Size: {x: 0.9375, y: 0.46875}
   m_EdgeRadius: 0
 --- !u!114 &517233107
 MonoBehaviour:
@@ -3569,10 +3569,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 517233108}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &517233108
 SpriteRenderer:
@@ -3621,7 +3621,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -945
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e4fbb3f3389098c4cb4456a64b31927b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3740,7 +3740,7 @@ GameObject:
   - component: {fileID: 568786998}
   - component: {fileID: 568786997}
   - component: {fileID: 568786996}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_GrandArch_ArenaEntrance
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3825,7 +3825,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 2.25, y: -1.75}
+  m_Offset: {x: 2.54, y: -1.7875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -3835,7 +3835,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.75, y: 0.9}
+  m_Size: {x: 1.635, y: 1.05}
   m_EdgeRadius: 0
 --- !u!61 &568786998
 BoxCollider2D:
@@ -3871,7 +3871,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -2.25, y: -1.75}
+  m_Offset: {x: -2.4775, y: -1.7875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -3881,7 +3881,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.75, y: 0.9}
+  m_Size: {x: 1.635, y: 1.05}
   m_EdgeRadius: 0
 --- !u!114 &568786999
 MonoBehaviour:
@@ -3895,10 +3895,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 568787000}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1225
   orderBias: 0
 --- !u!212 &568787000
 SpriteRenderer:
@@ -3947,7 +3947,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 845
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 0cb14ac1235d56c4183650a13644931a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3974,7 +3974,7 @@ GameObject:
   - component: {fileID: 571705585}
   - component: {fileID: 571705584}
   - component: {fileID: 571705583}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinBrazier_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4090,7 +4090,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.85}
+  m_Offset: {x: 0.03125, y: -0.90625}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -4100,7 +4100,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 0.5}
+  m_Size: {x: 0.9375, y: 0.46875}
   m_EdgeRadius: 0
 --- !u!114 &571705586
 MonoBehaviour:
@@ -4114,10 +4114,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 571705587}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &571705587
 SpriteRenderer:
@@ -4166,7 +4166,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -65
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e4fbb3f3389098c4cb4456a64b31927b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4254,10 +4254,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 585668285}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &585668285
 SpriteRenderer:
@@ -4306,7 +4306,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 551
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 8161fe9748b3d4541867435d098bcf92, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4332,7 +4332,7 @@ GameObject:
   - component: {fileID: 595110354}
   - component: {fileID: 595110353}
   - component: {fileID: 595110352}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Intact_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4417,7 +4417,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: 0.03125, y: -1.59375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -4427,7 +4427,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2, y: 0.71875}
   m_EdgeRadius: 0
 --- !u!114 &595110354
 MonoBehaviour:
@@ -4441,10 +4441,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 595110355}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &595110355
 SpriteRenderer:
@@ -4493,7 +4493,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 476
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 718139c160f16c34a845989c15016a5b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4516,7 +4516,7 @@ GameObject:
   m_Component:
   - component: {fileID: 604534044}
   - component: {fileID: 604534045}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Wall_South_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4594,7 +4594,7 @@ GameObject:
   m_Component:
   - component: {fileID: 664688857}
   - component: {fileID: 664688858}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Wall_East
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4675,7 +4675,7 @@ GameObject:
   - component: {fileID: 680493696}
   - component: {fileID: 680493695}
   - component: {fileID: 680493694}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Broken_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4760,7 +4760,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: 0, y: -1.6875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -4770,7 +4770,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2.3125, y: 0.53125}
   m_EdgeRadius: 0
 --- !u!114 &680493696
 MonoBehaviour:
@@ -4784,10 +4784,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 680493697}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &680493697
 SpriteRenderer:
@@ -4836,7 +4836,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -324
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 97a3c47ea7292d2439a1157cb4f061cc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4924,10 +4924,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 680665295}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &680665295
 SpriteRenderer:
@@ -4976,7 +4976,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -849
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: fa3e3e236b9be2048b85212e13524dc1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -5002,7 +5002,7 @@ GameObject:
   - component: {fileID: 707820676}
   - component: {fileID: 707820675}
   - component: {fileID: 707820674}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Broken_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5087,7 +5087,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: 0.03125, y: -1.59375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -5097,7 +5097,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2.125, y: 0.71875}
   m_EdgeRadius: 0
 --- !u!114 &707820676
 MonoBehaviour:
@@ -5111,10 +5111,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 707820677}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &707820677
 SpriteRenderer:
@@ -5163,7 +5163,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -1584
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 37c45ef5adc42674db3351c443f74996, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -29264,7 +29264,7 @@ GameObject:
   - component: {fileID: 790341399}
   - component: {fileID: 790341398}
   - component: {fileID: 790341397}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinLantern_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29380,7 +29380,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.9}
+  m_Offset: {x: 0.03125, y: -1}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -29390,7 +29390,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.7, y: 0.45}
+  m_Size: {x: 0.9375, y: 0.53125}
   m_EdgeRadius: 0
 --- !u!114 &790341400
 MonoBehaviour:
@@ -29404,10 +29404,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 790341401}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &790341401
 SpriteRenderer:
@@ -29456,7 +29456,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 1827
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: fd6e3fd6b2d5c854da8b65a03e81bb05, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -29483,7 +29483,7 @@ GameObject:
   - component: {fileID: 791200421}
   - component: {fileID: 791200420}
   - component: {fileID: 791200419}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinBrazier_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29599,7 +29599,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.85}
+  m_Offset: {x: 0.03125, y: -0.90625}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -29609,7 +29609,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 0.5}
+  m_Size: {x: 0.9375, y: 0.46875}
   m_EdgeRadius: 0
 --- !u!114 &791200422
 MonoBehaviour:
@@ -29623,10 +29623,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 791200423}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &791200423
 SpriteRenderer:
@@ -29675,7 +29675,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -1465
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e4fbb3f3389098c4cb4456a64b31927b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -29747,7 +29747,7 @@ GameObject:
   - component: {fileID: 801944043}
   - component: {fileID: 801944042}
   - component: {fileID: 801944041}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinLantern_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29863,7 +29863,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.9}
+  m_Offset: {x: 0.03125, y: -1}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -29873,7 +29873,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.7, y: 0.45}
+  m_Size: {x: 0.9375, y: 0.53125}
   m_EdgeRadius: 0
 --- !u!114 &801944044
 MonoBehaviour:
@@ -29887,10 +29887,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 801944045}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &801944045
 SpriteRenderer:
@@ -29939,7 +29939,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 1387
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: fd6e3fd6b2d5c854da8b65a03e81bb05, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -29966,7 +29966,7 @@ GameObject:
   - component: {fileID: 829239322}
   - component: {fileID: 829239321}
   - component: {fileID: 829239320}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinBrazier_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30082,7 +30082,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.85}
+  m_Offset: {x: 0.03125, y: -0.90625}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -30092,7 +30092,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 0.5}
+  m_Size: {x: 0.9375, y: 0.46875}
   m_EdgeRadius: 0
 --- !u!114 &829239323
 MonoBehaviour:
@@ -30106,10 +30106,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 829239324}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &829239324
 SpriteRenderer:
@@ -30158,7 +30158,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 895
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e4fbb3f3389098c4cb4456a64b31927b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -30184,7 +30184,7 @@ GameObject:
   - component: {fileID: 839611914}
   - component: {fileID: 839611913}
   - component: {fileID: 839611912}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Intact_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30269,7 +30269,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: 0.03125, y: -1.59375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -30279,7 +30279,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2, y: 0.71875}
   m_EdgeRadius: 0
 --- !u!114 &839611914
 MonoBehaviour:
@@ -30293,10 +30293,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 839611915}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &839611915
 SpriteRenderer:
@@ -30345,7 +30345,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 476
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 718139c160f16c34a845989c15016a5b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -30498,7 +30498,7 @@ GameObject:
   - component: {fileID: 860013306}
   - component: {fileID: 860013305}
   - component: {fileID: 860013304}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinWall_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30583,7 +30583,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.82}
+  m_Offset: {x: 0, y: -0.96875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -30593,7 +30593,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.6, y: 0.85}
+  m_Size: {x: 3.5625, y: 0.59375}
   m_EdgeRadius: 0
 --- !u!114 &860013306
 MonoBehaviour:
@@ -30607,10 +30607,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 860013307}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &860013307
 SpriteRenderer:
@@ -30659,7 +30659,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 1577
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 00328bd32fd16594e86042905297ba8e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -30685,7 +30685,7 @@ GameObject:
   - component: {fileID: 865818569}
   - component: {fileID: 865818568}
   - component: {fileID: 865818567}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Intact_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30770,7 +30770,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: 0.03125, y: -1.59375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -30780,7 +30780,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2, y: 0.71875}
   m_EdgeRadius: 0
 --- !u!114 &865818569
 MonoBehaviour:
@@ -30794,10 +30794,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 865818570}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &865818570
 SpriteRenderer:
@@ -30846,7 +30846,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -44
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 718139c160f16c34a845989c15016a5b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -31459,7 +31459,7 @@ GameObject:
   - component: {fileID: 1010883695}
   - component: {fileID: 1010883694}
   - component: {fileID: 1010883693}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinWall_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31544,7 +31544,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.82}
+  m_Offset: {x: 0, y: -0.96875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -31554,7 +31554,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.6, y: 0.85}
+  m_Size: {x: 3.5625, y: 0.59375}
   m_EdgeRadius: 0
 --- !u!114 &1010883695
 MonoBehaviour:
@@ -31568,10 +31568,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1010883696}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &1010883696
 SpriteRenderer:
@@ -31620,7 +31620,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -1753
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 00328bd32fd16594e86042905297ba8e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -31643,7 +31643,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1039603513}
   - component: {fileID: 1039603514}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Wall_North
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31847,7 +31847,7 @@ GameObject:
   - component: {fileID: 1061689104}
   - component: {fileID: 1061689103}
   - component: {fileID: 1061689102}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinWall_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -31932,7 +31932,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.82}
+  m_Offset: {x: 0, y: -0.96875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -31942,7 +31942,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.6, y: 0.85}
+  m_Size: {x: 3.5625, y: 0.59375}
   m_EdgeRadius: 0
 --- !u!114 &1061689104
 MonoBehaviour:
@@ -31956,10 +31956,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1061689105}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &1061689105
 SpriteRenderer:
@@ -32008,7 +32008,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 807
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 00328bd32fd16594e86042905297ba8e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -32034,7 +32034,7 @@ GameObject:
   - component: {fileID: 1062921969}
   - component: {fileID: 1062921968}
   - component: {fileID: 1062921967}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Intact_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32119,7 +32119,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: 0.03125, y: -1.59375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -32129,7 +32129,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2, y: 0.71875}
   m_EdgeRadius: 0
 --- !u!114 &1062921969
 MonoBehaviour:
@@ -32143,10 +32143,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1062921970}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &1062921970
 SpriteRenderer:
@@ -32195,7 +32195,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -44
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 718139c160f16c34a845989c15016a5b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -32221,7 +32221,7 @@ GameObject:
   - component: {fileID: 1067744609}
   - component: {fileID: 1067744608}
   - component: {fileID: 1067744607}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Broken_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32306,7 +32306,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: 0.03125, y: -1.59375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -32316,7 +32316,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2.125, y: 0.71875}
   m_EdgeRadius: 0
 --- !u!114 &1067744609
 MonoBehaviour:
@@ -32330,10 +32330,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1067744610}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &1067744610
 SpriteRenderer:
@@ -32382,7 +32382,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -324
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 37c45ef5adc42674db3351c443f74996, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -32470,10 +32470,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1140070421}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &1140070421
 SpriteRenderer:
@@ -32522,7 +32522,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -1189
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 8161fe9748b3d4541867435d098bcf92, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -32548,7 +32548,7 @@ GameObject:
   - component: {fileID: 1149966002}
   - component: {fileID: 1149966001}
   - component: {fileID: 1149966000}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Intact_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32633,7 +32633,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: 0.03125, y: -1.59375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -32643,7 +32643,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2, y: 0.71875}
   m_EdgeRadius: 0
 --- !u!114 &1149966002
 MonoBehaviour:
@@ -32657,10 +32657,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1149966003}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &1149966003
 SpriteRenderer:
@@ -32709,7 +32709,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -564
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 718139c160f16c34a845989c15016a5b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -32792,7 +32792,7 @@ GameObject:
   - component: {fileID: 1202379026}
   - component: {fileID: 1202379025}
   - component: {fileID: 1202379024}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Intact_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32877,7 +32877,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: 0.03125, y: -1.59375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -32887,7 +32887,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2, y: 0.71875}
   m_EdgeRadius: 0
 --- !u!114 &1202379026
 MonoBehaviour:
@@ -32901,10 +32901,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1202379027}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &1202379027
 SpriteRenderer:
@@ -32953,7 +32953,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -564
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 718139c160f16c34a845989c15016a5b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -33010,7 +33010,7 @@ GameObject:
   - component: {fileID: 1243877794}
   - component: {fileID: 1243877793}
   - component: {fileID: 1243877792}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Broken_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33095,7 +33095,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: -0.03125, y: -1.65625}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -33105,7 +33105,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2.125, y: 0.59375}
   m_EdgeRadius: 0
 --- !u!114 &1243877794
 MonoBehaviour:
@@ -33119,10 +33119,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1243877795}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &1243877795
 SpriteRenderer:
@@ -33171,7 +33171,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 1336
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 35adcffd1b32b0549b91eacdf5ac92f6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -33293,10 +33293,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1284208378}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &1284208378
 SpriteRenderer:
@@ -33345,7 +33345,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 1551
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 8161fe9748b3d4541867435d098bcf92, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -33372,7 +33372,8 @@ GameObject:
   - component: {fileID: 1285575085}
   - component: {fileID: 1285575084}
   - component: {fileID: 1285575088}
-  m_Layer: 0
+  - component: {fileID: 1285575089}
+  m_Layer: 10
   m_Name: Ch5_Mirror_West_Bach
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33488,7 +33489,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.25}
+  m_Offset: {x: 0.03125, y: -1.03125}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -33498,7 +33499,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.25, y: 1.15}
+  m_Size: {x: 1.1875, y: 0.59375}
   m_EdgeRadius: 0
 --- !u!212 &1285575087
 SpriteRenderer:
@@ -33547,7 +33548,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: -150
+  m_SortingOrder: -16
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 41b008d361c26b3468a44d5502bd287d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -33581,6 +33582,23 @@ MonoBehaviour:
   mirrorLight: {fileID: 0}
   interactRadius: 2.15
   soloBeamHoldSeconds: 2.2
+--- !u!114 &1285575089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1285575082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
+  targetRenderer: {fileID: 1285575087}
+  isDynamic: 0
+  useSpriteBottomBounds: 1
+  footYOffset: 0.16499999
+  orderBias: 0
 --- !u!1 &1321290086
 GameObject:
   m_ObjectHideFlags: 0
@@ -33687,7 +33705,7 @@ GameObject:
   - component: {fileID: 1332163209}
   - component: {fileID: 1332163208}
   - component: {fileID: 1332163207}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_GrandArch_SanctuaryGate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33772,7 +33790,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 2.25, y: -1.75}
+  m_Offset: {x: 2.54, y: -1.7875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -33782,7 +33800,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.75, y: 0.9}
+  m_Size: {x: 1.635, y: 1.05}
   m_EdgeRadius: 0
 --- !u!61 &1332163209
 BoxCollider2D:
@@ -33818,7 +33836,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -2.25, y: -1.75}
+  m_Offset: {x: -2.4775, y: -1.7875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -33828,7 +33846,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.75, y: 0.9}
+  m_Size: {x: 1.635, y: 1.05}
   m_EdgeRadius: 0
 --- !u!114 &1332163210
 MonoBehaviour:
@@ -33842,10 +33860,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1332163211}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1225
   orderBias: 0
 --- !u!212 &1332163211
 SpriteRenderer:
@@ -33894,7 +33912,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -915
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 0cb14ac1235d56c4183650a13644931a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -34115,7 +34133,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1385006806}
   - component: {fileID: 1385006807}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Wall_South_Right
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34196,7 +34214,7 @@ GameObject:
   - component: {fileID: 1427258253}
   - component: {fileID: 1427258252}
   - component: {fileID: 1427258251}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinWall_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34281,7 +34299,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.82}
+  m_Offset: {x: 0, y: -0.875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -34291,7 +34309,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.6, y: 0.85}
+  m_Size: {x: 3.5625, y: 0.78125}
   m_EdgeRadius: 0
 --- !u!114 &1427258253
 MonoBehaviour:
@@ -34305,10 +34323,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1427258254}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &1427258254
 SpriteRenderer:
@@ -34357,7 +34375,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -1753
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 9ef3da415fe08fc4faee48594eaa2a84, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -34384,7 +34402,7 @@ GameObject:
   - component: {fileID: 1449072249}
   - component: {fileID: 1449072248}
   - component: {fileID: 1449072247}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinLantern_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34500,7 +34518,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.9}
+  m_Offset: {x: 0.03125, y: -1}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -34510,7 +34528,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.7, y: 0.45}
+  m_Size: {x: 0.9375, y: 0.53125}
   m_EdgeRadius: 0
 --- !u!114 &1449072250
 MonoBehaviour:
@@ -34524,10 +34542,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1449072251}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &1449072251
 SpriteRenderer:
@@ -34576,7 +34594,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 1387
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: fd6e3fd6b2d5c854da8b65a03e81bb05, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -34602,7 +34620,7 @@ GameObject:
   - component: {fileID: 1450627228}
   - component: {fileID: 1450627227}
   - component: {fileID: 1450627226}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Broken_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34687,7 +34705,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: 0.03125, y: -1.59375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -34697,7 +34715,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2.125, y: 0.71875}
   m_EdgeRadius: 0
 --- !u!114 &1450627228
 MonoBehaviour:
@@ -34711,10 +34729,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1450627229}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &1450627229
 SpriteRenderer:
@@ -34763,7 +34781,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 1336
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 37c45ef5adc42674db3351c443f74996, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -35113,7 +35131,7 @@ GameObject:
   - component: {fileID: 1531394817}
   - component: {fileID: 1531394816}
   - component: {fileID: 1531394815}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinWall_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35198,7 +35216,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.82}
+  m_Offset: {x: 0, y: -0.96875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -35208,7 +35226,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.6, y: 0.85}
+  m_Size: {x: 3.5625, y: 0.59375}
   m_EdgeRadius: 0
 --- !u!114 &1531394817
 MonoBehaviour:
@@ -35222,10 +35240,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1531394818}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &1531394818
 SpriteRenderer:
@@ -35274,7 +35292,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 1577
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 00328bd32fd16594e86042905297ba8e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -35300,7 +35318,7 @@ GameObject:
   - component: {fileID: 1580374480}
   - component: {fileID: 1580374479}
   - component: {fileID: 1580374478}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinWall_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35385,7 +35403,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.82}
+  m_Offset: {x: 0, y: -0.875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -35395,7 +35413,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.6, y: 0.85}
+  m_Size: {x: 3.5625, y: 0.78125}
   m_EdgeRadius: 0
 --- !u!114 &1580374480
 MonoBehaviour:
@@ -35409,10 +35427,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1580374481}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &1580374481
 SpriteRenderer:
@@ -35461,7 +35479,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -933
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 9ef3da415fe08fc4faee48594eaa2a84, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -35524,7 +35542,8 @@ GameObject:
   - component: {fileID: 1595905979}
   - component: {fileID: 1595905978}
   - component: {fileID: 1595905982}
-  m_Layer: 0
+  - component: {fileID: 1595905983}
+  m_Layer: 10
   m_Name: Ch5_Mirror_East_Kael
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35640,7 +35659,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.25}
+  m_Offset: {x: 0.03125, y: -1.03125}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -35650,7 +35669,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.25, y: 1.15}
+  m_Size: {x: 1.1875, y: 0.59375}
   m_EdgeRadius: 0
 --- !u!212 &1595905981
 SpriteRenderer:
@@ -35699,7 +35718,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: -150
+  m_SortingOrder: -16
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 41b008d361c26b3468a44d5502bd287d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -35733,6 +35752,23 @@ MonoBehaviour:
   mirrorLight: {fileID: 0}
   interactRadius: 2.15
   soloBeamHoldSeconds: 2.2
+--- !u!114 &1595905983
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1595905976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
+  targetRenderer: {fileID: 1595905981}
+  isDynamic: 0
+  useSpriteBottomBounds: 1
+  footYOffset: 0.16499999
+  orderBias: 0
 --- !u!1 &1602403917
 GameObject:
   m_ObjectHideFlags: 0
@@ -35827,7 +35863,7 @@ GameObject:
   - component: {fileID: 1628194264}
   - component: {fileID: 1628194263}
   - component: {fileID: 1628194262}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Intact_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35912,7 +35948,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: 0.03125, y: -1.59375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -35922,7 +35958,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2, y: 0.71875}
   m_EdgeRadius: 0
 --- !u!114 &1628194264
 MonoBehaviour:
@@ -35936,10 +35972,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1628194265}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &1628194265
 SpriteRenderer:
@@ -35988,7 +36024,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -1284
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 718139c160f16c34a845989c15016a5b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -36017,7 +36053,7 @@ GameObject:
   - component: {fileID: 1657154732}
   - component: {fileID: 1657154731}
   - component: {fileID: 1657154738}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_MotherTree_Petrified
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36144,11 +36180,11 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -2.4}
+  m_Offset: {x: 0.03125, y: -3.875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -36158,7 +36194,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 4.2, y: 3}
+  m_Size: {x: 8.5625, y: 2.03125}
   m_EdgeRadius: 0
 --- !u!114 &1657154735
 MonoBehaviour:
@@ -36172,10 +36208,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1657154736}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &1657154736
 SpriteRenderer:
@@ -36224,7 +36260,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -1490
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 54ab4d88beb3fd14c96ab3d2b7d1b0e9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -36407,7 +36443,7 @@ GameObject:
   - component: {fileID: 1696666735}
   - component: {fileID: 1696666734}
   - component: {fileID: 1696666733}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinLantern_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -36523,7 +36559,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.9}
+  m_Offset: {x: 0.03125, y: -1}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -36533,7 +36569,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.7, y: 0.45}
+  m_Size: {x: 0.9375, y: 0.53125}
   m_EdgeRadius: 0
 --- !u!114 &1696666736
 MonoBehaviour:
@@ -36547,10 +36583,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1696666737}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &1696666737
 SpriteRenderer:
@@ -36599,7 +36635,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 1827
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: fd6e3fd6b2d5c854da8b65a03e81bb05, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -37282,10 +37318,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1757923215}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &1757923215
 SpriteRenderer:
@@ -37334,7 +37370,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 591
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: fa3e3e236b9be2048b85212e13524dc1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -37417,7 +37453,7 @@ GameObject:
   - component: {fileID: 1809637941}
   - component: {fileID: 1809637940}
   - component: {fileID: 1809637939}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Intact_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37502,7 +37538,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: 0.03125, y: -1.59375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -37512,7 +37548,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2, y: 0.71875}
   m_EdgeRadius: 0
 --- !u!114 &1809637941
 MonoBehaviour:
@@ -37526,10 +37562,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1809637942}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &1809637942
 SpriteRenderer:
@@ -37578,7 +37614,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 1816
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 718139c160f16c34a845989c15016a5b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -37591,6 +37627,203 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &1878117488
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1878117493}
+  - component: {fileID: 1878117492}
+  - component: {fileID: 1878117491}
+  - component: {fileID: 1878117490}
+  - component: {fileID: 1878117489}
+  - component: {fileID: 1878117494}
+  m_Layer: 10
+  m_Name: Ch5_BossOutsideRestCamp
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1878117489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878117488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31268a18cc44ad840bdc84cfe4b8f035, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Chapter5.Ch5BossCampRestInteractable
+  interactRadius: 2.4
+  restCooldownSeconds: 1.2
+  spriteRenderer: {fileID: 1878117492}
+  customCampfireSprite: {fileID: 0}
+  campLight: {fileID: 0}
+--- !u!114 &1878117490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878117488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b448da156fe846d46be6c87da2dc2a32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Lighting.MoonpetalPointLight2D
+  preset: 0
+  activationMode: 0
+  localOffset: {x: 0, y: 0}
+  outerColor: {r: 1, g: 0.68, b: 0.28, a: 1}
+  coreColor: {r: 1, g: 0.96, b: 0.82, a: 1}
+  radius: 3.2
+  dayIntensity: 0.14
+  nightIntensity: 0.82
+  falloffPower: 2.15
+  coreBoost: 0.55
+  enableGroundPool: 1
+  groundPoolOffset: {x: 0, y: -0.55}
+  groundPoolScale: {x: 2.6, y: 1.35}
+  groundPoolStrength: 0.42
+  flickerSpeed: 4.5
+  flickerAmount: 0.08
+  radiusPulseAmount: 0.04
+  visibilityOwner: {fileID: 0}
+  sharedLightMaterial: {fileID: 0}
+--- !u!58 &1878117491
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878117488}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: -0.1}
+  m_Radius: 0.45
+--- !u!212 &1878117492
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878117488}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 751938039
+  m_SortingLayer: 6
+  m_SortingOrder: 1060
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 0
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!4 &1878117493
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878117488}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.2, y: -10.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1878117494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878117488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
+  targetRenderer: {fileID: 1878117492}
+  isDynamic: 0
+  useSpriteBottomBounds: 0
+  footYOffset: 0
+  orderBias: 0
 --- !u!1 &1890015311
 GameObject:
   m_ObjectHideFlags: 0
@@ -37666,10 +37899,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1890015315}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &1890015315
 SpriteRenderer:
@@ -37718,7 +37951,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -849
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 8161fe9748b3d4541867435d098bcf92, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -37746,7 +37979,7 @@ GameObject:
   - component: {fileID: 1893377199}
   - component: {fileID: 1893377204}
   - component: {fileID: 1893377205}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_DoubleStoneChair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37812,11 +38045,11 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.35}
+  m_Offset: {x: 0.03125, y: -0.6875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -37826,7 +38059,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.2, y: 1.5}
+  m_Size: {x: 2.5625, y: 0.65625}
   m_EdgeRadius: 0
 --- !u!114 &1893377201
 MonoBehaviour:
@@ -37840,10 +38073,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1893377202}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &1893377202
 SpriteRenderer:
@@ -37892,7 +38125,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -1458
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 72ee950126c86d247b8fbcfe332c8fd5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -37981,7 +38214,7 @@ GameObject:
   - component: {fileID: 1918729848}
   - component: {fileID: 1918729847}
   - component: {fileID: 1918729852}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_OriginFlowerbed
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38047,11 +38280,11 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.52}
+  m_Offset: {x: 0.03125, y: -0.8125}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -38061,7 +38294,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.6, y: 2.5}
+  m_Size: {x: 3.5, y: 1.28125}
   m_EdgeRadius: 0
 --- !u!114 &1918729849
 MonoBehaviour:
@@ -38075,10 +38308,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1918729850}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &1918729850
 SpriteRenderer:
@@ -38127,7 +38360,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -1304
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 681e6abf3d3e789488e33c024ba6b704, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -38263,7 +38496,7 @@ GameObject:
   - component: {fileID: 1941670306}
   - component: {fileID: 1941670305}
   - component: {fileID: 1941670304}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinBrazier_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38379,7 +38612,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.85}
+  m_Offset: {x: 0.03125, y: -0.90625}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -38389,7 +38622,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 0.5}
+  m_Size: {x: 0.9375, y: 0.46875}
   m_EdgeRadius: 0
 --- !u!114 &1941670307
 MonoBehaviour:
@@ -38403,10 +38636,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1941670308}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &1941670308
 SpriteRenderer:
@@ -38455,7 +38688,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -945
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e4fbb3f3389098c4cb4456a64b31927b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -38527,7 +38760,7 @@ GameObject:
   - component: {fileID: 1996533123}
   - component: {fileID: 1996533122}
   - component: {fileID: 1996533121}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinBrazier_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -38643,7 +38876,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.85}
+  m_Offset: {x: 0.03125, y: -0.90625}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -38653,7 +38886,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.8, y: 0.5}
+  m_Size: {x: 0.9375, y: 0.46875}
   m_EdgeRadius: 0
 --- !u!114 &1996533124
 MonoBehaviour:
@@ -38667,10 +38900,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 1996533125}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &1996533125
 SpriteRenderer:
@@ -38719,7 +38952,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -65
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e4fbb3f3389098c4cb4456a64b31927b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -45689,7 +45922,7 @@ GameObject:
   - component: {fileID: 2076353938}
   - component: {fileID: 2076353937}
   - component: {fileID: 2076353936}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinWall_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45774,7 +46007,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.82}
+  m_Offset: {x: 0, y: -0.96875}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -45784,7 +46017,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 3.6, y: 0.85}
+  m_Size: {x: 3.5625, y: 0.59375}
   m_EdgeRadius: 0
 --- !u!114 &2076353938
 MonoBehaviour:
@@ -45798,10 +46031,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 2076353939}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.1025
   orderBias: 0
 --- !u!212 &2076353939
 SpriteRenderer:
@@ -45850,7 +46083,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -933
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 00328bd32fd16594e86042905297ba8e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -45876,7 +46109,7 @@ GameObject:
   - component: {fileID: 2082278870}
   - component: {fileID: 2082278869}
   - component: {fileID: 2082278868}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Ch5_RuinPillar_Broken_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45961,7 +46194,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -1.42}
+  m_Offset: {x: -0.03125, y: -1.65625}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -45971,7 +46204,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.45, y: 0.65}
+  m_Size: {x: 2.125, y: 0.59375}
   m_EdgeRadius: 0
 --- !u!114 &2082278870
 MonoBehaviour:
@@ -45985,10 +46218,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 2082278871}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &2082278871
 SpriteRenderer:
@@ -46037,7 +46270,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -1584
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 35adcffd1b32b0549b91eacdf5ac92f6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -46125,10 +46358,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 2083855983}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &2083855983
 SpriteRenderer:
@@ -46177,7 +46410,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: 1431
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: fa3e3e236b9be2048b85212e13524dc1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -46265,10 +46498,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
-  targetRenderer: {fileID: 0}
+  targetRenderer: {fileID: 2099160166}
   isDynamic: 0
   useSpriteBottomBounds: 1
-  footYOffset: 0
+  footYOffset: 0.04
   orderBias: 0
 --- !u!212 &2099160166
 SpriteRenderer:
@@ -46317,7 +46550,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 0
+  m_SortingOrder: -1189
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: fa3e3e236b9be2048b85212e13524dc1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -46344,7 +46577,8 @@ GameObject:
   - component: {fileID: 2126938393}
   - component: {fileID: 2126938392}
   - component: {fileID: 2126938390}
-  m_Layer: 0
+  - component: {fileID: 2126938396}
+  m_Layer: 10
   m_Name: Ch5_Mirror_South_Mara
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46419,7 +46653,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 751938039
   m_SortingLayer: 6
-  m_SortingOrder: 220
+  m_SortingOrder: 354
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 41b008d361c26b3468a44d5502bd287d, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -46526,7 +46760,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.25}
+  m_Offset: {x: 0.03125, y: -1.03125}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -46536,7 +46770,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.25, y: 1.15}
+  m_Size: {x: 1.1875, y: 0.59375}
   m_EdgeRadius: 0
 --- !u!4 &2126938395
 Transform:
@@ -46553,6 +46787,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1470478730}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2126938396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2126938389}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a947cae90abc91a48b1b72cac786bd31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MoonpetalValley.Core.YSortRenderer
+  targetRenderer: {fileID: 2126938391}
+  isDynamic: 0
+  useSpriteBottomBounds: 1
+  footYOffset: 0.16499999
+  orderBias: 0
 --- !u!1 &2128402261
 GameObject:
   m_ObjectHideFlags: 0
@@ -46626,3 +46877,4 @@ SceneRoots:
   - {fileID: 1727145751}
   - {fileID: 968446423}
   - {fileID: 1253896924}
+  - {fileID: 1878117493}

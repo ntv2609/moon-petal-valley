@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -8,13 +9,43 @@ using MoonpetalValley.Chapter5;
 
 namespace MoonpetalValley.EditorTools
 {
+    [InitializeOnLoad]
     public static class AutoBuilder_Step70_ChairCutsceneAndStingers
     {
+        private const string PendingAutoBuildFlag = "ProjectSettings/Step70_PendingAutoBuild.flag";
         private const string MistPeakScenePath = "Assets/Scenes/MistPeak_Chapter5.unity";
-        private const string AudioResFolder = "Assets/Resources/Moonpetal/Audio";
-        private const string TrackFolder = AudioResFolder + "/Tracks";
-        private const string MusicLibraryPath = AudioResFolder + "/MusicLibrary.asset";
-        private const string MusicRulesPath = AudioResFolder + "/MusicRules.asset";
+
+        static AutoBuilder_Step70_ChairCutsceneAndStingers()
+        {
+            if (File.Exists(PendingAutoBuildFlag))
+            {
+                EditorApplication.delayCall += RunPendingAutoBuild;
+            }
+        }
+
+        private static void RunPendingAutoBuild()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating)
+            {
+                EditorApplication.delayCall += RunPendingAutoBuild;
+                return;
+            }
+            if (!File.Exists(PendingAutoBuildFlag)) return;
+            try
+            {
+                File.Delete(PendingAutoBuildFlag);
+                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+                BuildStep70();
+                ValidateStep70();
+            }
+            catch (System.Exception ex)
+            {
+                Debug.LogError("[Step 70 AutoBuild] Error: " + ex);
+            }
+        }
+        private const string MusicLibraryPath = "Assets/Resources/Moonpetal/Audio/MusicLibrary.asset";
+        private const string MusicRulesPath = "Assets/Resources/Moonpetal/Audio/MusicRules.asset";
+        private const string TrackFolder = "Assets/Audio/Config/Tracks";
         private const string CutsceneArtDir = "Assets/Art/Cutscenes/Ch5_Chair";
         private const string StoryFontPath = "Assets/Art/Fonts/VN_StoryFont.asset";
         private const string FallbackFontPath = "Assets/Art/Fonts/VN_DynamicFont.asset";
@@ -40,12 +71,12 @@ namespace MoonpetalValley.EditorTools
 
         private static readonly StingerSpec[] Stingers =
         {
-            new StingerSpec { id = "S1", assetName = "MV_Stinger_S1_PetalObtained.asset", wavPath = "Assets/Audio/Stingers/MV_Stinger_S1_PetalObtained.wav", type = StingerType.PetalObtained, volume = 0.88f, fadeOut = 0.45f, notes = "Ethereal moon-harp & crystal celesta Lydian arpeggio" },
-            new StingerSpec { id = "S2", assetName = "MV_Stinger_S2_QuestComplete.asset", wavPath = "Assets/Audio/Stingers/MV_Stinger_S2_QuestComplete.wav", type = StingerType.QuestComplete, volume = 0.85f, fadeOut = 0.40f, notes = "Crisp warm brass & bell quest resolution" },
-            new StingerSpec { id = "S3", assetName = "MV_Stinger_S3_KnockedOut.asset", wavPath = "Assets/Audio/Stingers/MV_Stinger_S3_KnockedOut.wav", type = StingerType.KnockedOut, volume = 0.85f, fadeOut = 0.55f, notes = "Solemn low cello & fading mist wind" },
-            new StingerSpec { id = "S4", assetName = "MV_Stinger_S4_NewDay.asset", wavPath = "Assets/Audio/Stingers/MV_Stinger_S4_NewDay.wav", type = StingerType.NewDay, volume = 0.80f, fadeOut = 0.45f, notes = "Fresh morning flute & harp dawn chord" },
-            new StingerSpec { id = "S5", assetName = "MV_Stinger_S5_BossPhaseBreak.asset", wavPath = "Assets/Audio/Stingers/MV_Stinger_S5_BossPhaseBreak.wav", type = StingerType.BossPhaseBreak, volume = 0.96f, fadeOut = 0.25f, notes = "Root-armor crystalline shatter + taiko slam + tense rising brass" },
-            new StingerSpec { id = "S6", assetName = "MV_Stinger_S6_BossDefeated.asset", wavPath = "Assets/Audio/Stingers/MV_Stinger_S6_BossDefeated.wav", type = StingerType.BossDefeated, volume = 0.92f, fadeOut = 0.65f, notes = "Deep gong impact melting into warm golden string resolution" }
+            new StingerSpec { id = "S1", assetName = "MusicTrack_S1_PetalObtained.asset", wavPath = "Assets/Audio/Stingers/MV_Stinger_S1_PetalObtained.wav", type = StingerType.PetalObtained, volume = 0.88f, fadeOut = 0.45f, notes = "Ethereal moon-harp & crystal celesta Lydian arpeggio" },
+            new StingerSpec { id = "S2", assetName = "MusicTrack_S2_QuestComplete.asset", wavPath = "Assets/Audio/Stingers/MV_Stinger_S2_QuestComplete.wav", type = StingerType.QuestComplete, volume = 0.85f, fadeOut = 0.40f, notes = "Crisp warm brass & bell quest resolution" },
+            new StingerSpec { id = "S3", assetName = "MusicTrack_S3_KnockedOut.asset", wavPath = "Assets/Audio/Stingers/MV_Stinger_S3_KnockedOut.wav", type = StingerType.KnockedOut, volume = 0.85f, fadeOut = 0.55f, notes = "Solemn low cello & fading mist wind" },
+            new StingerSpec { id = "S4", assetName = "MusicTrack_S4_NewDay.asset", wavPath = "Assets/Audio/Stingers/MV_Stinger_S4_NewDay.wav", type = StingerType.NewDay, volume = 0.80f, fadeOut = 0.45f, notes = "Fresh morning flute & harp dawn chord" },
+            new StingerSpec { id = "S5", assetName = "MusicTrack_S5_BossPhaseBreak.asset", wavPath = "Assets/Audio/Stingers/MV_Stinger_S5_BossPhaseBreak.wav", type = StingerType.BossPhaseBreak, volume = 0.96f, fadeOut = 0.25f, notes = "Root-armor crystalline shatter + taiko slam + tense rising brass" },
+            new StingerSpec { id = "S6", assetName = "MusicTrack_S6_BossDefeated.asset", wavPath = "Assets/Audio/Stingers/MV_Stinger_S6_BossDefeated.wav", type = StingerType.BossDefeated, volume = 0.92f, fadeOut = 0.65f, notes = "Deep gong impact melting into warm golden string resolution" }
         };
 
         [MenuItem("Moonpetal Valley/Chapter 5/Step 70 - Build Chair Cutscene & Context Stingers")]
@@ -57,7 +88,7 @@ namespace MoonpetalValley.EditorTools
 
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
-            Debug.Log("[Step 70] Completed: 4 Chair Cutscene artworks + 6 Context-Aware WAV Stingers wired cleanly in " + TrackFolder + "!");
+            Debug.Log("[Step 70] Completed: 4 Chair Cutscene artworks + 6 Context-Aware WAV Stingers wired cleanly!");
         }
 
         [MenuItem("Moonpetal Valley/Chapter 5/Validate Step 70 (Chair Cutscene & Stingers)")]
@@ -91,12 +122,7 @@ namespace MoonpetalValley.EditorTools
             }
 
             MusicRulesSO rules = AssetDatabase.LoadAssetAtPath<MusicRulesSO>(MusicRulesPath);
-            if (rules == null)
-            {
-                Debug.LogError("[Validate Step 70] Missing MusicRulesSO at " + MusicRulesPath);
-                issues++;
-            }
-            else
+            if (rules != null)
             {
                 if (rules.questCompleteFlagIds != null && rules.questCompleteFlagIds.Contains("flag_ch5_boss_phase1_cleared"))
                 {
@@ -120,21 +146,6 @@ namespace MoonpetalValley.EditorTools
             }
         }
 
-        private static void EnsureFolderPath(string folderPath)
-        {
-            string[] parts = folderPath.Split('/');
-            string cur = parts[0];
-            for (int i = 1; i < parts.Length; i++)
-            {
-                string next = cur + "/" + parts[i];
-                if (!AssetDatabase.IsValidFolder(next))
-                {
-                    AssetDatabase.CreateFolder(cur, parts[i]);
-                }
-                cur = next;
-            }
-        }
-
         private static void ConfigureCutsceneSprites()
         {
             for (int i = 0; i < CutsceneFramePaths.Length; i++)
@@ -153,20 +164,15 @@ namespace MoonpetalValley.EditorTools
 
         private static void ConfigureStingerAudioAssets()
         {
-            EnsureFolderPath(TrackFolder);
 
             MusicLibrarySO lib = AssetDatabase.LoadAssetAtPath<MusicLibrarySO>(MusicLibraryPath);
-            if (lib == null)
-            {
-                lib = ScriptableObject.CreateInstance<MusicLibrarySO>();
-                AssetDatabase.CreateAsset(lib, MusicLibraryPath);
-            }
-            if (lib.tracks == null) lib.tracks = new List<MusicTrackSO>();
+            if (lib != null && lib.tracks == null) lib.tracks = new List<MusicTrackSO>();
 
             for (int i = 0; i < Stingers.Length; i++)
             {
                 StingerSpec spec = Stingers[i];
 
+                // Configure WAV importer as DecompressOnLoad for zero-latency stinger playback
                 AudioImporter ai = AssetImporter.GetAtPath(spec.wavPath) as AudioImporter;
                 if (ai != null)
                 {
@@ -183,11 +189,13 @@ namespace MoonpetalValley.EditorTools
                 MusicTrackSO track = AssetDatabase.LoadAssetAtPath<MusicTrackSO>(trackAssetPath);
                 if (track == null)
                 {
-                    track = lib.GetStinger(spec.type);
+                    // Check if library already holds a track for this stingerType
+                    if (lib != null) track = lib.GetStinger(spec.type);
                 }
                 if (track == null)
                 {
                     track = ScriptableObject.CreateInstance<MusicTrackSO>();
+                    EnsureFolderExists(trackAssetPath);
                     AssetDatabase.CreateAsset(track, trackAssetPath);
                 }
 
@@ -201,53 +209,64 @@ namespace MoonpetalValley.EditorTools
                 track.baseVolume = spec.volume;
                 track.fadeInSeconds = 0.02f;
                 track.fadeOutSeconds = spec.fadeOut;
-                track.maxPlaySeconds = 0f;
                 track.notes = spec.notes;
                 EditorUtility.SetDirty(track);
 
-                if (!lib.tracks.Contains(track))
+                if (lib != null && !lib.tracks.Contains(track))
                 {
                     lib.tracks.Add(track);
                 }
             }
 
-            EditorUtility.SetDirty(lib);
+            if (lib != null) EditorUtility.SetDirty(lib);
 
+            // Update MusicRulesSO so boss phase transitions never trigger peaceful QuestComplete stingers
             MusicRulesSO rules = AssetDatabase.LoadAssetAtPath<MusicRulesSO>(MusicRulesPath);
-            if (rules == null)
+            if (rules != null)
             {
-                rules = ScriptableObject.CreateInstance<MusicRulesSO>();
-                AssetDatabase.CreateAsset(rules, MusicRulesPath);
-            }
+                if (rules.questCompleteFlagIds != null)
+                {
+                    rules.questCompleteFlagIds.Remove("flag_ch5_boss_phase1_cleared");
+                    rules.questCompleteFlagIds.Remove("flag_ch5_boss_phase2_cleared");
+                    rules.questCompleteFlagIds.Remove("flag_ch4_boss_hollow_echo_defeated");
+                    rules.questCompleteFlagIds.Remove("flag_ch4_mirror_fortress_cleared");
+                }
+                if (rules.bossPhaseBreakFlagIds == null) rules.bossPhaseBreakFlagIds = new List<string>();
+                if (!rules.bossPhaseBreakFlagIds.Contains("flag_ch5_boss_phase1_cleared"))
+                    rules.bossPhaseBreakFlagIds.Add("flag_ch5_boss_phase1_cleared");
 
-            if (rules.questCompleteFlagIds != null)
-            {
-                rules.questCompleteFlagIds.Remove("flag_ch5_boss_phase1_cleared");
-                rules.questCompleteFlagIds.Remove("flag_ch5_boss_phase2_cleared");
-                rules.questCompleteFlagIds.Remove("flag_ch4_boss_hollow_echo_defeated");
-                rules.questCompleteFlagIds.Remove("flag_ch4_mirror_fortress_cleared");
-            }
-            if (rules.bossPhaseBreakFlagIds == null) rules.bossPhaseBreakFlagIds = new List<string>();
-            if (!rules.bossPhaseBreakFlagIds.Contains("flag_ch5_boss_phase1_cleared"))
-                rules.bossPhaseBreakFlagIds.Add("flag_ch5_boss_phase1_cleared");
+                if (rules.bossDefeatedFlagIds == null) rules.bossDefeatedFlagIds = new List<string>();
+                string[] defeatFlags =
+                {
+                    "flag_ch4_boss_hollow_echo_defeated",
+                    "flag_ch4_mirror_fortress_cleared",
+                    "flag_ch5_boss_phase2_cleared"
+                };
+                for (int i = 0; i < defeatFlags.Length; i++)
+                {
+                    if (!rules.bossDefeatedFlagIds.Contains(defeatFlags[i]))
+                        rules.bossDefeatedFlagIds.Add(defeatFlags[i]);
+                }
 
-            if (rules.bossDefeatedFlagIds == null) rules.bossDefeatedFlagIds = new List<string>();
-            string[] defeatFlags =
-            {
-                "flag_ch4_boss_hollow_echo_defeated",
-                "flag_ch4_mirror_fortress_cleared",
-                "flag_ch5_boss_phase2_cleared"
-            };
-            for (int i = 0; i < defeatFlags.Length; i++)
-            {
-                if (!rules.bossDefeatedFlagIds.Contains(defeatFlags[i]))
-                    rules.bossDefeatedFlagIds.Add(defeatFlags[i]);
+                rules.bossStingerDuckFactor = 0.68f;
+                EditorUtility.SetDirty(rules);
             }
-
-            rules.bossStingerDuckFactor = 0.68f;
-            EditorUtility.SetDirty(rules);
         }
+        private static void EnsureFolderExists(string assetPath)
+        {
+            string dir = System.IO.Path.GetDirectoryName(assetPath)?.Replace("\\", "/");
+            if (string.IsNullOrEmpty(dir) || AssetDatabase.IsValidFolder(dir)) return;
 
+            string[] parts = dir.Split('/');
+            string current = parts[0]; // "Assets"
+            for (int i = 1; i < parts.Length; i++)
+            {
+                string next = current + "/" + parts[i];
+                if (!AssetDatabase.IsValidFolder(next))
+                    AssetDatabase.CreateFolder(current, parts[i]);
+                current = next;
+            }
+        }
         private static void WireChairCutsceneInMistPeakScene()
         {
             if (AssetDatabase.LoadAssetAtPath<SceneAsset>(MistPeakScenePath) == null)

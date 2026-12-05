@@ -464,7 +464,30 @@ namespace MoonpetalValley.Chapter5
                 GameRoot.Instance.Audio.PlayCh4MistWardenAwakenSfx();
             }
 
-            // Allies disperse from behind Wen to hold their 3 Stone Mirrors
+            // Full boss room reset: always restart from Phase 1 with fresh Stone Mirrors
+            StoryFlagManager flags = GameRoot.Instance != null ? GameRoot.Instance.Flags : null;
+            if (flags != null && flags.HasFlag(Chapter5StateManager.FlagCh5BossPhase1Cleared))
+            {
+                flags.SetFlag(Chapter5StateManager.FlagCh5BossPhase1Cleared, false);
+            }
+            if (_phase2Controller != null)
+            {
+                _phase2Controller.ResetPhase2ForRetry();
+            }
+            if (stoneMirrors != null)
+            {
+                for (int i = 0; i < stoneMirrors.Length; i++)
+                {
+                    if (stoneMirrors[i] != null)
+                    {
+                        stoneMirrors[i].ResetForRetry();
+                        stoneMirrors[i].SetHeldByAlly(false);
+                        stoneMirrors[i].SetEncounterActive(true);
+                    }
+                }
+            }
+
+            // Allies disperse from behind Wen to hold their 3 reset Stone Mirrors
             if (mirrorAllies != null && stoneMirrors != null)
             {
                 int count = Mathf.Min(mirrorAllies.Length, stoneMirrors.Length);
@@ -480,6 +503,7 @@ namespace MoonpetalValley.Chapter5
             bool awakenDone = false;
             if (bossAnimator != null)
             {
+                bossAnimator.SetRootArmorVisible(true);
                 if (_player != null) bossAnimator.SetFacing((_player.transform.position - transform.position).normalized);
                 bossAnimator.PlayOneShot(MistWardenAnimState.Awaken, 9f, true, () => awakenDone = true);
             }
@@ -495,51 +519,25 @@ namespace MoonpetalValley.Chapter5
                 yield return null;
             }
 
-            StoryFlagManager flags = GameRoot.Instance != null ? GameRoot.Instance.Flags : null;
-            bool phase1Cleared = flags != null && flags.HasFlag(Chapter5StateManager.FlagCh5BossPhase1Cleared);
-
-            if (phase1Cleared)
+            _convergenceTimer = 0f;
+            _attackTimer = 1.85f;
+            _state = MistWardenCombatState.Phase1_AlliesHoldMirror;
+            if (bossAnimator != null)
             {
-                SetAllMirrorsArmorBroken();
-                if (bossAnimator != null)
-                {
-                    bossAnimator.SetRootArmorVisible(false);
-                    bossAnimator.PlayLoop(MistWardenAnimState.Idle, 7f);
-                }
-                _state = MistWardenCombatState.Phase2_Ready;
-                if (GameRoot.Instance != null && GameRoot.Instance.State != null)
-                {
-                    GameRoot.Instance.State.SetState(GameState.Gameplay);
-                }
-                if (_phase2Controller != null)
-                {
-                    _phase2Controller.BeginPhase2();
-                }
-                GameEventBus.RaiseToastRequested("[!] Mọi lối thoát đã phong ấn! Đồng minh tản ra giữ gương — Mist Warden bước vào Pha II!");
+                bossAnimator.SetRootArmorVisible(true);
+                bossAnimator.PlayLoop(MistWardenAnimState.Idle, 7f);
             }
-            else
+            if (bossHud != null)
             {
-                SetMirrorsEncounterActive(true);
-                _convergenceTimer = 0f;
-                _attackTimer = 1.85f;
-                _state = MistWardenCombatState.Phase1_AlliesHoldMirror;
-                if (bossAnimator != null)
-                {
-                    bossAnimator.SetRootArmorVisible(true);
-                    bossAnimator.PlayLoop(MistWardenAnimState.Idle, 7f);
-                }
-                if (bossHud != null)
-                {
-                    bossHud.ResetBarImmediate();
-                    bossHud.Show(true);
-                    bossHud.UpdatePhase1Armor(0, true, 0f);
-                }
-                if (GameRoot.Instance != null && GameRoot.Instance.State != null)
-                {
-                    GameRoot.Instance.State.SetState(GameState.Gameplay);
-                }
-                GameEventBus.RaiseToastRequested("[!] Mọi lối thoát đã phong ấn! Ông Bach, Ông Kael & Bà Mara đang tản ra giữ 3 Gương Đá!");
+                bossHud.ResetBarImmediate();
+                bossHud.Show(true);
+                bossHud.UpdatePhase1Armor(0, true, 0f);
             }
+            if (GameRoot.Instance != null && GameRoot.Instance.State != null)
+            {
+                GameRoot.Instance.State.SetState(GameState.Gameplay);
+            }
+            GameEventBus.RaiseToastRequested("[!] Mọi lối thoát đã phong ấn! Ông Bach, Ông Kael & Bà Mara chia ra giữ 3 Gương Đá — xoay đủ 3 gương để đánh lại từ Pha I!");
         }
 
         private IEnumerator AwakenBossRoutine()
@@ -1340,7 +1338,11 @@ namespace MoonpetalValley.Chapter5
 
             transform.position = new Vector3(homeAnchor.x, homeAnchor.y, 0f);
 
-            bool phase1Cleared = flags != null && flags.HasFlag(Chapter5StateManager.FlagCh5BossPhase1Cleared);
+            // Reset full boss room back to Phase 1 (Root Armor restored + 3 Stone Mirrors reset)
+            if (flags != null && flags.HasFlag(Chapter5StateManager.FlagCh5BossPhase1Cleared))
+            {
+                flags.SetFlag(Chapter5StateManager.FlagCh5BossPhase1Cleared, false);
+            }
             bool alliesArrived = flags != null && flags.HasFlag(Chapter5StateManager.FlagCh5AlliesArrived);
 
             _state = MistWardenCombatState.Dormant;
@@ -1348,15 +1350,11 @@ namespace MoonpetalValley.Chapter5
             if (bossAnimator != null)
             {
                 if (bossAnimator.Renderer != null) bossAnimator.Renderer.color = Color.white;
-                bossAnimator.SetRootArmorVisible(!phase1Cleared);
+                bossAnimator.SetRootArmorVisible(true);
                 bossAnimator.PlayLoop(MistWardenAnimState.Idle, 5f);
             }
 
-            if (phase1Cleared)
-            {
-                SetAllMirrorsArmorBroken();
-            }
-            else if (stoneMirrors != null)
+            if (stoneMirrors != null)
             {
                 for (int i = 0; i < stoneMirrors.Length; i++)
                 {
