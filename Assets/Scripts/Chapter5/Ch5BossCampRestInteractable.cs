@@ -1,27 +1,25 @@
 using UnityEngine;
 using MoonpetalValley.Core;
 using MoonpetalValley.Lighting;
-using MoonpetalValley.Player;
-using MoonpetalValley.VFX;
 
 namespace MoonpetalValley.Chapter5
 {
     /// <summary>
-    /// Cozy campfire rest spot placed outside the Mist Warden boss room in MistPeak_Chapter5.
-    /// Allows Wen to fully restore Light HP and Stamina before entering or retrying the boss fight.
+    /// Lua trai nghi ngoi tai khu vuc trung tam san phia Nam trong MistPeak_Chapter5.
+    /// Dung chung sprite lua trai Chuong 4 (ch4_camp_firepit.png) va kich hoat co che
+    /// ngu qua ngay moi + hoi day 100% Mau Anh Sang & The Luc giong cac chuong khac.
     /// </summary>
     public class Ch5BossCampRestInteractable : MonoBehaviour, IInteractable
     {
         [Header("Interaction")]
-        [SerializeField] private float interactRadius = 2.4f;
-        [SerializeField] private float restCooldownSeconds = 1.2f;
+        [SerializeField] private float interactRadius = 2.45f;
+        [SerializeField] private string promptLabel = "Ngủ Cạnh Lửa Trại (Qua Ngày Mới)";
 
         [Header("Visuals")]
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private Sprite customCampfireSprite;
         [SerializeField] private MoonpetalPointLight2D campLight;
 
-        private float _lastRestTime = -10f;
         private float _flickerPhase;
         private SpriteRenderer _glowSr;
         private Texture2D _fallbackCampTex;
@@ -36,18 +34,18 @@ namespace MoonpetalValley.Chapter5
                 if (!gameObject.activeInHierarchy) return false;
                 if (Chapter5StateManager.Instance != null && Chapter5StateManager.Instance.IsBossEncounterActive)
                     return false;
-                if (GameRoot.Instance != null && GameRoot.Instance.State != null && !GameRoot.Instance.State.IsGameplayActive)
+                if (GameRoot.Instance == null || GameRoot.Instance.State == null)
                     return false;
-                return true;
+                return GameRoot.Instance.State.IsGameplayActive;
             }
         }
 
         public float InteractRadius => interactRadius;
         public Vector2 InteractionWorldPosition => (Vector2)transform.position;
-        public Vector3 PointerAnchorPosition => transform.position + new Vector3(0f, 1.15f, 0f);
-        public string InteractionPromptLabel => "[E] Nghỉ hồi sức bên lửa trại (Đầy Máu & Thể Lực)";
+        public Vector3 PointerAnchorPosition => transform.position + new Vector3(0f, 0.95f, 0f);
+        public string InteractionPromptLabel => string.IsNullOrEmpty(promptLabel) ? "Ngủ Cạnh Lửa Trại (Qua Ngày Mới)" : promptLabel;
 
-        public void Configure(Sprite campfireSprite, float radius = 2.4f)
+        public void Configure(Sprite campfireSprite, float radius = 2.45f)
         {
             customCampfireSprite = campfireSprite;
             interactRadius = radius;
@@ -92,27 +90,9 @@ namespace MoonpetalValley.Chapter5
         public void Interact()
         {
             if (!CanInteract) return;
-            if (Time.unscaledTime - _lastRestTime < restCooldownSeconds) return;
-            _lastRestTime = Time.unscaledTime;
+            if (GameRoot.Instance == null || GameRoot.Instance.Sleep == null) return;
 
-            if (GameRoot.Instance != null && GameRoot.Instance.Stats != null)
-            {
-                GameRoot.Instance.Stats.RestoreStats(999, 999, true);
-            }
-            if (GameRoot.Instance != null && GameRoot.Instance.Audio != null)
-            {
-                GameRoot.Instance.Audio.PlayHealSfx();
-            }
-
-            PlayerController2D player = FindAnyObjectByType<PlayerController2D>();
-            Vector3 vfxPos = player != null ? player.transform.position + new Vector3(0f, 0.35f, 0f) : transform.position + new Vector3(0f, 0.35f, 0f);
-            CombatFeedbackVfxController vfx = CombatFeedbackVfxController.GetOrCreate();
-            if (vfx != null)
-            {
-                vfx.TriggerHealVfx(vfxPos, new Color(1.0f, 0.88f, 0.54f, 1.0f), true);
-            }
-
-            GameEventBus.RaiseToastRequested("Wen đã nghỉ hồi sức bên lửa trại — Đầy Máu Ánh Sáng & Thể Lực! Sẵn sàng tiến vào phòng Boss.");
+            GameRoot.Instance.Sleep.TriggerNormalSleep();
         }
 
         public void HideLegacyPrompt() { }
@@ -205,7 +185,6 @@ namespace MoonpetalValley.Chapter5
                 }
             }
 
-            // Stone ring & logs
             for (int y = 4; y <= 14; y++)
             {
                 for (int x = 5; x <= 26; x++)
@@ -229,7 +208,6 @@ namespace MoonpetalValley.Chapter5
                 }
             }
 
-            // Layered warm flame
             for (int y = 9; y <= 26; y++)
             {
                 float ny = (y - 9f) / 17f;
@@ -248,7 +226,7 @@ namespace MoonpetalValley.Chapter5
             }
 
             _fallbackCampTex.Apply();
-            _fallbackCampSprite = Sprite.Create(_fallbackCampTex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.25f), 20f);
+            _fallbackCampSprite = Sprite.Create(_fallbackCampTex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 16f);
         }
 
         private void BuildGlowSprite()

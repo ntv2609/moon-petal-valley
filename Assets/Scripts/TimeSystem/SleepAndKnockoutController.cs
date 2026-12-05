@@ -59,12 +59,31 @@ namespace MoonpetalValley.TimeSystem
             string active = SceneManager.GetActiveScene().name;
             bool inCh2 = active == Chapter2StateManager.Chapter2SceneName || active == Chapter2StateManager.WestSwampSceneName;
             bool inCh4 = active == Chapter4StateManager.NorthForestSceneName;
-            string title = inCh4 ? "NGHỈ NGƠI TẠI TRẠI BÌA RỪNG BẮC" : (inCh2 ? "NGHỈ NGƠI TẠI LỀU TẠM BỜ ĐÔNG" : "NGHỈ NGƠI TRONG NHÀ KÍNH");
-            string msg = inCh4
-                ? "Bạn nghỉ ngơi bên bếp lửa ấm của Ông Bach và Linh...\nThể lực hồi đầy 100%, sẵn sàng tiếp tục tiến vào Rừng Sương Cổ."
-                : (inCh2
-                    ? "Bạn nghỉ ngơi yên bình bên tiếng sông rì rào...\nThể lực hồi đầy 100%, đang đón ánh bình minh ngày mới."
-                    : "Bạn nghỉ ngơi yên bình dưới ánh trăng...\nĐang đón ánh bình minh ngày mới.");
+            bool inCh5 = active == Chapter5StateManager.MistPeakSceneName;
+
+            string title;
+            string msg;
+            if (inCh5)
+            {
+                title = "NGHỈ NGƠI BÊN LỬA TRẠI ĐỈNH SƯƠNG";
+                msg = "Bạn ngả lưng bên đống lửa ấm giữa sân Đỉnh Sương...\nThể lực và Máu Ánh Sáng hồi đầy 100%, sẵn sàng đón ngày mới.";
+            }
+            else if (inCh4)
+            {
+                title = "NGHỈ NGƠI TẠI TRẠI BÌA RỪNG BẮC";
+                msg = "Bạn nghỉ ngơi bên bếp lửa ấm của Ông Bach và Linh...\nThể lực hồi đầy 100%, sẵn sàng tiếp tục tiến vào Rừng Sương Cổ.";
+            }
+            else if (inCh2)
+            {
+                title = "NGHỈ NGƠI TẠI LỀU TẠM BỜ ĐÔNG";
+                msg = "Bạn nghỉ ngơi yên bình bên tiếng sông rì rào...\nThể lực hồi đầy 100%, đang đón ánh bình minh ngày mới.";
+            }
+            else
+            {
+                title = "NGHỈ NGƠI TRONG NHÀ KÍNH";
+                msg = "Bạn nghỉ ngơi yên bình dưới ánh trăng...\nĐang đón ánh bình minh ngày mới.";
+            }
+
             StartCoroutine(DayTransitionRoutine(false, title, msg, false));
         }
 
@@ -170,6 +189,15 @@ namespace MoonpetalValley.TimeSystem
             else if (currentScene == Chapter5StateManager.MistPeakSceneName)
             {
                 Vector2 outsidePos = new Vector2(0f, -11.5f);
+                if (!passedOut)
+                {
+                    Ch5BossCampRestInteractable camp = UnityEngine.Object.FindAnyObjectByType<Ch5BossCampRestInteractable>();
+                    if (camp != null)
+                    {
+                        outsidePos = (Vector2)camp.transform.position + new Vector2(0f, -1.55f);
+                    }
+                }
+
                 PlayerController2D player = UnityEngine.Object.FindAnyObjectByType<PlayerController2D>();
                 if (player != null)
                 {
@@ -179,7 +207,8 @@ namespace MoonpetalValley.TimeSystem
                 {
                     WorldSpawnRegistry.Instance.TeleportPlayerTo("Spawn_MistPeakSouth");
                 }
-                if (Ch5MistWardenController.Instance != null)
+
+                if (passedOut && Ch5MistWardenController.Instance != null)
                 {
                     Ch5MistWardenController.Instance.ResetBossRoomOnDefeat(outsidePos);
                 }

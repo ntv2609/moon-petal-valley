@@ -68,6 +68,58 @@ namespace MoonpetalValley.Core
             Chapter3StateManager.FlagCh3Completed
         };
 
+        public static readonly string[] AllChapter3KeepsakeIds =
+        {
+            "ks_mini_hoe",
+            "ks_wooden_spoon",
+            "ks_glow_paper_fish",
+            "ks_post_stamp",
+            "ks_wood_spyglass",
+            "ks_carpenter_pencil",
+            "ks_net_needle"
+        };
+
+        public static readonly string[] Chapter4ProgressionFlags =
+        {
+            Chapter4StateManager.FlagCh4Started,
+            Chapter4StateManager.FlagCh4MetLinhForest,
+            Chapter4StateManager.FlagCh4SilverSickleForged,
+            Chapter4StateManager.FlagCh4Relief1Read,
+            Chapter4StateManager.FlagCh4Relief2Read,
+            Chapter4StateManager.FlagCh4Relief3Read,
+            Chapter4StateManager.FlagCh4MirrorCorridorSolved,
+            Chapter4StateManager.FlagCh4Relief4Read,
+            Chapter4StateManager.FlagCh4FlashbackDone,
+            Chapter4StateManager.FlagCh4LumiAwakened,
+            Chapter4StateManager.FlagCh4Completed,
+            "flag_ch4_thorn_nest_cleared",
+            "flag_ch4_mist_root_center_cut",
+            "flag_ch4_mist_roots_cleared",
+            "flag_ch4_hollow_echo_tip_shown",
+            "flag_ch4_shard_node_0",
+            "flag_ch4_shard_node_1",
+            "flag_ch4_shard_node_2",
+            "flag_ch4_shard_node_3",
+            "flag_ch4_shard_node_4",
+            "flag_ch4_zone_1_cleared",
+            "flag_ch4_zone_2_cleared",
+            "flag_ch4_zone_3_cleared",
+            "flag_ch4_zone_4_cleared"
+        };
+
+        public static readonly string[] Chapter5ProgressionFlags =
+        {
+            Chapter5StateManager.FlagCh5Started,
+            Chapter5StateManager.FlagCh5SoloIntroDone,
+            Chapter5StateManager.FlagCh5AlliesArrived,
+            Chapter5StateManager.FlagCh5BossPhase1Cleared,
+            Chapter5StateManager.FlagCh5BossPhase2Cleared,
+            Chapter5StateManager.FlagCh5ChairSeated,
+            Chapter5StateManager.FlagCh5TenHandsPlanted,
+            Chapter5StateManager.FlagCh5PetalShared,
+            Chapter5StateManager.FlagCh5Completed
+        };
+
         public static void ApplyChapter1PrologueOnly()
         {
             if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
@@ -109,8 +161,12 @@ namespace MoonpetalValley.Core
             var inv = GameRoot.Instance.Inventory;
             if (inv != null)
             {
-                if (!inv.HasItem("item_moon_sickle", 1))
+                if (!inv.HasItem("item_moon_sickle", 1)
+                    && !inv.HasItem("item_moon_sickle_lv2", 1)
+                    && !inv.HasItem("item_silver_moon_sickle", 1))
+                {
                     inv.AddItemById("item_moon_sickle", 1, false);
+                }
                 if (!inv.HasItem("item_moonpetal_seed_core", 1))
                     inv.AddItemById("item_moonpetal_seed_core", 1, false);
             }
@@ -172,34 +228,28 @@ namespace MoonpetalValley.Core
             }
         }
 
-
-        private static readonly string[] Chapter4ProgressionFlags =
+        public static void ApplyChapter3Complete()
         {
-            Chapter4StateManager.FlagCh4Started,
-            Chapter4StateManager.FlagCh4MetLinhForest,
-            Chapter4StateManager.FlagCh4SilverSickleForged,
-            Chapter4StateManager.FlagCh4Relief1Read,
-            Chapter4StateManager.FlagCh4Relief2Read,
-            Chapter4StateManager.FlagCh4Relief3Read,
-            Chapter4StateManager.FlagCh4MirrorCorridorSolved,
-            Chapter4StateManager.FlagCh4Relief4Read,
-            Chapter4StateManager.FlagCh4FlashbackDone,
-            Chapter4StateManager.FlagCh4LumiAwakened,
-            Chapter4StateManager.FlagCh4Completed,
-            "flag_ch4_thorn_nest_cleared",
-            "flag_ch4_mist_root_center_cut",
-            "flag_ch4_mist_roots_cleared",
-            "flag_ch4_hollow_echo_tip_shown",
-            "flag_ch4_shard_node_0",
-            "flag_ch4_shard_node_1",
-            "flag_ch4_shard_node_2",
-            "flag_ch4_shard_node_3",
-            "flag_ch4_shard_node_4",
-            "flag_ch4_zone_1_cleared",
-            "flag_ch4_zone_2_cleared",
-            "flag_ch4_zone_3_cleared",
-            "flag_ch4_zone_4_cleared"
-        };
+            ApplyChapter2Complete();
+            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
+            StoryFlagManager f = GameRoot.Instance.Flags;
+            for (int i = 0; i < Chapter3ProgressionFlags.Length; i++)
+                f.SetFlag(Chapter3ProgressionFlags[i], true);
+
+            if (Chapter3StateManager.Instance != null)
+            {
+                for (int i = 0; i < AllChapter3KeepsakeIds.Length; i++)
+                    Chapter3StateManager.Instance.CollectKeepsake(AllChapter3KeepsakeIds[i], false);
+                Chapter3StateManager.Instance.SyncFromFlagsAndDay();
+            }
+
+            var inv = GameRoot.Instance.Inventory;
+            if (inv != null)
+            {
+                if (!inv.HasItem("item_petal_of_bond", 1))
+                    inv.AddItemById("item_petal_of_bond", 1, false);
+            }
+        }
 
         public static void ClearAllChapter4State()
         {
@@ -215,19 +265,36 @@ namespace MoonpetalValley.Core
             }
         }
 
-
-        public static readonly string[] Chapter5ProgressionFlags =
+        public static void ApplyChapter4Complete()
         {
-            Chapter5StateManager.FlagCh5Started,
-            Chapter5StateManager.FlagCh5SoloIntroDone,
-            Chapter5StateManager.FlagCh5AlliesArrived,
-            Chapter5StateManager.FlagCh5BossPhase1Cleared,
-            Chapter5StateManager.FlagCh5BossPhase2Cleared,
-            Chapter5StateManager.FlagCh5ChairSeated,
-            Chapter5StateManager.FlagCh5TenHandsPlanted,
-            Chapter5StateManager.FlagCh5PetalShared,
-            Chapter5StateManager.FlagCh5Completed
-        };
+            ApplyChapter3Complete();
+            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
+            StoryFlagManager f = GameRoot.Instance.Flags;
+            for (int i = 0; i < Chapter4ProgressionFlags.Length; i++)
+                f.SetFlag(Chapter4ProgressionFlags[i], true);
+
+            var inv = GameRoot.Instance.Inventory;
+            if (inv != null)
+            {
+                if (!inv.HasItem("item_silver_moon_sickle", 1))
+                {
+                    if (inv.HasItem("item_moon_sickle_lv2", 1))
+                        inv.ReplaceItemInPlace("item_moon_sickle_lv2", "item_silver_moon_sickle");
+                    else if (inv.HasItem("item_moon_sickle", 1))
+                        inv.ReplaceItemInPlace("item_moon_sickle", "item_silver_moon_sickle");
+                    else
+                        inv.AddItemById("item_silver_moon_sickle", 1, false);
+                }
+                if (!inv.HasItem("item_petal_of_memory", 1))
+                    inv.AddItemById("item_petal_of_memory", 1, false);
+            }
+
+            if (Chapter4StateManager.Instance != null)
+            {
+                Chapter4StateManager.Instance.SetFlashbackRunning(false);
+                Chapter4StateManager.Instance.SyncFromFlags();
+            }
+        }
 
         public static void ClearAllChapter5State()
         {
@@ -271,6 +338,12 @@ namespace MoonpetalValley.Core
 
             var overlay = UnityEngine.Object.FindAnyObjectByType<NightMarketOverlayController>();
             if (overlay != null) overlay.RefreshVisibility();
+
+            if (Chapter4StateManager.Instance != null)
+                Chapter4StateManager.Instance.SyncFromFlags();
+
+            if (Chapter5StateManager.Instance != null)
+                Chapter5StateManager.Instance.SyncFromFlags();
 
             if (GameRoot.Instance != null && GameRoot.Instance.Quests != null)
             {
