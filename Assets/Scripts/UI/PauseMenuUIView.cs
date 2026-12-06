@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -60,6 +61,8 @@ namespace MoonpetalValley.UI
             if (btnCloseTips != null) btnCloseTips.onClick.AddListener(OnClickCloseTips);
             if (btnMainMenu != null) btnMainMenu.onClick.AddListener(OnClickMainMenu);
             if (btnQuitGame != null) btnQuitGame.onClick.AddListener(OnClickQuitGame);
+
+            EnsurePauseMenuCleanLayout();
         }
 
         private void Update()
@@ -263,10 +266,34 @@ namespace MoonpetalValley.UI
                 Destroy(oldInline.gameObject);
             }
 
-            // Ensure Pause Menu card wraps all buttons cleanly with zero overflow
+            // Ensure Pause Menu card wraps all buttons cleanly with zero duplicates or overflow
             Transform container = btnResume != null ? btnResume.transform.parent : null;
             if (container != null)
             {
+                // Strip any orphaned/duplicate Button children not in the 9 wired Pause Menu buttons
+                HashSet<GameObject> validButtons = new HashSet<GameObject>();
+                if (btnResume != null) validButtons.Add(btnResume.gameObject);
+                if (btnSave != null) validButtons.Add(btnSave.gameObject);
+                if (btnLoad != null) validButtons.Add(btnLoad.gameObject);
+                if (btnMute != null) validButtons.Add(btnMute.gameObject);
+                if (btnDeleteSave != null) validButtons.Add(btnDeleteSave.gameObject);
+                if (btnOpenTips != null) validButtons.Add(btnOpenTips.gameObject);
+                if (btnToggleTutorial != null) validButtons.Add(btnToggleTutorial.gameObject);
+                if (btnMainMenu != null) validButtons.Add(btnMainMenu.gameObject);
+                if (btnQuitGame != null) validButtons.Add(btnQuitGame.gameObject);
+
+                for (int i = container.childCount - 1; i >= 0; i--)
+                {
+                    Transform child = container.GetChild(i);
+                    if (child == null) continue;
+                    Button childBtn = child.GetComponent<Button>();
+                    if (childBtn != null && !validButtons.Contains(child.gameObject))
+                    {
+                        child.gameObject.SetActive(false);
+                        Destroy(child.gameObject);
+                    }
+                }
+
                 VerticalLayoutGroup vlg = container.GetComponent<VerticalLayoutGroup>();
                 if (vlg != null)
                 {
@@ -281,6 +308,12 @@ namespace MoonpetalValley.UI
 
                 Image cardImg = container.GetComponent<Image>();
                 if (cardImg != null) MoonpetalUIStyler.ApplyPanel(cardImg, UIPanelStyle.DarkObsidian);
+
+                RectTransform containerRt = container as RectTransform;
+                if (containerRt != null)
+                {
+                    LayoutRebuilder.ForceRebuildLayoutImmediate(containerRt);
+                }
             }
 
             // Unify every Pause Menu button cleanly (no muddy dark tints)

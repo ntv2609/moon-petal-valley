@@ -143,6 +143,7 @@ namespace MoonpetalValley.Chapter5
 
             if (bossController != null)
             {
+                bossController.ForceEnterPhase2ReadyState();
                 bossController.SetExitLocksActive(true);
             }
 

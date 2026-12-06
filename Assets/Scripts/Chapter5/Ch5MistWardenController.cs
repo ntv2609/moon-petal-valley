@@ -177,6 +177,24 @@ namespace MoonpetalValley.Chapter5
             phase1MinionPrefab = minionPrefab;
         }
 
+        public void ForceEnterPhase2ReadyState()
+        {
+            if (IsDefeated) return;
+            StopAllCoroutines();
+            _state = MistWardenCombatState.Phase2_Ready;
+            _isAttacking = false;
+            _isShowingNarrativeBeat = false;
+            HideTelegraph();
+            HideAllSignalNodes();
+            ClearPhase1Minions();
+            if (bossAnimator != null)
+            {
+                bossAnimator.SetRootArmorVisible(false);
+            }
+            SetAllMirrorsArmorBroken();
+            SnapAlliesToMirrors();
+        }
+
         public void EnterPhase3KneelingState()
         {
             _state = MistWardenCombatState.Phase3_Kneeling;
@@ -428,6 +446,12 @@ namespace MoonpetalValley.Chapter5
 
             if (_player.transform.position.y >= arenaTriggerY)
             {
+                if (flags != null && flags.HasFlag(Chapter5StateManager.FlagCh5BossPhase1Cleared))
+                {
+                    ForceEnterPhase2ReadyState();
+                    if (_phase2Controller != null) _phase2Controller.BeginPhase2();
+                    return;
+                }
                 bool alreadyHasAllies = flags != null && flags.HasFlag(Chapter5StateManager.FlagCh5AlliesArrived);
                 if (alreadyHasAllies)
                 {

@@ -14,11 +14,25 @@ namespace MoonpetalValley.Player
         public bool PausePressed { get; private set; }
         public int HotbarSlotPressed { get; private set; } = -1;
         private static float _suppressMouseActionUntil;
+        private static Vector2 _aiMoveOverride;
+        private static float _aiMoveOverrideUntil;
 
         public static void SuppressMouseAction(float durationSeconds = 0.22f)
         {
             float target = Time.unscaledTime + Mathf.Max(0.05f, durationSeconds);
             if (target > _suppressMouseActionUntil) _suppressMouseActionUntil = target;
+        }
+
+        public static void SetAiMoveOverride(Vector2 move, float durationSeconds = 0.25f)
+        {
+            _aiMoveOverride = move.sqrMagnitude > 1f ? move.normalized : move;
+            _aiMoveOverrideUntil = Time.unscaledTime + Mathf.Max(0.05f, durationSeconds);
+        }
+
+        public static void ClearAiMoveOverride()
+        {
+            _aiMoveOverride = Vector2.zero;
+            _aiMoveOverrideUntil = 0f;
         }
 
         private void OnApplicationFocus(bool hasFocus)
@@ -89,6 +103,17 @@ namespace MoonpetalValley.Player
                 }
             }
 #endif
+
+            if (move.sqrMagnitude > 0.01f)
+            {
+                // Nguoi choi nhan phim WASD that -> uu tien nguoi choi va huy AI override
+                _aiMoveOverride = Vector2.zero;
+                _aiMoveOverrideUntil = 0f;
+            }
+            else if (Time.unscaledTime < _aiMoveOverrideUntil && _aiMoveOverride.sqrMagnitude > 0.001f)
+            {
+                move = _aiMoveOverride;
+            }
 
             MoveInput = move.sqrMagnitude > 1f ? move.normalized : move;
             DashPressed = dash;
