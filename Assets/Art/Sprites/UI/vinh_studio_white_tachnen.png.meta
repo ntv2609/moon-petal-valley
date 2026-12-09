@@ -1,0 +1,379 @@
+fileFormatVersion: 2
+guid: 65b131f16920d79439c6cf939d059c19
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4091702220056301954
+    second: vinh_studio_white_tachnen_0
+  - first:
+      213: 9098482936689830940
+    second: vinh_studio_white_tachnen_1
+  - first:
+      213: 8504939552067166090
+    second: vinh_studio_white_tachnen_2
+  - first:
+      213: -9215182709431068565
+    second: vinh_studio_white_tachnen_3
+  - first:
+      213: -964189843741777974
+    second: vinh_studio_white_tachnen_4
+  - first:
+      213: -1461684339215663295
+    second: vinh_studio_white_tachnen_5
+  - first:
+      213: -5358420659901650061
+    second: vinh_studio_white_tachnen_6
+  - first:
+      213: -7026007955799232256
+    second: vinh_studio_white_tachnen_7
+  - first:
+      213: 4671189072677654042
+    second: vinh_studio_white_tachnen_8
+  - first:
+      213: 1726906721443270765
+    second: vinh_studio_white_tachnen_9
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: vinh_studio_white_tachnen_0
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 418
+        width: 402
+        height: 307
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7eedd6728a5737c0800000000000000
+      internalID: -4091702220056301954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vinh_studio_white_tachnen_1
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 301
+        width: 73
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1ca95c660e444e70800000000000000
+      internalID: 9098482936689830940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vinh_studio_white_tachnen_2
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 300
+        width: 19
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8f1225267d970670800000000000000
+      internalID: 8504939552067166090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vinh_studio_white_tachnen_3
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 301
+        width: 62
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b681a0066281d1080800000000000000
+      internalID: -9215182709431068565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vinh_studio_white_tachnen_4
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 300
+        width: 63
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf5bb312728e92f0800000000000000
+      internalID: -964189843741777974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vinh_studio_white_tachnen_5
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 300
+        width: 61
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14f7c4b76dd07bbe0800000000000000
+      internalID: -1461684339215663295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vinh_studio_white_tachnen_6
+      rect:
+        serializedVersion: 2
+        x: 557
+        y: 300
+        width: 69
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37ba279ccc013a5b0800000000000000
+      internalID: -5358420659901650061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vinh_studio_white_tachnen_7
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 300
+        width: 71
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 001b4855dfa9e7e90800000000000000
+      internalID: -7026007955799232256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vinh_studio_white_tachnen_8
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 301
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1e43ab66b563d040800000000000000
+      internalID: 4671189072677654042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: vinh_studio_white_tachnen_9
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 300
+        width: 52
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d605cdb738437f710800000000000000
+      internalID: 1726906721443270765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      vinh_studio_white_tachnen_0: -4091702220056301954
+      vinh_studio_white_tachnen_1: 9098482936689830940
+      vinh_studio_white_tachnen_2: 8504939552067166090
+      vinh_studio_white_tachnen_3: -9215182709431068565
+      vinh_studio_white_tachnen_4: -964189843741777974
+      vinh_studio_white_tachnen_5: -1461684339215663295
+      vinh_studio_white_tachnen_6: -5358420659901650061
+      vinh_studio_white_tachnen_7: -7026007955799232256
+      vinh_studio_white_tachnen_8: 4671189072677654042
+      vinh_studio_white_tachnen_9: 1726906721443270765
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

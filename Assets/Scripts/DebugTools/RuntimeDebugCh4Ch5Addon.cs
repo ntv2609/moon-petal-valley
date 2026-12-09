@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -12,12 +14,15 @@ using MoonpetalValley.Chapter5;
 namespace MoonpetalValley.DebugTools
 {
     /// <summary>
-    /// Tu dong gan 2 cot Debug con thieu (Chuong 4 & Chuong 5 + Boss + Cutscene Step 70 + Ending)
+    /// Tu dong gan 2 cot Debug (Chuong 4 & Chuong 5 + Boss + Cutscene Step 70 + Ending)
     /// vao bang F1 Debug (RuntimeDebugOverlay) o khoang trong duoi cot Ch2 va cot Ch3.
     /// Khong can sua scene, chi chay trong Editor hoac Debug Build.
     /// </summary>
     public class RuntimeDebugCh4Ch5Addon : MonoBehaviour
     {
+        private const string FlagCh4BossHollowEchoDefeated = "flag_ch4_boss_hollow_echo_defeated";
+        private const string FlagCh4MirrorFortressCleared = "flag_ch4_mirror_fortress_cleared";
+
         private static RuntimeDebugCh4Ch5Addon _instance;
 
         private Transform _panelRoot;
@@ -28,6 +33,10 @@ namespace MoonpetalValley.DebugTools
         private float _retryAttachTimer;
         private float _statusRefreshTimer;
 
+        private string _pendingTargetScene = "";
+        private Action _pendingAfterSceneLoad;
+        private Coroutine _pendingSceneRoutine;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
         {
@@ -36,6 +45,89 @@ namespace MoonpetalValley.DebugTools
             GameObject go = new GameObject("RuntimeDebugCh4Ch5Addon");
             DontDestroyOnLoad(go);
             _instance = go.AddComponent<RuntimeDebugCh4Ch5Addon>();
+        }
+
+        private void OnEnable()
+        {
+            SceneManager.sceneLoaded += HandleSceneLoaded;
+        }
+
+        private void OnDisable()
+        {
+            SceneManager.sceneLoaded -= HandleSceneLoaded;
+        }
+
+        private void OnDestroy()
+        {
+            if (_instance == this) _instance = null;
+        }
+
+        private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (string.IsNullOrEmpty(_pendingTargetScene) || _pendingAfterSceneLoad == null)
+                return;
+
+            if (scene.name != _pendingTargetScene)
+                return;
+
+            Action callback = _pendingAfterSceneLoad;
+            _pendingTargetScene = "";
+            _pendingAfterSceneLoad = null;
+
+            if (_pendingSceneRoutine != null)
+                StopCoroutine(_pendingSceneRoutine);
+            _pendingSceneRoutine = StartCoroutine(RunAfterSceneReadyNextFrame(callback));
+        }
+
+        private IEnumerator RunAfterSceneReadyNextFrame(Action callback)
+        {
+            // Cho dung 1 frame de Awake/Start cua scene moi (Boss, SpawnRegistry, HUD) khoi tao xong
+            yield return null;
+            _pendingSceneRoutine = null;
+            if (callback != null)
+            {
+                callback.Invoke();
+            }
+            FinalizeDebugStateRefresh();
+        }
+
+        private void ExecuteInScene(string sceneName, string spawnId, Action afterSceneReady)
+        {
+            if (SceneManager.GetActiveScene().name == sceneName)
+            {
+                _pendingTargetScene = "";
+                _pendingAfterSceneLoad = null;
+                if (!string.IsNullOrEmpty(spawnId) && WorldSpawnRegistry.Instance != null)
+                {
+                    WorldSpawnRegistry.Instance.TeleportPlayerTo(spawnId);
+                }
+                if (afterSceneReady != null)
+                {
+                    afterSceneReady.Invoke();
+                }
+                FinalizeDebugStateRefresh();
+                return;
+            }
+
+            _pendingTargetScene = sceneName;
+            _pendingAfterSceneLoad = afterSceneReady;
+            EnsureSceneAndSpawn(sceneName, spawnId);
+        }
+
+        private void FinalizeDebugStateRefresh()
+        {
+            if (Chapter4StateManager.Instance != null)
+                Chapter4StateManager.Instance.SyncFromFlags();
+
+            if (Chapter5StateManager.Instance != null)
+                Chapter5StateManager.Instance.SyncFromFlags();
+
+            StoryProgressionPresets.RefreshActiveSceneWorldObjects();
+
+            if (GameRoot.Instance != null && GameRoot.Instance.Quests != null)
+                GameRoot.Instance.Quests.RecomputeObjective();
+
+            RefreshStatusLines();
         }
 
         private void Update()
@@ -200,52 +292,22 @@ namespace MoonpetalValley.DebugTools
         }
 
         // =========================================================================
-        // CHAPTER 4 ACTIONS
+        // CHAPTER 4 FLAG PRESET HELPERS (KHONG CAN SUA CODE GAME NGOAI F1 DEBUG)
         // =========================================================================
-        private void OnClickEnterNorthForest()
+        private static void SetCh4ExtraFlags(StoryFlagManager f, bool shardsCollected, bool mirrorFortressCleared)
         {
-            EnsureSceneAndSpawn(Chapter4StateManager.NorthForestSceneName, "Spawn_ForestEntrance");
-            GameEventBus.RaiseToastRequested("[F1] Đã chuyển tới Rừng Bắc (NorthForest_Chapter4).");
+            if (f == null) return;
+            f.SetFlag("flag_ch4_shard_node_0", shardsCollected);
+            f.SetFlag("flag_ch4_shard_node_1", shardsCollected);
+            f.SetFlag("flag_ch4_shard_node_2", shardsCollected);
+            f.SetFlag("flag_ch4_shard_node_3", shardsCollected);
+            f.SetFlag("flag_ch4_shard_node_4", shardsCollected);
+            f.SetFlag(FlagCh4BossHollowEchoDefeated, mirrorFortressCleared);
+            f.SetFlag(FlagCh4MirrorFortressCleared, mirrorFortressCleared);
         }
 
-        private void OnClickEnterFlashback()
+        private static void ApplyCh4BaseBeforeMirrorFortressFlags()
         {
-            EnsureSceneAndSpawn(Chapter4StateManager.FlashbackSceneName, null);
-            GameEventBus.RaiseToastRequested("[F1] Đã mở scene Hồi Ức 10 Đêm (Flashback_TenNights).");
-        }
-
-        private void OnClickCh4Start()
-        {
-            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
-            StoryProgressionPresets.ApplyChapter3Complete();
-            StoryProgressionPresets.ClearAllChapter4State();
-            StoryProgressionPresets.ClearAllChapter5State();
-            GameRoot.Instance.Flags.SetFlag(Chapter4StateManager.FlagCh4Started, true);
-            if (GameRoot.Instance.Time != null) GameRoot.Instance.Time.SetHour(10.0f);
-            EnsureSceneAndSpawn(Chapter4StateManager.NorthForestSceneName, "Spawn_ForestEntrance");
-            StoryProgressionPresets.RefreshActiveSceneWorldObjects();
-            GameEventBus.RaiseToastRequested("[F1] C4-1: Bắt đầu Chương 4 tại Trại Bìa Rừng Bắc!");
-        }
-
-        private void OnClickCh4SilverForged()
-        {
-            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
-            StoryProgressionPresets.ApplyChapter3Complete();
-            StoryProgressionPresets.ClearAllChapter4State();
-            StoryProgressionPresets.ClearAllChapter5State();
-            StoryFlagManager f = GameRoot.Instance.Flags;
-            f.SetFlag(Chapter4StateManager.FlagCh4Started, true);
-            f.SetFlag(Chapter4StateManager.FlagCh4MetLinhForest, true);
-            f.SetFlag(Chapter4StateManager.FlagCh4SilverSickleForged, true);
-            EnsureSilverSickleInInventory();
-            EnsureSceneAndSpawn(Chapter4StateManager.NorthForestSceneName, "Spawn_ForestEntrance");
-            StoryProgressionPresets.RefreshActiveSceneWorldObjects();
-            GameEventBus.RaiseToastRequested("[F1] C4-2: Đã rèn Liềm Ánh Trăng Bạc — có thể chặt Rễ Sương!");
-        }
-
-        private void OnClickCh4MirrorFortress()
-        {
-            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
             StoryProgressionPresets.ApplyChapter3Complete();
             StoryProgressionPresets.ClearAllChapter4State();
             StoryProgressionPresets.ClearAllChapter5State();
@@ -263,69 +325,137 @@ namespace MoonpetalValley.DebugTools
             f.SetFlag("flag_ch4_zone_2_cleared", true);
             f.SetFlag("flag_ch4_zone_3_cleared", true);
             f.SetFlag("flag_ch4_zone_4_cleared", true);
+            SetCh4ExtraFlags(f, true, false);
+            EnsureSilverSickleInInventory();
+        }
+
+        private static void ApplyFullChapter4CompleteWithExtras()
+        {
+            StoryProgressionPresets.ApplyChapter4Complete();
+            if (GameRoot.Instance != null && GameRoot.Instance.Flags != null)
+            {
+                SetCh4ExtraFlags(GameRoot.Instance.Flags, true, true);
+            }
+            EnsureSilverSickleInInventory();
+        }
+
+        // =========================================================================
+        // CHAPTER 4 ACTIONS
+        // =========================================================================
+        private void OnClickEnterNorthForest()
+        {
+            ExecuteInScene(Chapter4StateManager.NorthForestSceneName, "Spawn_ForestEntrance", () =>
+            {
+                GameEventBus.RaiseToastRequested("[F1] Đã chuyển tới Rừng Bắc (NorthForest_Chapter4).");
+            });
+        }
+
+        private void OnClickEnterFlashback()
+        {
+            ExecuteInScene(Chapter4StateManager.FlashbackSceneName, null, () =>
+            {
+                GameEventBus.RaiseToastRequested("[F1] Đã mở scene Hồi Ức 10 Đêm (Flashback_TenNights).");
+            });
+        }
+
+        private void OnClickCh4Start()
+        {
+            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
+            StoryProgressionPresets.ApplyChapter3Complete();
+            StoryProgressionPresets.ClearAllChapter4State();
+            StoryProgressionPresets.ClearAllChapter5State();
+            StoryFlagManager f = GameRoot.Instance.Flags;
+            SetCh4ExtraFlags(f, false, false);
+            f.SetFlag(Chapter4StateManager.FlagCh4Started, true);
+            if (GameRoot.Instance.Time != null) GameRoot.Instance.Time.SetHour(10.0f);
+
+            ExecuteInScene(Chapter4StateManager.NorthForestSceneName, "Spawn_ForestEntrance", () =>
+            {
+                GameEventBus.RaiseToastRequested("[F1] C4-1: Bắt đầu Chương 4 tại Trại Bìa Rừng Bắc!");
+            });
+        }
+
+        private void OnClickCh4SilverForged()
+        {
+            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
+            StoryProgressionPresets.ApplyChapter3Complete();
+            StoryProgressionPresets.ClearAllChapter4State();
+            StoryProgressionPresets.ClearAllChapter5State();
+            StoryFlagManager f = GameRoot.Instance.Flags;
+            f.SetFlag(Chapter4StateManager.FlagCh4Started, true);
+            f.SetFlag(Chapter4StateManager.FlagCh4MetLinhForest, true);
+            f.SetFlag(Chapter4StateManager.FlagCh4SilverSickleForged, true);
+            SetCh4ExtraFlags(f, true, false);
             EnsureSilverSickleInInventory();
 
-            if (SceneManager.GetActiveScene().name != Chapter4StateManager.NorthForestSceneName)
+            ExecuteInScene(Chapter4StateManager.NorthForestSceneName, "Spawn_ForestEntrance", () =>
             {
-                EnsureSceneAndSpawn(Chapter4StateManager.NorthForestSceneName, "Spawn_ForestEntrance");
-            }
-            else
+                GameEventBus.RaiseToastRequested("[F1] C4-2: Đã rèn Liềm Ánh Trăng Bạc — có thể chặt Rễ Sương!");
+            });
+        }
+
+        private void OnClickCh4MirrorFortress()
+        {
+            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
+            ApplyCh4BaseBeforeMirrorFortressFlags();
+
+            ExecuteInScene(Chapter4StateManager.NorthForestSceneName, "Spawn_ForestEntrance", () =>
             {
                 Ch4MirrorCorridorController corridor = UnityEngine.Object.FindAnyObjectByType<Ch4MirrorCorridorController>();
                 if (corridor != null)
                 {
                     TeleportPlayerToPos((Vector2)corridor.transform.position + new Vector2(0f, -2.5f));
                 }
-            }
-            StoryProgressionPresets.RefreshActiveSceneWorldObjects();
-            GameEventBus.RaiseToastRequested("[F1] C4-3: Xong 3 Bia & dọn rừng — sẵn sàng Pháo Đài / Hành Lang Gương!");
+                GameEventBus.RaiseToastRequested("[F1] C4-3: Xong 3 Bia & dọn rừng — sẵn sàng Pháo Đài / Hành Lang Gương!");
+            });
         }
 
         private void OnClickCh4CorridorSolved()
         {
-            OnClickCh4MirrorFortress();
             if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
-            GameRoot.Instance.Flags.SetFlag(Chapter4StateManager.FlagCh4MirrorCorridorSolved, true);
-            EnsureSceneAndSpawn(Chapter4StateManager.NorthForestSceneName, "Spawn_PetrifiedClearing");
-            StoryProgressionPresets.RefreshActiveSceneWorldObjects();
-            GameEventBus.RaiseToastRequested("[F1] C4-4: Đã giải Hành Lang Gương — tới Bãi Cây Hóa Đá đọc Bia 4 & vào Hồi Ức!");
+            ApplyCh4BaseBeforeMirrorFortressFlags();
+            StoryFlagManager f = GameRoot.Instance.Flags;
+            SetCh4ExtraFlags(f, true, true);
+            f.SetFlag(Chapter4StateManager.FlagCh4MirrorCorridorSolved, true);
+
+            ExecuteInScene(Chapter4StateManager.NorthForestSceneName, "Spawn_PetrifiedClearing", () =>
+            {
+                GameEventBus.RaiseToastRequested("[F1] C4-4: Đã giải Hành Lang Gương — tới Bãi Cây Hóa Đá đọc Bia 4 & vào Hồi Ức!");
+            });
         }
 
         private void OnClickCh4AwakeningClimax()
         {
-            OnClickCh4CorridorSolved();
             if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
+            ApplyCh4BaseBeforeMirrorFortressFlags();
             StoryFlagManager f = GameRoot.Instance.Flags;
+            SetCh4ExtraFlags(f, true, true);
+            f.SetFlag(Chapter4StateManager.FlagCh4MirrorCorridorSolved, true);
             f.SetFlag(Chapter4StateManager.FlagCh4Relief4Read, true);
             f.SetFlag(Chapter4StateManager.FlagCh4FlashbackDone, true);
             f.SetFlag(Chapter4StateManager.FlagCh4LumiAwakened, false);
             f.SetFlag(Chapter4StateManager.FlagCh4Completed, false);
 
-            if (SceneManager.GetActiveScene().name != Chapter4StateManager.NorthForestSceneName)
+            ExecuteInScene(Chapter4StateManager.NorthForestSceneName, "Spawn_PetrifiedClearing", () =>
             {
-                EnsureSceneAndSpawn(Chapter4StateManager.NorthForestSceneName, "Spawn_PetrifiedClearing");
-                GameEventBus.RaiseToastRequested("[F1] Đang tải Rừng Bắc — bấm lại C4-5 khi vào scene để chạy Cao Trào Lumi.");
-                return;
-            }
-
-            if (WorldSpawnRegistry.Instance != null)
-                WorldSpawnRegistry.Instance.TeleportPlayerTo("Spawn_PetrifiedClearing");
-            StoryProgressionPresets.RefreshActiveSceneWorldObjects();
-
-            if (Ch4ClimaxAwakeningController.Instance != null)
-            {
-                CloseDebugOverlayIfOpen();
-                Ch4ClimaxAwakeningController.Instance.DebugForceClimaxNow();
-            }
+                if (Ch4ClimaxAwakeningController.Instance != null)
+                {
+                    CloseDebugOverlayIfOpen();
+                    Ch4ClimaxAwakeningController.Instance.DebugForceClimaxNow();
+                }
+            });
         }
 
         private void OnClickCh4Complete()
         {
-            StoryProgressionPresets.ApplyChapter4Complete();
+            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
+            ApplyFullChapter4CompleteWithExtras();
             StoryProgressionPresets.ClearAllChapter5State();
-            EnsureSceneAndSpawn(Chapter4StateManager.NorthForestSceneName, "Spawn_PetrifiedClearing");
-            StoryProgressionPresets.RefreshActiveSceneWorldObjects();
-            GameEventBus.RaiseToastRequested("[F1] C4-6: Đã hoàn tất Chương 4! Có thể đi qua Cổng lên Đỉnh Sương (Ch5).");
+
+            ExecuteInScene(Chapter4StateManager.NorthForestSceneName, "Spawn_PetrifiedClearing", () =>
+            {
+                GameEventBus.RaiseToastRequested("[F1] C4-6: Đã hoàn tất Chương 4! Có thể đi qua Cổng lên Đỉnh Sương (Ch5).");
+            });
         }
 
         private void OnClickOpenSilverForge()
@@ -349,6 +479,7 @@ namespace MoonpetalValley.DebugTools
             inv.AddItemById("item_silver_mist_shard", 8, false);
             inv.AddItemById("item_moon_elixir", 3, false);
             inv.AddItemById("item_sunshine_bread", 3, false);
+            FinalizeDebugStateRefresh();
             GameEventBus.RaiseToastRequested("[F1] Đã cấp Liềm Bạc + 8 Mảnh Bạc Sương + 3 Thuốc Trăng + 3 Bánh Mì!");
         }
 
@@ -357,51 +488,68 @@ namespace MoonpetalValley.DebugTools
         // =========================================================================
         private void OnClickEnterMistPeak()
         {
-            EnsureSceneAndSpawn(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth");
-            GameEventBus.RaiseToastRequested("[F1] Đã chuyển tới Đỉnh Sương (MistPeak_Chapter5).");
+            ExecuteInScene(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth", () =>
+            {
+                GameEventBus.RaiseToastRequested("[F1] Đã chuyển tới Đỉnh Sương (MistPeak_Chapter5).");
+            });
         }
 
         private void OnClickCh5Start()
         {
             if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
-            StoryProgressionPresets.ApplyChapter4Complete();
+            ApplyFullChapter4CompleteWithExtras();
             StoryProgressionPresets.ClearAllChapter5State();
             GameRoot.Instance.Flags.SetFlag(Chapter5StateManager.FlagCh5Started, true);
-            EnsureSceneAndSpawn(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth");
-            StoryProgressionPresets.RefreshActiveSceneWorldObjects();
-            GameEventBus.RaiseToastRequested("[F1] C5-1: Bắt đầu Chương 5 tại sân lửa trại Đỉnh Sương!");
+
+            ExecuteInScene(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth", () =>
+            {
+                if (Chapter5StateManager.Instance != null)
+                    Chapter5StateManager.Instance.SetBossEncounterActive(false);
+
+                Vector2 campFront = new Vector2(0f, -11.5f);
+                if (Ch5MistWardenController.Instance != null)
+                {
+                    Ch5MistWardenController.Instance.SetExitLocksActive(false);
+                    Ch5MistWardenController.Instance.ResetBossRoomOnDefeat(campFront);
+                }
+                if (GameRoot.Instance.Stats != null)
+                    GameRoot.Instance.Stats.RestoreStats(999, 999, true);
+
+                GameEventBus.RaiseToastRequested("[F1] C5-1: Bắt đầu Chương 5 tại sân lửa trại Đỉnh Sương!");
+            });
         }
 
         private void OnClickCh5AlliesArrived()
         {
             if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
-            StoryProgressionPresets.ApplyChapter4Complete();
+            ApplyFullChapter4CompleteWithExtras();
             StoryProgressionPresets.ClearAllChapter5State();
             StoryFlagManager f = GameRoot.Instance.Flags;
             f.SetFlag(Chapter5StateManager.FlagCh5Started, true);
             f.SetFlag(Chapter5StateManager.FlagCh5SoloIntroDone, true);
             f.SetFlag(Chapter5StateManager.FlagCh5AlliesArrived, true);
 
-            if (SceneManager.GetActiveScene().name != Chapter5StateManager.MistPeakSceneName)
+            ExecuteInScene(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth", () =>
             {
-                EnsureSceneAndSpawn(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth");
-                return;
-            }
-
-            Vector2 campFront = new Vector2(0f, -11.5f);
-            TeleportPlayerToPos(campFront);
-            if (Ch5MistWardenController.Instance != null)
-                Ch5MistWardenController.Instance.ResetBossRoomOnDefeat(campFront);
-            if (GameRoot.Instance.Stats != null)
-                GameRoot.Instance.Stats.RestoreStats(999, 999, true);
-            StoryProgressionPresets.RefreshActiveSceneWorldObjects();
-            GameEventBus.RaiseToastRequested("[F1] C5-2: Đồng minh đã có mặt! Tiến vào phòng Boss để phá Giáp Rễ.");
+                Vector2 campFront = new Vector2(0f, -11.5f);
+                TeleportPlayerToPos(campFront);
+                if (Chapter5StateManager.Instance != null)
+                    Chapter5StateManager.Instance.SetBossEncounterActive(false);
+                if (Ch5MistWardenController.Instance != null)
+                {
+                    Ch5MistWardenController.Instance.SetExitLocksActive(false);
+                    Ch5MistWardenController.Instance.ResetBossRoomOnDefeat(campFront);
+                }
+                if (GameRoot.Instance.Stats != null)
+                    GameRoot.Instance.Stats.RestoreStats(999, 999, true);
+                GameEventBus.RaiseToastRequested("[F1] C5-2: Đồng minh đã có mặt! Tiến vào phòng Boss để phá Giáp Rễ.");
+            });
         }
 
         private void OnClickCh5BossPhase2()
         {
             if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
-            StoryProgressionPresets.ApplyChapter4Complete();
+            ApplyFullChapter4CompleteWithExtras();
             StoryProgressionPresets.ClearAllChapter5State();
             StoryFlagManager f = GameRoot.Instance.Flags;
             f.SetFlag(Chapter5StateManager.FlagCh5Started, true);
@@ -409,31 +557,26 @@ namespace MoonpetalValley.DebugTools
             f.SetFlag(Chapter5StateManager.FlagCh5AlliesArrived, true);
             f.SetFlag(Chapter5StateManager.FlagCh5BossPhase1Cleared, true);
 
-            if (SceneManager.GetActiveScene().name != Chapter5StateManager.MistPeakSceneName)
+            ExecuteInScene(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth", () =>
             {
-                EnsureSceneAndSpawn(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth");
-                GameEventBus.RaiseToastRequested("[F1] Đang tải MistPeak_Chapter5 — bấm lại C5-3 khi vào scene.");
-                return;
-            }
+                if (GameRoot.Instance.Stats != null)
+                    GameRoot.Instance.Stats.RestoreStats(999, 999, true);
+                TeleportPlayerToPos(new Vector2(0f, -2.5f));
 
-            if (GameRoot.Instance.Stats != null)
-                GameRoot.Instance.Stats.RestoreStats(999, 999, true);
-            TeleportPlayerToPos(new Vector2(0f, -2.5f));
-
-            Ch5MistWardenPhase2Controller p2 = UnityEngine.Object.FindAnyObjectByType<Ch5MistWardenPhase2Controller>();
-            if (p2 != null)
-            {
-                CloseDebugOverlayIfOpen();
-                p2.BeginPhase2();
-            }
-            StoryProgressionPresets.RefreshActiveSceneWorldObjects();
-            GameEventBus.RaiseToastRequested("[F1] C5-3: Đã vào thẳng Boss Phase 2 (Vỡ Giáp Rễ)!");
+                Ch5MistWardenPhase2Controller p2 = UnityEngine.Object.FindAnyObjectByType<Ch5MistWardenPhase2Controller>();
+                if (p2 != null)
+                {
+                    CloseDebugOverlayIfOpen();
+                    p2.BeginPhase2();
+                }
+                GameEventBus.RaiseToastRequested("[F1] C5-3: Đã vào thẳng Boss Phase 2 (Vỡ Giáp Rễ)!");
+            });
         }
 
         private void OnClickCh5BossDefeatedToChair()
         {
             if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
-            StoryProgressionPresets.ApplyChapter4Complete();
+            ApplyFullChapter4CompleteWithExtras();
             StoryProgressionPresets.ClearAllChapter5State();
             StoryFlagManager f = GameRoot.Instance.Flags;
             f.SetFlag(Chapter5StateManager.FlagCh5Started, true);
@@ -442,13 +585,47 @@ namespace MoonpetalValley.DebugTools
             f.SetFlag(Chapter5StateManager.FlagCh5BossPhase1Cleared, true);
             f.SetFlag(Chapter5StateManager.FlagCh5BossPhase2Cleared, true);
 
-            if (SceneManager.GetActiveScene().name != Chapter5StateManager.MistPeakSceneName)
+            ExecuteInScene(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth", () =>
             {
-                EnsureSceneAndSpawn(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth");
-                GameEventBus.RaiseToastRequested("[F1] Đang tải MistPeak_Chapter5 — bấm lại C5-4 khi vào scene.");
-                return;
-            }
+                SetupKneelingBossAndTeleportToChair();
+                GameEventBus.RaiseToastRequested("[F1] C5-4: Boss đã quỳ gối! Giữ [Q] cất Liềm rồi nhấn [E] ngồi xuống Ghế Đôi.");
+            });
+        }
 
+        private void OnClickCh5PlayChairCutscene()
+        {
+            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
+            ApplyFullChapter4CompleteWithExtras();
+            StoryProgressionPresets.ClearAllChapter5State();
+            StoryFlagManager f = GameRoot.Instance.Flags;
+            f.SetFlag(Chapter5StateManager.FlagCh5Started, true);
+            f.SetFlag(Chapter5StateManager.FlagCh5SoloIntroDone, true);
+            f.SetFlag(Chapter5StateManager.FlagCh5AlliesArrived, true);
+            f.SetFlag(Chapter5StateManager.FlagCh5BossPhase1Cleared, true);
+            f.SetFlag(Chapter5StateManager.FlagCh5BossPhase2Cleared, true);
+
+            ExecuteInScene(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth", () =>
+            {
+                SetupKneelingBossAndTeleportToChair();
+                Ch5DoubleChairInteractable chair = UnityEngine.Object.FindAnyObjectByType<Ch5DoubleChairInteractable>(FindObjectsInactive.Include);
+                if (chair == null)
+                {
+                    GameEventBus.RaiseToastRequested("[F1] Không tìm thấy Ch5DoubleChairInteractable trong scene!");
+                    return;
+                }
+
+                // Bat _sickleSheathed = true de chay thang Cutscene Ghe Doi (Step 70)
+                FieldInfo sheathedField = typeof(Ch5DoubleChairInteractable).GetField(
+                    "_sickleSheathed", BindingFlags.Instance | BindingFlags.NonPublic);
+                if (sheathedField != null) sheathedField.SetValue(chair, true);
+
+                CloseDebugOverlayIfOpen();
+                chair.Interact();
+            });
+        }
+
+        private static void SetupKneelingBossAndTeleportToChair()
+        {
             if (Chapter5StateManager.Instance != null)
                 Chapter5StateManager.Instance.SetBossEncounterActive(false);
 
@@ -458,7 +635,7 @@ namespace MoonpetalValley.DebugTools
                 Ch5MistWardenController.Instance.EnterPhase3KneelingState();
             }
 
-            if (GameRoot.Instance.Stats != null)
+            if (GameRoot.Instance != null && GameRoot.Instance.Stats != null)
                 GameRoot.Instance.Stats.RestoreStats(999, 999, true);
 
             Ch5DoubleChairInteractable chair = UnityEngine.Object.FindAnyObjectByType<Ch5DoubleChairInteractable>(FindObjectsInactive.Include);
@@ -466,35 +643,12 @@ namespace MoonpetalValley.DebugTools
             {
                 TeleportPlayerToPos((Vector2)chair.transform.position + new Vector2(0f, -1.6f));
             }
-            StoryProgressionPresets.RefreshActiveSceneWorldObjects();
-            GameEventBus.RaiseToastRequested("[F1] C5-4: Boss đã quỳ gối! Giữ [Q] cất Liềm rồi nhấn [E] ngồi xuống Ghế Đôi.");
-        }
-
-        private void OnClickCh5PlayChairCutscene()
-        {
-            OnClickCh5BossDefeatedToChair();
-            if (SceneManager.GetActiveScene().name != Chapter5StateManager.MistPeakSceneName) return;
-
-            Ch5DoubleChairInteractable chair = UnityEngine.Object.FindAnyObjectByType<Ch5DoubleChairInteractable>(FindObjectsInactive.Include);
-            if (chair == null)
-            {
-                GameEventBus.RaiseToastRequested("[F1] Không tìm thấy Ch5DoubleChairInteractable trong scene!");
-                return;
-            }
-
-            // Bat _sickleSheathed = true de chay thang Cutscene Ghe Doi (Step 70)
-            FieldInfo sheathedField = typeof(Ch5DoubleChairInteractable).GetField(
-                "_sickleSheathed", BindingFlags.Instance | BindingFlags.NonPublic);
-            if (sheathedField != null) sheathedField.SetValue(chair, true);
-
-            CloseDebugOverlayIfOpen();
-            chair.Interact();
         }
 
         private void OnClickCh5ToFlowerbed()
         {
             if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
-            StoryProgressionPresets.ApplyChapter4Complete();
+            ApplyFullChapter4CompleteWithExtras();
             StoryProgressionPresets.ClearAllChapter5State();
             StoryFlagManager f = GameRoot.Instance.Flags;
             f.SetFlag(Chapter5StateManager.FlagCh5Started, true);
@@ -504,12 +658,72 @@ namespace MoonpetalValley.DebugTools
             f.SetFlag(Chapter5StateManager.FlagCh5BossPhase2Cleared, true);
             f.SetFlag(Chapter5StateManager.FlagCh5ChairSeated, true);
 
-            if (SceneManager.GetActiveScene().name != Chapter5StateManager.MistPeakSceneName)
+            ExecuteInScene(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth", () =>
             {
-                EnsureSceneAndSpawn(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth");
-                return;
-            }
+                SetupPurifiedBossState();
+                Ch5OriginFlowerbedInteractable bed = UnityEngine.Object.FindAnyObjectByType<Ch5OriginFlowerbedInteractable>(FindObjectsInactive.Include);
+                if (bed != null)
+                {
+                    TeleportPlayerToPos((Vector2)bed.transform.position + new Vector2(0f, -1.6f));
+                }
+                GameEventBus.RaiseToastRequested("[F1] C5-6: Xong Ghế Đôi — nhấn [E] tại Luống Hoa Nguồn để trồng 10 Bàn Tay!");
+            });
+        }
 
+        private void OnClickCh5ToMotherTree()
+        {
+            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
+            ApplyMotherTreeReadyFlagsAndItems();
+
+            ExecuteInScene(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth", () =>
+            {
+                SetupPurifiedBossState();
+                Ch5MotherTreeEndingInteractable tree = UnityEngine.Object.FindAnyObjectByType<Ch5MotherTreeEndingInteractable>(FindObjectsInactive.Include);
+                if (tree != null)
+                {
+                    TeleportPlayerToPos((Vector2)tree.transform.position + new Vector2(0f, -1.8f));
+                }
+                GameEventBus.RaiseToastRequested("[F1] C5-7: Sẵn sàng tương tác Cây Mẹ Ánh Trăng để chọn Ending!");
+            });
+        }
+
+        private void OnClickCh5OpenEndingNow()
+        {
+            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
+            ApplyMotherTreeReadyFlagsAndItems();
+
+            ExecuteInScene(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth", () =>
+            {
+                SetupPurifiedBossState();
+                Ch5MotherTreeEndingInteractable tree = UnityEngine.Object.FindAnyObjectByType<Ch5MotherTreeEndingInteractable>(FindObjectsInactive.Include);
+                if (tree != null)
+                {
+                    TeleportPlayerToPos((Vector2)tree.transform.position + new Vector2(0f, -1.8f));
+                    CloseDebugOverlayIfOpen();
+                    tree.Interact();
+                }
+            });
+        }
+
+        private static void ApplyMotherTreeReadyFlagsAndItems()
+        {
+            ApplyFullChapter4CompleteWithExtras();
+            StoryProgressionPresets.ClearAllChapter5State();
+            StoryFlagManager f = GameRoot.Instance.Flags;
+            f.SetFlag(Chapter5StateManager.FlagCh5Started, true);
+            f.SetFlag(Chapter5StateManager.FlagCh5SoloIntroDone, true);
+            f.SetFlag(Chapter5StateManager.FlagCh5AlliesArrived, true);
+            f.SetFlag(Chapter5StateManager.FlagCh5BossPhase1Cleared, true);
+            f.SetFlag(Chapter5StateManager.FlagCh5BossPhase2Cleared, true);
+            f.SetFlag(Chapter5StateManager.FlagCh5ChairSeated, true);
+            f.SetFlag(Chapter5StateManager.FlagCh5TenHandsPlanted, true);
+            f.SetFlag(Chapter5StateManager.FlagCh5PetalShared, true);
+            f.SetFlag(Chapter5StateManager.FlagCh5Completed, false);
+            EnsureAllEndingPetalsInInventory();
+        }
+
+        private static void SetupPurifiedBossState()
+        {
             if (Chapter5StateManager.Instance != null)
                 Chapter5StateManager.Instance.SetBossEncounterActive(false);
 
@@ -519,49 +733,8 @@ namespace MoonpetalValley.DebugTools
                 Ch5MistWardenController.Instance.EnterPurifiedState();
             }
 
-            Ch5OriginFlowerbedInteractable bed = UnityEngine.Object.FindAnyObjectByType<Ch5OriginFlowerbedInteractable>(FindObjectsInactive.Include);
-            if (bed != null)
-            {
-                TeleportPlayerToPos((Vector2)bed.transform.position + new Vector2(0f, -1.6f));
-            }
-            StoryProgressionPresets.RefreshActiveSceneWorldObjects();
-            GameEventBus.RaiseToastRequested("[F1] C5-6: Xong Ghế Đôi — nhấn [E] tại Luống Hoa Nguồn để trồng 10 Bàn Tay!");
-        }
-
-        private void OnClickCh5ToMotherTree()
-        {
-            OnClickCh5ToFlowerbed();
-            if (GameRoot.Instance == null || GameRoot.Instance.Flags == null) return;
-            StoryFlagManager f = GameRoot.Instance.Flags;
-            f.SetFlag(Chapter5StateManager.FlagCh5TenHandsPlanted, true);
-            f.SetFlag(Chapter5StateManager.FlagCh5PetalShared, true);
-            f.SetFlag(Chapter5StateManager.FlagCh5Completed, false);
-
-            if (GameRoot.Instance.Inventory != null && !GameRoot.Instance.Inventory.HasItem("item_petal_of_sharing", 1))
-                GameRoot.Instance.Inventory.AddItemById("item_petal_of_sharing", 1, false);
-
-            if (SceneManager.GetActiveScene().name != Chapter5StateManager.MistPeakSceneName) return;
-
-            Ch5MotherTreeEndingInteractable tree = UnityEngine.Object.FindAnyObjectByType<Ch5MotherTreeEndingInteractable>(FindObjectsInactive.Include);
-            if (tree != null)
-            {
-                TeleportPlayerToPos((Vector2)tree.transform.position + new Vector2(0f, -1.8f));
-            }
-            StoryProgressionPresets.RefreshActiveSceneWorldObjects();
-            GameEventBus.RaiseToastRequested("[F1] C5-7: Sẵn sàng tương tác Cây Mẹ Ánh Trăng để chọn Ending!");
-        }
-
-        private void OnClickCh5OpenEndingNow()
-        {
-            OnClickCh5ToMotherTree();
-            if (SceneManager.GetActiveScene().name != Chapter5StateManager.MistPeakSceneName) return;
-
-            Ch5MotherTreeEndingInteractable tree = UnityEngine.Object.FindAnyObjectByType<Ch5MotherTreeEndingInteractable>(FindObjectsInactive.Include);
-            if (tree != null)
-            {
-                CloseDebugOverlayIfOpen();
-                tree.Interact();
-            }
+            if (GameRoot.Instance != null && GameRoot.Instance.Stats != null)
+                GameRoot.Instance.Stats.RestoreStats(999, 999, true);
         }
 
         private void OnClickCh5ResetBossToCamp()
@@ -569,17 +742,14 @@ namespace MoonpetalValley.DebugTools
             if (GameRoot.Instance != null && GameRoot.Instance.Stats != null)
                 GameRoot.Instance.Stats.RestoreStats(999, 999, true);
 
-            if (SceneManager.GetActiveScene().name != Chapter5StateManager.MistPeakSceneName)
+            ExecuteInScene(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth", () =>
             {
-                EnsureSceneAndSpawn(Chapter5StateManager.MistPeakSceneName, "Spawn_MistPeakSouth");
-                return;
-            }
-
-            Vector2 outsidePos = new Vector2(0f, -11.5f);
-            TeleportPlayerToPos(outsidePos);
-            if (Ch5MistWardenController.Instance != null)
-                Ch5MistWardenController.Instance.ResetBossRoomOnDefeat(outsidePos);
-            GameEventBus.RaiseToastRequested("[F1] Đã reset phòng Boss & hồi đầy 100% Máu/Thể lực về sân lửa trại!");
+                Vector2 outsidePos = new Vector2(0f, -11.5f);
+                TeleportPlayerToPos(outsidePos);
+                if (Ch5MistWardenController.Instance != null)
+                    Ch5MistWardenController.Instance.ResetBossRoomOnDefeat(outsidePos);
+                GameEventBus.RaiseToastRequested("[F1] Đã reset phòng Boss & hồi đầy 100% Máu/Thể lực về sân lửa trại!");
+            });
         }
 
         private void OnClickNormalSleepNow()
@@ -593,15 +763,14 @@ namespace MoonpetalValley.DebugTools
         {
             if (GameRoot.Instance == null || GameRoot.Instance.Inventory == null) return;
             EnsureSilverSickleInInventory();
+            EnsureAllEndingPetalsInInventory();
             var inv = GameRoot.Instance.Inventory;
-            if (!inv.HasItem("item_petal_of_bond", 1)) inv.AddItemById("item_petal_of_bond", 1, false);
-            if (!inv.HasItem("item_petal_of_memory", 1)) inv.AddItemById("item_petal_of_memory", 1, false);
-            if (!inv.HasItem("item_petal_of_sharing", 1)) inv.AddItemById("item_petal_of_sharing", 1, false);
             inv.AddItemById("item_moon_elixir", 5, false);
             inv.AddItemById("item_sunshine_bread", 5, false);
             inv.AddItemById("item_nightfire_cake", 5, false);
             if (GameRoot.Instance.Stats != null)
                 GameRoot.Instance.Stats.RestoreStats(999, 999, true);
+            FinalizeDebugStateRefresh();
             GameEventBus.RaiseToastRequested("[F1] Đã cấp 3 Cánh Hoa + Liềm Bạc + Thuốc Trăng + Bánh Mì + Bánh Lửa Đêm!");
         }
 
@@ -619,6 +788,16 @@ namespace MoonpetalValley.DebugTools
                 inv.ReplaceItemInPlace("item_moon_sickle", "item_silver_moon_sickle");
             else
                 inv.AddItemById("item_silver_moon_sickle", 1, false);
+        }
+
+        private static void EnsureAllEndingPetalsInInventory()
+        {
+            if (GameRoot.Instance == null || GameRoot.Instance.Inventory == null) return;
+            var inv = GameRoot.Instance.Inventory;
+            if (!inv.HasItem("item_moonpetal_seed_core", 1)) inv.AddItemById("item_moonpetal_seed_core", 1, false);
+            if (!inv.HasItem("item_petal_of_bond", 1)) inv.AddItemById("item_petal_of_bond", 1, false);
+            if (!inv.HasItem("item_petal_of_memory", 1)) inv.AddItemById("item_petal_of_memory", 1, false);
+            if (!inv.HasItem("item_petal_of_sharing", 1)) inv.AddItemById("item_petal_of_sharing", 1, false);
         }
 
         private static void EnsureSceneAndSpawn(string sceneName, string spawnId)

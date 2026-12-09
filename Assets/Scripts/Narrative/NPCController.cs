@@ -45,6 +45,8 @@ namespace MoonpetalValley.Narrative
                 if (LanternRelayManager.Instance != null && LanternRelayManager.Instance.IsRelayActive &&
                     (npcData.npcID == "npc_kael" || npcData.npcID == "npc_mara"))
                     return false;
+                if (WorldNPCPresenceDirector.ShouldSuppressNpcInteractAtStall(npcData.npcID))
+                    return false;
                 return true;
             }
         }

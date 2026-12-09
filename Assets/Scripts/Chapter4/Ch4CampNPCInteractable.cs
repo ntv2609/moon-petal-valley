@@ -34,6 +34,8 @@ namespace MoonpetalValley.Chapter4
         private int _frameIndex;
         private float _cheerTimer;
 
+        public Ch4CampNPCRole Role => npcRole;
+
         public bool CanInteract
         {
             get

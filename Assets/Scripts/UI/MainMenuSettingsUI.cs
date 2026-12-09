@@ -74,7 +74,7 @@ namespace MoonpetalValley.UI
         {
             GameSettingsManager.ApplyAllSettings(true);
             GameSettingsManager.Save();
-            GameRoot.Instance?.Audio?.PlayUIClick();
+            PlayUIClick();
 
             if (savedFeedbackText != null)
             {
@@ -86,8 +86,16 @@ namespace MoonpetalValley.UI
         public void Close()
         {
             _isOpen = false;
-            GameRoot.Instance?.Audio?.PlayUIClick();
+            PlayUIClick();
             if (modalRoot != null) modalRoot.SetActive(false);
+        }
+
+        private void PlayUIClick()
+        {
+            if (GameRoot.Instance != null && GameRoot.Instance.Audio != null)
+            {
+                GameRoot.Instance.Audio.PlayUIClick();
+            }
         }
 
         private IEnumerator ShowSavedFeedback()
@@ -116,15 +124,30 @@ namespace MoonpetalValley.UI
                 muteValueText.text = GameSettingsManager.IsMuted ? "Đang tắt tiếng" : "Đang bật";
             }
 
+            bool isFullscreen = GameSettingsManager.IsFullscreen;
+
             if (fullscreenValueText != null)
             {
-                fullscreenValueText.text = GameSettingsManager.IsFullscreen ? "Toàn màn hình" : "Cửa sổ";
+                fullscreenValueText.text = isFullscreen ? "Toàn màn hình" : "Cửa sổ";
+            }
+
+            if (btnResolution != null)
+            {
+                btnResolution.interactable = !isFullscreen;
             }
 
             if (resolutionValueText != null)
             {
-                Vector2Int r = GameSettingsManager.SupportedResolutions[GameSettingsManager.ResolutionIndex];
-                resolutionValueText.text = r.x + " x " + r.y;
+                if (isFullscreen)
+                {
+                    Vector2Int native = GameSettingsManager.GetNativeResolution();
+                    resolutionValueText.text = native.x + " x " + native.y + " (Gốc)";
+                }
+                else
+                {
+                    Vector2Int winRes = GameSettingsManager.GetCurrentWindowedResolution();
+                    resolutionValueText.text = winRes.x + " x " + winRes.y;
+                }
             }
 
             if (tutorialValueText != null)
@@ -152,28 +175,29 @@ namespace MoonpetalValley.UI
         private void OnToggleMute()
         {
             GameSettingsManager.IsMuted = !GameSettingsManager.IsMuted;
-            if (!GameSettingsManager.IsMuted) GameRoot.Instance?.Audio?.PlayUIClick();
+            if (!GameSettingsManager.IsMuted) PlayUIClick();
             RefreshUI();
         }
 
         private void OnToggleFullscreen()
         {
             GameSettingsManager.IsFullscreen = !GameSettingsManager.IsFullscreen;
-            GameRoot.Instance?.Audio?.PlayUIClick();
+            PlayUIClick();
             RefreshUI();
         }
 
         private void OnCycleResolution()
         {
+            if (GameSettingsManager.IsFullscreen) return;
             GameSettingsManager.ResolutionIndex = GameSettingsManager.ResolutionIndex + 1;
-            GameRoot.Instance?.Audio?.PlayUIClick();
+            PlayUIClick();
             RefreshUI();
         }
 
         private void OnToggleTutorial()
         {
             GameSettingsManager.TutorialHintsEnabled = !GameSettingsManager.TutorialHintsEnabled;
-            GameRoot.Instance?.Audio?.PlayUIClick();
+            PlayUIClick();
             RefreshUI();
         }
 

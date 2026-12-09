@@ -196,6 +196,11 @@ namespace MoonpetalValley.Chapter2
 
         public void SyncOtisPresenceInActiveScene()
         {
+            if (WorldNPCPresenceDirector.Instance != null)
+            {
+                WorldNPCPresenceDirector.RefreshActiveScene();
+                return;
+            }
             string activeScene = SceneManager.GetActiveScene().name;
             bool otisMoved = HasOtisMovedToChapter2();
             bool ch2Done = HasFlag(FlagCh2Completed);

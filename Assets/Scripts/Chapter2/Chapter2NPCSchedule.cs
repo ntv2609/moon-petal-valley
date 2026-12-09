@@ -31,6 +31,8 @@ namespace MoonpetalValley.Chapter2
 
         private bool IsLockedByEvent()
         {
+            if (WorldNPCPresenceDirector.IsNightMarketActive())
+                return true;
             if (Chapter2StateManager.Instance != null && Chapter2StateManager.Instance.IsRelayEventActive)
                 return true;
             if (LanternRelayManager.Instance != null && LanternRelayManager.Instance.IsRelayActive)

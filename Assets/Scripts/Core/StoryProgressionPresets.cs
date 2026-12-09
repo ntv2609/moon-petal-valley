@@ -345,6 +345,8 @@ namespace MoonpetalValley.Core
             if (Chapter5StateManager.Instance != null)
                 Chapter5StateManager.Instance.SyncFromFlags();
 
+            WorldNPCPresenceDirector.RefreshActiveScene();
+
             if (GameRoot.Instance != null && GameRoot.Instance.Quests != null)
             {
                 GameRoot.Instance.Quests.RecomputeObjective();

@@ -18,5 +18,6 @@
 _deploy_backup/
 deploy.py
 gom_code.py
+gom_code_bao_gom_editor.py
 tat_ca_code_moonpetal*
 *.slnx

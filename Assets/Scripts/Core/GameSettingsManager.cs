@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -16,7 +17,9 @@ namespace MoonpetalValley.Core
         {
             new Vector2Int(1920, 1080),
             new Vector2Int(1600, 900),
+            new Vector2Int(1440, 900),
             new Vector2Int(1366, 768),
+            new Vector2Int(1280, 800),
             new Vector2Int(1280, 720)
         };
 
@@ -30,7 +33,56 @@ namespace MoonpetalValley.Core
                 _initialized = true;
                 SceneManager.sceneLoaded += (_, __) => ApplyAudioAndFlags();
             }
-            ApplyAllSettings(false);
+
+            bool shouldApplyDisplay = !Application.isEditor && PlayerPrefs.HasKey(KEY_FULLSCREEN);
+            ApplyAllSettings(shouldApplyDisplay);
+        }
+
+        public static Vector2Int GetNativeResolution()
+        {
+            if (Display.main != null && Display.main.systemWidth > 0 && Display.main.systemHeight > 0)
+            {
+                return new Vector2Int(Display.main.systemWidth, Display.main.systemHeight);
+            }
+
+            Resolution current = Screen.currentResolution;
+            if (current.width > 0 && current.height > 0)
+            {
+                return new Vector2Int(current.width, current.height);
+            }
+
+            return new Vector2Int(1920, 1080);
+        }
+
+        public static Vector2Int[] GetWindowedResolutions()
+        {
+            Vector2Int native = GetNativeResolution();
+            List<Vector2Int> valid = new List<Vector2Int>(SupportedResolutions.Length);
+
+            for (int i = 0; i < SupportedResolutions.Length; i++)
+            {
+                Vector2Int r = SupportedResolutions[i];
+                if (r.x < native.x && r.y < native.y)
+                {
+                    valid.Add(r);
+                }
+            }
+
+            if (valid.Count == 0)
+            {
+                int fallbackW = Mathf.Max(640, native.x - 160);
+                int fallbackH = Mathf.Max(360, native.y - 120);
+                valid.Add(new Vector2Int(fallbackW, fallbackH));
+            }
+
+            return valid.ToArray();
+        }
+
+        public static Vector2Int GetCurrentWindowedResolution()
+        {
+            Vector2Int[] list = GetWindowedResolutions();
+            int idx = Mathf.Clamp(ResolutionIndex, 0, list.Length - 1);
+            return list[idx];
         }
 
         public static float BgmVolume
@@ -75,10 +127,16 @@ namespace MoonpetalValley.Core
 
         public static int ResolutionIndex
         {
-            get => Mathf.Clamp(PlayerPrefs.GetInt(KEY_RES_INDEX, 3), 0, SupportedResolutions.Length - 1);
+            get
+            {
+                Vector2Int[] list = GetWindowedResolutions();
+                return Mathf.Clamp(PlayerPrefs.GetInt(KEY_RES_INDEX, 0), 0, list.Length - 1);
+            }
             set
             {
-                int clamped = ((value % SupportedResolutions.Length) + SupportedResolutions.Length) % SupportedResolutions.Length;
+                Vector2Int[] list = GetWindowedResolutions();
+                int len = list.Length;
+                int clamped = ((value % len) + len) % len;
                 PlayerPrefs.SetInt(KEY_RES_INDEX, clamped);
                 ApplyDisplaySettings();
             }
@@ -120,8 +178,16 @@ namespace MoonpetalValley.Core
 
         public static void ApplyDisplaySettings()
         {
-            Vector2Int res = SupportedResolutions[ResolutionIndex];
-            Screen.SetResolution(res.x, res.y, IsFullscreen);
+            if (IsFullscreen)
+            {
+                Vector2Int native = GetNativeResolution();
+                Screen.SetResolution(native.x, native.y, FullScreenMode.FullScreenWindow);
+            }
+            else
+            {
+                Vector2Int winRes = GetCurrentWindowedResolution();
+                Screen.SetResolution(winRes.x, winRes.y, FullScreenMode.Windowed);
+            }
         }
 
         public static void Save()

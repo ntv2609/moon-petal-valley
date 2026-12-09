@@ -103,6 +103,11 @@ namespace MoonpetalValley.Chapter3
             if (flags == null) return false;
             if (!string.IsNullOrEmpty(requiredFlag) && !flags.HasFlag(requiredFlag)) return false;
             if (!string.IsNullOrEmpty(blockedFlag) && flags.HasFlag(blockedFlag)) return false;
+            if (_npcs != null && _npcs.Length > 0 && _npcs[0] != null)
+            {
+                if (!WorldNPCPresenceDirector.ShouldNpcBePresentInActiveScene(_npcs[0]))
+                    return false;
+            }
             return true;
         }
     }
